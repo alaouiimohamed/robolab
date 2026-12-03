@@ -15,6 +15,7 @@ Elle fonctionne sans serveur et sans installation : il suffit d'ouvrir `index.ht
 
 ```
 index.html              page unique (en-tête, menu, pied de page, chargement des scripts)
+qrcode.html             grand QR code vers l'application (à projeter ou imprimer)
 manifest.json           description de l'application installable (nom, couleurs, icônes)
 service-worker.js       mise en cache pour le mode hors ligne (contient le numéro de VERSION)
 css/
@@ -31,7 +32,8 @@ js/
   pages/                une page par fichier (accueil, niveaux, bases, projets, projet,
                         materiel, parcours, credits)
 data/                   tout le contenu (bilingue) : niveaux, matériel, projets, bases, crédits photos
-assets/images/          illustrations, couvertures, schémas de câblage, photos
+assets/images/          illustrations, couvertures, schémas de câblage, photos,
+                        apercu-og.png (image d'aperçu des liens WhatsApp / Facebook)
 assets/icons/           icônes de l'application (PNG 192/512, « maskable », apple-touch-icon)
                         icon.svg et icon-maskable.svg sont les sources de ces PNG
 ```
