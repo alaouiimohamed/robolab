@@ -171,6 +171,23 @@ RL.TEXTES = {
     voirSource: "Voir sur Wikimedia Commons",
     creditsIllustrations: "Illustrations, couvertures et schémas de câblage : RoboLab.",
     creditsOutils: "Coloration du code : Prism.js · Police : Cairo et Nunito (Google Fonts) · Simulation : Wokwi.",
+    creditsInspiration: "Certains contenus sont inspirés de ressources de formation en robotique.",
+
+    // Kit de la formation (page Matériel)
+    kitFormation: "Kit de la formation",
+    kitFormationAide: "Cocher exactement le matériel du kit utilisé pendant les séances",
+    kitFormationOk: "Le matériel du kit de la formation est coché.",
+
+    // Programme en séances
+    programmeTitre: "Programme en 13 séances",
+    programmeIntro: "Un parcours complet de 13 séances de 2 heures, des premières LED jusqu'au robot autonome. Chaque séance renvoie vers les fiches Bases et les projets RoboLab.",
+    voirProgramme: "Voir le programme en séances",
+    seance: "Séance",
+    heures: "h",
+    seanceMateriel: "Matériel",
+    seanceBases: "À revoir dans les Bases",
+    seanceActivites: "Déroulé de la séance",
+    seanceProjets: "Projets RoboLab",
 
     // Divers
     pageIntrouvable: "Page introuvable",
@@ -339,6 +356,21 @@ RL.TEXTES = {
     voirSource: "عرض في ويكيميديا كومنز",
     creditsIllustrations: "الرسوم والأغلفة ومخططات التوصيل: روبولاب.",
     creditsOutils: "تلوين الشفرة: Prism.js · الخط: Cairo و Nunito (Google Fonts) · المحاكاة: Wokwi.",
+    creditsInspiration: "بعض المحتويات مستوحاة من موارد تكوينية في الروبوتيك.",
+
+    kitFormation: "عُدّة التكوين",
+    kitFormationAide: "تحديد معدات العُدّة المستعملة خلال الحصص بالضبط",
+    kitFormationOk: "تم تحديد معدات عُدّة التكوين.",
+
+    programmeTitre: "البرنامج في 13 حصة",
+    programmeIntro: "مسار كامل من 13 حصة مدة كل منها ساعتان، من أول مصباح إلى الروبوت المستقل. كل حصة تحيل إلى بطاقات الأساسيات وإلى مشاريع روبولاب.",
+    voirProgramme: "عرض البرنامج حسب الحصص",
+    seance: "الحصة",
+    heures: "س",
+    seanceMateriel: "المعدات",
+    seanceBases: "للمراجعة في الأساسيات",
+    seanceActivites: "سير الحصة",
+    seanceProjets: "مشاريع روبولاب",
 
     pageIntrouvable: "الصفحة غير موجودة",
     retourAccueil: "العودة إلى الرئيسية",

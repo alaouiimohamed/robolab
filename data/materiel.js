@@ -45,11 +45,12 @@ window.ROBOLAB_MATERIEL = [
       "D0 à D13 : entrées/sorties numériques",
       "~3, ~5, ~6, ~9, ~10, ~11 : PWM",
       "A0 à A5 : entrées analogiques",
-      "5V, 3.3V, GND, VIN"
+      "5V, 3.3V, GND, VIN",
+      "Prise USB type B : programmation et alimentation"
     ],
     "precautions": {
-      "fr": "Ne jamais dépasser 40 mA par broche. Ne jamais relier 5V directement à GND.",
-      "ar": "لا تتجاوز 40 ميلي أمبير في كل منفذ. لا تربط أبدا 5V مباشرة بـ GND."
+      "fr": "Ne jamais dépasser 40 mA par broche. Ne jamais relier 5V directement à GND. Pour la programmer, utiliser un câble USB A vers B (câble d'imprimante).",
+      "ar": "لا تتجاوز 40 ميلي أمبير في كل منفذ. لا تربط أبدا 5V مباشرة بـ GND. لبرمجتها استعمل كابل USB من نوع A إلى B (كابل الطابعة)."
     },
     "image": "assets/images/materiel/arduino-uno.svg",
     "photo": "assets/images/materiel/arduino-uno.jpg"
@@ -179,12 +180,13 @@ window.ROBOLAB_MATERIEL = [
       "ar": "مكون يحدّ من شدة التيار لحماية المكونات الأخرى."
     },
     "broches": [
-      "220 Ω : pour les LED",
-      "10 kΩ : pour les boutons et la LDR"
+      "220 Ω (rouge, rouge, marron) : pour les LED",
+      "1 kΩ (marron, noir, rouge) : usage général",
+      "10 kΩ (marron, noir, orange) : pour les boutons et la LDR"
     ],
     "precautions": {
-      "fr": "Lire la valeur grâce aux anneaux de couleur (220 Ω = rouge, rouge, marron).",
-      "ar": "اقرأ القيمة بواسطة الحلقات الملونة (220 أوم = أحمر، أحمر، بني)."
+      "fr": "Une résistance n'a pas de sens de branchement. On lit sa valeur grâce aux anneaux de couleur : les deux premiers donnent les chiffres, le troisième le nombre de zéros.",
+      "ar": "المقاومة ليس لها اتجاه ربط. نقرأ قيمتها بواسطة الحلقات الملونة: الحلقتان الأوليان تعطيان الرقمين، والثالثة عدد الأصفار."
     },
     "image": "assets/images/materiel/resistances.svg",
     "photo": "assets/images/materiel/resistances.jpg"
@@ -234,6 +236,28 @@ window.ROBOLAB_MATERIEL = [
     "photo": "assets/images/materiel/potentiometre.jpg"
   },
   {
+    "id": "interrupteur",
+    "categorie": "base",
+    "nom": {
+      "fr": "Interrupteur",
+      "ar": "قاطع التيار"
+    },
+    "role": {
+      "fr": "Garde le circuit ouvert ou fermé, même quand on le lâche. Sert surtout à allumer ou éteindre l'alimentation du robot.",
+      "ar": "يُبقي الدارة مفتوحة أو مغلقة حتى بعد تركه. يُستعمل خاصة لتشغيل أو إطفاء تغذية الروبوت."
+    },
+    "broches": [
+      "Patte du milieu : commune",
+      "Pattes des côtés : position 0 ou I"
+    ],
+    "precautions": {
+      "fr": "À placer sur le fil rouge (+) de la batterie. Différence avec le bouton poussoir : le bouton revient seul à sa place, l'interrupteur garde sa position.",
+      "ar": "يوضع على السلك الأحمر (+) للبطارية. الفرق مع الزر الضغاط: الزر يعود وحده إلى مكانه، أما القاطع فيحافظ على وضعيته."
+    },
+    "image": "assets/images/materiel/interrupteur.svg",
+    "photo": "assets/images/materiel/interrupteur.jpg"
+  },
+  {
     "id": "buzzer",
     "categorie": "actionneur",
     "nom": {
@@ -241,16 +265,16 @@ window.ROBOLAB_MATERIEL = [
       "ar": "طنان"
     },
     "role": {
-      "fr": "Petit haut-parleur qui émet des bips et des mélodies.",
-      "ar": "مكبر صوت صغير يصدر صفيرا وألحانا."
+      "fr": "Petit haut-parleur qui émet des bips. Il en existe deux sortes : actif et passif.",
+      "ar": "مكبر صوت صغير يصدر صفيرا. يوجد منه نوعان: نشيط وخامل."
     },
     "broches": [
-      "+ : broche numérique",
+      "+ (patte longue) : broche numérique",
       "- : GND"
     ],
     "precautions": {
-      "fr": "Buzzer actif : bip fixe avec digitalWrite. Buzzer passif : notes avec tone().",
-      "ar": "الطنان النشيط: صفير ثابت بـ digitalWrite. الطنان الخامل: نغمات بـ tone()."
+      "fr": "Buzzer actif : il contient son propre oscillateur, il sonne dès qu'on lui donne du courant (digitalWrite HIGH). Il ne joue qu'une seule note. Buzzer passif : il n'a pas d'oscillateur, il faut lui envoyer une fréquence avec tone(). Il peut jouer des mélodies. Astuce : un buzzer actif bipe tout seul sur 5V, un passif reste muet.",
+      "ar": "الطنان النشيط: يحتوي على مذبذب خاص به، فيصدر الصوت بمجرد تزويده بالتيار (digitalWrite HIGH). لا يعزف إلا نغمة واحدة. الطنان الخامل: ليس له مذبذب، يجب أن نرسل له ترددا بالدالة tone(). يمكنه عزف الألحان. حيلة: الطنان النشيط يصفر وحده عند ربطه بـ 5V، أما الخامل فيبقى صامتا."
     },
     "image": "assets/images/materiel/buzzer.svg",
     "photo": "assets/images/materiel/buzzer.jpg"
@@ -305,21 +329,22 @@ window.ROBOLAB_MATERIEL = [
     "id": "capteur-ir",
     "categorie": "capteur",
     "nom": {
-      "fr": "Capteur infrarouge (suiveur de ligne)",
-      "ar": "مستشعر الأشعة تحت الحمراء (تتبع الخط)"
+      "fr": "Capteur infrarouge TCRT5000 (suiveur de ligne)",
+      "ar": "مستشعر الأشعة تحت الحمراء TCRT5000 (تتبع الخط)"
     },
     "role": {
-      "fr": "Détecte si la surface en dessous est noire ou blanche. Sert à suivre une ligne.",
-      "ar": "يكشف ما إذا كان السطح تحته أسود أو أبيض. يُستعمل لتتبع خط."
+      "fr": "Envoie de la lumière infrarouge et mesure ce qui revient : une surface blanche renvoie beaucoup de lumière, une surface noire l'absorbe. Sert à suivre une ligne ou à compter des passages.",
+      "ar": "يرسل ضوءا تحت أحمر ويقيس ما يرتد منه: السطح الأبيض يعكس الكثير من الضوء، والسطح الأسود يمتصه. يُستعمل لتتبع خط أو لعدّ المرور."
     },
     "broches": [
       "VCC : 5V",
       "GND",
-      "OUT (ou D0) : broche numérique"
+      "DO : sortie numérique (0 ou 1)",
+      "AO : sortie analogique (0 à 1023)"
     ],
     "precautions": {
-      "fr": "Régler la sensibilité avec la petite vis bleue du module.",
-      "ar": "اضبط الحساسية بواسطة البرغي الأزرق الصغير الموجود على الوحدة."
+      "fr": "Régler le seuil de la sortie DO avec le potentiomètre bleu du module. Placer le capteur entre 5 et 10 mm de la surface. Le soleil et les lampes fortes perturbent la mesure.",
+      "ar": "اضبط عتبة المخرج DO بواسطة مقياس الجهد الأزرق الموجود على الوحدة. ضع المستشعر على بعد 5 إلى 10 مم من السطح. ضوء الشمس والمصابيح القوية تشوش القياس."
     },
     "image": "assets/images/materiel/capteur-ir.svg",
     "photo": "assets/images/materiel/capteur-ir.jpg"
@@ -374,15 +399,16 @@ window.ROBOLAB_MATERIEL = [
     "id": "moteur-dc",
     "categorie": "actionneur",
     "nom": {
-      "fr": "Moteur DC avec réducteur",
-      "ar": "محرك تيار مستمر مع مخفض"
+      "fr": "Moteur DC avec réducteur (TT)",
+      "ar": "محرك تيار مستمر مع مخفض (TT)"
     },
     "role": {
-      "fr": "Moteur qui fait tourner les roues du robot. Le sens dépend du sens du courant.",
-      "ar": "محرك يُدير عجلات الروبوت. اتجاه الدوران يتعلق باتجاه التيار."
+      "fr": "Moteur jaune 3 à 6 V avec un réducteur 1:48 : il tourne moins vite mais avec plus de force. Il fait tourner les roues du robot ; le sens dépend du sens du courant.",
+      "ar": "محرك أصفر من 3 إلى 6 فولط مع مخفض 1:48: يدور ببطء أكبر لكن بقوة أكبر. يُدير عجلات الروبوت، واتجاه الدوران يتعلق باتجاه التيار."
     },
     "broches": [
-      "2 fils, sans polarité imposée"
+      "2 fils, sans polarité imposée",
+      "Tension : 3 à 6 V"
     ],
     "precautions": {
       "fr": "Ne jamais brancher un moteur directement sur une broche Arduino : passer par le L298N.",
@@ -429,13 +455,14 @@ window.ROBOLAB_MATERIEL = [
     },
     "broches": [
       "Plateau acrylique",
-      "2 moteurs + 2 roues",
-      "Roue folle",
-      "Support de piles"
+      "2 moteurs TT + 2 roues",
+      "Roue folle (roulette libre)",
+      "Entretoises, vis et écrous papillon",
+      "Support d'accus"
     ],
     "precautions": {
-      "fr": "Bien serrer les vis des moteurs pour que le robot roule droit.",
-      "ar": "اربط براغي المحركات جيدا حتى يسير الروبوت بشكل مستقيم."
+      "fr": "Bien serrer les vis des moteurs pour que le robot roule droit. Monter la roue folle avec ses entretoises pour que le plateau reste horizontal.",
+      "ar": "اربط براغي المحركات جيدا حتى يسير الروبوت بشكل مستقيم. ركّب العجلة الحرة مع دعاماتها حتى تبقى اللوحة أفقية."
     },
     "image": "assets/images/materiel/chassis-robot.svg",
     "photo": "assets/images/materiel/chassis-robot.jpg"
@@ -444,23 +471,46 @@ window.ROBOLAB_MATERIEL = [
     "id": "batterie",
     "categorie": "mecanique",
     "nom": {
-      "fr": "Batterie / support piles",
-      "ar": "بطارية / حامل بطاريات"
+      "fr": "Batterie / support d'accus",
+      "ar": "بطارية / حامل البطاريات"
     },
     "role": {
-      "fr": "Alimentation autonome du robot (par exemple 2 accus 18650 ou 6 piles AA).",
-      "ar": "تغذية مستقلة للروبوت (مثلا بطاريتان 18650 أو 6 بطاريات AA)."
+      "fr": "Alimentation autonome du robot : par exemple 2 accus lithium 18650 dans un support, rechargeables avec leur chargeur. Une prise jack DC permet aussi d'alimenter l'Arduino.",
+      "ar": "تغذية مستقلة للروبوت: مثلا بطاريتان من نوع 18650 من الليثيوم في حامل، قابلتان للشحن بشاحنهما. ويمكن أيضا تغذية الأردوينو بواسطة مقبس DC."
     },
     "broches": [
       "Fil rouge : +",
-      "Fil noir : -"
+      "Fil noir : -",
+      "Prise jack DC : vers l'Arduino"
     ],
     "precautions": {
-      "fr": "Ne jamais court-circuiter une batterie. Retirer les piles après la séance.",
-      "ar": "لا تقم أبدا بتماس قصير للبطارية. انزع البطاريات بعد الحصة."
+      "fr": "Accus lithium : ne jamais les court-circuiter, les percer ou les chauffer. Les recharger uniquement avec leur chargeur, sous surveillance. Respecter le sens + et - dans le support. Débrancher la batterie avant de modifier le câblage.",
+      "ar": "بطاريات الليثيوم: لا تقم أبدا بتماس قصير لها ولا تثقبها ولا تسخنها. اشحنها فقط بشاحنها وتحت المراقبة. احترم اتجاه + و - في الحامل. افصل البطارية قبل تغيير الأسلاك."
     },
     "image": "assets/images/materiel/batterie.svg",
     "photo": "assets/images/materiel/batterie.jpg"
+  },
+  {
+    "id": "pince-robot",
+    "categorie": "mecanique",
+    "nom": {
+      "fr": "Pince robotique",
+      "ar": "ملقط روبوتي"
+    },
+    "role": {
+      "fr": "Petite pince qui s'ouvre et se ferme grâce à un servomoteur SG90. Elle permet d'attraper des objets légers, seule ou au bout d'un bras robotisé.",
+      "ar": "ملقط صغير ينفتح وينغلق بواسطة محرك سيرفو SG90. يسمح بالإمساك بأشياء خفيفة، وحده أو في طرف ذراع روبوتية."
+    },
+    "broches": [
+      "Se monte sur un servo SG90",
+      "Servo : marron GND, rouge 5V, orange signal"
+    ],
+    "precautions": {
+      "fr": "Tester d'abord les angles d'ouverture et de fermeture sans objet : si la pince force en butée, le servo chauffe. Limiter l'angle dans le code.",
+      "ar": "جرّب أولا زاويتي الفتح والإغلاق دون أي شيء: إذا ضغط الملقط عند نهاية حركته، يسخن السيرفو. حدّد الزاوية في البرنامج."
+    },
+    "image": "assets/images/materiel/pince-robot.svg",
+    "photo": "assets/images/materiel/pince-robot.jpg"
   },
   {
     "id": "hc-05",
@@ -504,8 +554,8 @@ window.ROBOLAB_MATERIEL = [
       "SCL : A5 (Uno)"
     ],
     "precautions": {
-      "fr": "Si rien ne s'affiche, tourner la vis du contraste au dos du module. Adresse souvent 0x27 ou 0x3F.",
-      "ar": "إذا لم يظهر شيء، أدر برغي التباين خلف الوحدة. العنوان غالبا 0x27 أو 0x3F."
+      "fr": "Installer la bibliothèque « LiquidCrystal I2C ». L'adresse est souvent 0x27 ou 0x3F. Si rien ne s'affiche, tourner la vis du contraste au dos du module. L'écran n'affiche pas les lettres accentuées : écrire « Temperature » et non « Température ».",
+      "ar": "ثبّت المكتبة « LiquidCrystal I2C ». العنوان غالبا 0x27 أو 0x3F. إذا لم يظهر شيء، أدر برغي التباين خلف الوحدة. الشاشة لا تعرض الحروف العربية ولا الحروف الفرنسية المنبورة: اكتب النص بحروف لاتينية بسيطة."
     },
     "image": "assets/images/materiel/lcd-i2c.svg",
     "photo": "assets/images/materiel/lcd-i2c.jpg"
@@ -534,4 +584,28 @@ window.ROBOLAB_MATERIEL = [
     "image": "assets/images/materiel/relais.svg",
     "photo": "assets/images/materiel/relais.jpg"
   }
+];
+
+// Kit de la formation (bouton « Kit de la formation » de la page Matériel)
+// Fichier généré : modifiable à la main, garder la même structure.
+window.ROBOLAB_KIT_FORMATION = [
+  "arduino-uno",
+  "breadboard",
+  "fils-dupont",
+  "led",
+  "resistances",
+  "bouton",
+  "interrupteur",
+  "potentiometre",
+  "buzzer",
+  "ldr",
+  "hc-sr04",
+  "capteur-ir",
+  "servo-sg90",
+  "pince-robot",
+  "moteur-dc",
+  "l298n",
+  "chassis-robot",
+  "batterie",
+  "lcd-i2c"
 ];

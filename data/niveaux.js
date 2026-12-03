@@ -19,13 +19,17 @@ window.ROBOLAB_NIVEAUX = [
         "Circuit électrique",
         "LED et résistance",
         "setup() et loop()",
-        "digitalWrite et delay"
+        "digitalWrite et delay",
+        "Boutons et INPUT_PULLUP",
+        "PWM et analogWrite"
       ],
       "ar": [
         "الدارة الكهربائية",
         "LED والمقاومة",
         "الدالتان setup و loop",
-        "التعليمتان digitalWrite و delay"
+        "التعليمتان digitalWrite و delay",
+        "الأزرار و INPUT_PULLUP",
+        "تعديل عرض النبضة PWM و analogWrite"
       ]
     }
   },
@@ -48,14 +52,18 @@ window.ROBOLAB_NIVEAUX = [
         "Capteur ultrason",
         "Servomoteur",
         "Moniteur série",
-        "Conditions if/else"
+        "Conditions if/else",
+        "Capteur infrarouge TCRT5000",
+        "Écran LCD I2C"
       ],
       "ar": [
         "المداخل التماثلية",
         "مستشعر الموجات فوق الصوتية",
         "محرك السيرفو",
         "الشاشة التسلسلية",
-        "الشروط if/else"
+        "الشروط if/else",
+        "مستشعر الأشعة تحت الحمراء TCRT5000",
+        "شاشة LCD بواجهة I2C"
       ]
     }
   },
@@ -77,13 +85,15 @@ window.ROBOLAB_NIVEAUX = [
         "Moteurs DC et L298N",
         "Fonctions",
         "Robot autonome",
-        "Capteurs infrarouges"
+        "Capteurs infrarouges",
+        "Radar à balayage"
       ],
       "ar": [
         "محركات التيار المستمر و L298N",
         "الدوال",
         "الروبوت المستقل",
-        "مستشعرات الأشعة تحت الحمراء"
+        "مستشعرات الأشعة تحت الحمراء",
+        "رادار المسح"
       ]
     }
   },
@@ -207,6 +217,44 @@ window.ROBOLAB_BADGES = [
     "regle": {
       "type": "niveau_un",
       "valeur": 4
+    }
+  },
+  {
+    "id": "musicien",
+    "emoji": "🎹",
+    "nom": {
+      "fr": "Musicien",
+      "ar": "الموسيقي"
+    },
+    "condition": {
+      "fr": "Terminer le projet Mini piano.",
+      "ar": "أنهِ مشروع البيانو الصغير."
+    },
+    "regle": {
+      "type": "projets",
+      "valeur": [
+        "piano-boutons"
+      ]
+    }
+  },
+  {
+    "id": "maitre-mesures",
+    "emoji": "📏",
+    "nom": {
+      "fr": "Maître des mesures",
+      "ar": "سيد القياسات"
+    },
+    "condition": {
+      "fr": "Terminer le Détecteur noir ou blanc, l'Alarme de proximité et le Télémètre à écran LCD.",
+      "ar": "أنهِ كاشف الأسود والأبيض، وإنذار الاقتراب، وجهاز قياس المسافة بشاشة LCD."
+    },
+    "regle": {
+      "type": "projets",
+      "valeur": [
+        "detecteur-noir-blanc",
+        "alarme-proximite",
+        "telemetre-lcd"
+      ]
     }
   },
   {

@@ -82,7 +82,8 @@ RL.pages.accueil = function (racine) {
     [["1", "🧩", "etape1Titre", "etape1Texte"], ["2", "🔌", "etape2Titre", "etape2Texte"], ["3", "🏅", "etape3Titre", "etape3Texte"]].map(function (e) {
       return '<div class="carte carte-pad etape-accueil"><span class="etape-accueil-num">' + e[0] + "</span>" +
         '<span class="etape-accueil-emoji">' + e[1] + "</span><h3>" + esc(t(e[2])) + "</h3><p>" + esc(t(e[3])) + "</p></div>";
-    }).join("") + "</div></section>";
+    }).join("") + "</div>" +
+    '<p class="centre"><a class="btn btn-contour" href="#/programme">🗓️ ' + esc(t("voirProgramme")) + "</a></p></section>";
 
   racine.innerHTML = html;
 };

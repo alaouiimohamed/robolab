@@ -16,7 +16,9 @@ RL.pages.materiel = function (racine, id) {
   var html = '<header class="entete-page"><h1>🧰 ' + esc(t("materielTitre")) + '</h1><p class="intro">' + esc(t("materielIntro")) + "</p></header>" +
     '<div class="carte carte-pad kit-barre">' +
     '<strong id="kit-compte"></strong>' +
-    '<div class="kit-boutons"><button type="button" class="btn btn-petit btn-contour" id="kit-tout">' + esc(t("toutCocher")) + "</button>" +
+    '<div class="kit-boutons">' +
+    (window.ROBOLAB_KIT_FORMATION ? '<button type="button" class="btn btn-petit btn-orange" id="kit-formation" title="' + esc(t("kitFormationAide")) + '">🎒 ' + esc(t("kitFormation")) + "</button>" : "") +
+    '<button type="button" class="btn btn-petit btn-contour" id="kit-tout">' + esc(t("toutCocher")) + "</button>" +
     '<button type="button" class="btn btn-petit btn-contour" id="kit-rien">' + esc(t("toutDecocher")) + "</button></div></div>";
 
   Object.keys(cats).forEach(function (cle) {
@@ -55,6 +57,13 @@ RL.pages.materiel = function (racine, id) {
   racine.querySelector("#kit-tout").addEventListener("click", function () {
     s.definirKit(tout.map(function (m) { return m.id; }));
     RL.router.afficher(true);
+  });
+  // Coche exactement le matériel du kit de la formation (data/materiel.js)
+  var btnFormation = racine.querySelector("#kit-formation");
+  if (btnFormation) btnFormation.addEventListener("click", function () {
+    s.definirKit(window.ROBOLAB_KIT_FORMATION.slice());
+    RL.router.afficher(true);
+    RL.ui.toast && RL.ui.toast(t("kitFormationOk"));
   });
   racine.querySelector("#kit-rien").addEventListener("click", function () {
     s.definirKit([]);

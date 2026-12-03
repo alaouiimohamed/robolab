@@ -220,6 +220,8 @@ RL.store = (function () {
         return disponibles().some(function (p) { return p.niveau === r.valeur && estTermine(p.id); });
       case "quiz_parfaits": return nbQuizParfaits() >= r.valeur;
       case "defis": return etat.defis.length >= r.valeur;
+      case "projets": // tous les projets listés (ids) sont terminés
+        return (r.valeur || []).length > 0 && r.valeur.every(function (id) { return estTermine(id); });
       case "tous":
         var d = disponibles();
         return d.length > 0 && d.every(function (p) { return estTermine(p.id); });

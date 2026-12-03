@@ -14,13 +14,17 @@ Le code Arduino, les noms de broches et les schémas restent en LTR.
   - `broches` : liste de chaînes (technique, LTR)
   - `image` : illustration SVG fournie
   - `photo` : photo réelle optionnelle (.jpg). Si elle existe, l'afficher à la place de `image`.
+- `ROBOLAB_KIT_FORMATION` : liste d'ids du catalogue. Le bouton « Kit de la formation » de la page
+  Matériel coche exactement ces composants dans « Mon kit ».
 
 ## data/niveaux.js
 - `ROBOLAB_NIVEAUX` : `id` (1 à 4), `cle`, `emoji`, `couleur`, `nom`, `description`, `notions` ({fr: [...], ar: [...]})
 - `ROBOLAB_POINTS` : `etape`, `quiz_bonne_reponse`, `projet_termine`, `defi`
 - `ROBOLAB_BADGES` : `id`, `emoji`, `nom`, `condition`, `regle` ({type, valeur})
   - types : `etapes` (nb d'étapes terminées), `niveau` (tous les projets disponibles du niveau),
-    `niveau_un` (au moins un projet du niveau), `quiz_parfaits`, `defis`, `tous`
+    `niveau_un` (au moins un projet du niveau), `quiz_parfaits`, `defis`, `tous`,
+    `projets` (`valeur` = liste d'ids de projets qui doivent tous être terminés,
+    ex. `{"type": "projets", "valeur": ["piano-boutons"]}`)
 
 ## data/projets.js
 - `ROBOLAB_PROJETS` : triés par niveau puis `ordre`
@@ -41,6 +45,16 @@ Le code Arduino, les noms de broches et les schémas restent en LTR.
 - `ROBOLAB_BASES` : sections de la page « Bases » : `id`, `emoji`, `titre`,
   puis selon la section : `paragraphes` ({fr: [...], ar: [...]}), `etapes` ({fr: [...], ar: [...]}),
   `schema`, `formule`, `code`
+- L'adresse `#/bases/<id>` ouvre la page et fait défiler jusqu'à la section `<id>`.
+
+## data/programme.js
+- `ROBOLAB_PROGRAMME` : page « Programme en 13 séances » (`#/programme`, ou `#/programme/<num>`)
+  - `modules` : `{ "1": {fr, ar}, ... }` (titres des modules)
+  - `seances` : `[{num, module, titre, objectif, duree, materiel, bases, projets, activites}]`
+    - `titre`, `objectif` (bilingues) ; `duree` en minutes ; `module` = clé de `modules`
+    - `materiel` : ids de `data/materiel.js` ; `bases` : ids de `data/bases.js` ;
+      `projets` : ids de `data/projets.js` (un projet « bientôt » s'affiche grisé)
+    - `activites` : `{fr: [...], ar: [...]}` (même nombre d'éléments dans les deux langues)
 
 ## Images
 - `assets/images/materiel/<id>.svg` : illustrations des composants (fournies)

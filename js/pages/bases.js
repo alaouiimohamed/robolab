@@ -6,11 +6,12 @@
 window.RL = window.RL || {};
 RL.pages = RL.pages || {};
 
-RL.pages.bases = function (racine) {
+RL.pages.bases = function (racine, param) {
   var esc = RL.ui.esc, t = RL.t;
   var sections = window.ROBOLAB_BASES || [];
 
-  var html = '<header class="entete-page"><h1>📚 ' + esc(t("basesTitre")) + '</h1><p class="intro">' + esc(t("basesIntro")) + "</p></header>";
+  var html = '<header class="entete-page"><h1>📚 ' + esc(t("basesTitre")) + '</h1><p class="intro">' + esc(t("basesIntro")) + "</p>" +
+    '<p><a class="btn btn-petit btn-orange" href="#/programme">🗓️ ' + esc(t("voirProgramme")) + "</a></p></header>";
 
   // Sommaire (boutons qui font défiler, pour ne pas casser la navigation par hash)
   html += '<nav class="sommaire" aria-label="' + esc(t("sommaire")) + '">' +
@@ -49,4 +50,9 @@ RL.pages.bases = function (racine) {
       if (cible) cible.scrollIntoView({ behavior: "smooth", block: "start" });
     });
   });
+  // #/bases/<id> : aller directement à la section (liens de la page Programme)
+  if (param) {
+    var cible = document.getElementById("base-" + param);
+    if (cible) setTimeout(function () { cible.scrollIntoView({ block: "start" }); }, 0);
+  }
 };

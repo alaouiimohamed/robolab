@@ -120,7 +120,7 @@ window.ROBOLAB_PROJETS = [
       }
     ],
     "bibliotheques": [],
-    "code": "// Projet 1 : LED clignotante\nconst int LED = 13;        // La LED est branchée sur la broche 13\n\nvoid setup() {\n  pinMode(LED, OUTPUT);    // La broche 13 est une sortie\n}\n\nvoid loop() {\n  digitalWrite(LED, HIGH); // Allumer la LED\n  delay(1000);             // Attendre 1 seconde (1000 ms)\n  digitalWrite(LED, LOW);  // Éteindre la LED\n  delay(1000);             // Attendre 1 seconde\n}\n",
+    "code": "// LED clignotante\nconst int LED = 13;        // La LED est branchée sur la broche 13\n\nvoid setup() {\n  pinMode(LED, OUTPUT);    // La broche 13 est une sortie\n}\n\nvoid loop() {\n  digitalWrite(LED, HIGH); // Allumer la LED\n  delay(1000);             // Attendre 1 seconde (1000 ms)\n  digitalWrite(LED, LOW);  // Éteindre la LED\n  delay(1000);             // Attendre 1 seconde\n}\n",
     "explications": [
       {
         "ligne": "const int LED = 13;",
@@ -443,7 +443,7 @@ window.ROBOLAB_PROJETS = [
       }
     ],
     "bibliotheques": [],
-    "code": "// Projet 2 : Feu de circulation\nconst int ROUGE  = 10;\nconst int ORANGE = 9;\nconst int VERT   = 8;\n\nvoid setup() {\n  pinMode(ROUGE, OUTPUT);\n  pinMode(ORANGE, OUTPUT);\n  pinMode(VERT, OUTPUT);\n}\n\n// Allume une seule LED et éteint les deux autres\nvoid allumer(int led) {\n  digitalWrite(ROUGE,  led == ROUGE  ? HIGH : LOW);\n  digitalWrite(ORANGE, led == ORANGE ? HIGH : LOW);\n  digitalWrite(VERT,   led == VERT   ? HIGH : LOW);\n}\n\nvoid loop() {\n  allumer(VERT);    // Les voitures passent\n  delay(5000);\n  allumer(ORANGE);  // Attention\n  delay(2000);\n  allumer(ROUGE);   // Stop\n  delay(5000);\n}\n",
+    "code": "// Feu de circulation\nconst int ROUGE  = 10;\nconst int ORANGE = 9;\nconst int VERT   = 8;\n\nvoid setup() {\n  pinMode(ROUGE, OUTPUT);\n  pinMode(ORANGE, OUTPUT);\n  pinMode(VERT, OUTPUT);\n}\n\n// Allume une seule LED et éteint les deux autres\nvoid allumer(int led) {\n  digitalWrite(ROUGE,  led == ROUGE  ? HIGH : LOW);\n  digitalWrite(ORANGE, led == ORANGE ? HIGH : LOW);\n  digitalWrite(VERT,   led == VERT   ? HIGH : LOW);\n}\n\nvoid loop() {\n  allumer(VERT);    // Les voitures passent\n  delay(5000);\n  allumer(ORANGE);  // Attention\n  delay(2000);\n  allumer(ROUGE);   // Stop\n  delay(5000);\n}\n",
     "explications": [
       {
         "ligne": "void allumer(int led)",
@@ -579,18 +579,24 @@ window.ROBOLAB_PROJETS = [
     }
   },
   {
-    "id": "piano-boutons",
+    "id": "chenillard-led",
     "niveau": 1,
     "ordre": 3,
-    "statut": "bientot",
+    "statut": "disponible",
     "carte": "arduino-uno",
+    "duree": 45,
+    "difficulte": 1,
     "titre": {
-      "fr": "Mini piano",
-      "ar": "البيانو الصغير"
+      "fr": "Chenillard à 5 LED",
+      "ar": "سلسلة أضواء متتابعة بـ 5 مصابيح"
     },
     "resume": {
-      "fr": "Joue des notes avec des boutons et un buzzer.",
-      "ar": "اعزف نغمات بواسطة أزرار وطنان."
+      "fr": "Une lumière qui court d'une LED à l'autre, comme sur les enseignes et les voitures de film.",
+      "ar": "ضوء يجري من مصباح إلى آخر، مثل اللافتات المضيئة وسيارات الأفلام."
+    },
+    "objectif": {
+      "fr": "Commander plusieurs LED avec un tableau et une boucle for, au lieu de répéter le même code cinq fois.",
+      "ar": "التحكم في عدة مصابيح بواسطة جدول وحلقة for، بدل تكرار نفس الشفرة خمس مرات."
     },
     "materiel": [
       {
@@ -598,7 +604,1268 @@ window.ROBOLAB_PROJETS = [
         "quantite": 1
       },
       {
+        "id": "breadboard",
+        "quantite": 1
+      },
+      {
+        "id": "led",
+        "quantite": 5
+      },
+      {
+        "id": "resistances",
+        "quantite": 5
+      },
+      {
+        "id": "fils-dupont",
+        "quantite": 7
+      }
+    ],
+    "connexions": [
+      {
+        "composant": "LED 1",
+        "brocheComposant": "Anode (+)",
+        "brocheCarte": "D2",
+        "couleur": "#2563eb",
+        "via": {
+          "fr": "résistance 220 Ω",
+          "ar": "مقاومة 220 أوم"
+        }
+      },
+      {
+        "composant": "LED 2",
+        "brocheComposant": "Anode (+)",
+        "brocheCarte": "D3",
+        "couleur": "#16a34a",
+        "via": {
+          "fr": "résistance 220 Ω",
+          "ar": "مقاومة 220 أوم"
+        }
+      },
+      {
+        "composant": "LED 3",
+        "brocheComposant": "Anode (+)",
+        "brocheCarte": "D4",
+        "couleur": "#f97316",
+        "via": {
+          "fr": "résistance 220 Ω",
+          "ar": "مقاومة 220 أوم"
+        }
+      },
+      {
+        "composant": "LED 4",
+        "brocheComposant": "Anode (+)",
+        "brocheCarte": "D5",
+        "couleur": "#eab308",
+        "via": {
+          "fr": "résistance 220 Ω",
+          "ar": "مقاومة 220 أوم"
+        }
+      },
+      {
+        "composant": "LED 5",
+        "brocheComposant": "Anode (+)",
+        "brocheCarte": "D6",
+        "couleur": "#9333ea",
+        "via": {
+          "fr": "résistance 220 Ω",
+          "ar": "مقاومة 220 أوم"
+        }
+      },
+      {
+        "composant": "5 LED",
+        "brocheComposant": "Cathodes (-)",
+        "brocheCarte": "GND",
+        "couleur": "#334155",
+        "via": null
+      }
+    ],
+    "etapes": [
+      {
+        "titre": {
+          "fr": "Aligner les 5 LED",
+          "ar": "صفّف المصابيح الخمسة"
+        },
+        "texte": {
+          "fr": "Plante les 5 LED côte à côte sur la breadboard, patte longue (+) toujours du même côté.",
+          "ar": "اغرس المصابيح الخمسة جنبا إلى جنب في لوحة التجارب، والرِّجل الطويلة (+) دائما في نفس الجهة."
+        },
+        "image": "assets/images/projets/chenillard-led/etape-1.jpg"
+      },
+      {
+        "titre": {
+          "fr": "Ajouter les résistances",
+          "ar": "أضف المقاومات"
+        },
+        "texte": {
+          "fr": "Relie chaque patte longue à une broche (D2 à D6) en passant par une résistance de 220 Ω.",
+          "ar": "اربط كل رِجل طويلة بمنفذ (من D2 إلى D6) مرورا بمقاومة 220 أوم."
+        },
+        "image": "assets/images/projets/chenillard-led/etape-2.jpg"
+      },
+      {
+        "titre": {
+          "fr": "Relier les masses",
+          "ar": "اربط الأرضي"
+        },
+        "texte": {
+          "fr": "Relie toutes les pattes courtes à la ligne - de la breadboard, puis cette ligne au GND de l'Arduino.",
+          "ar": "اربط كل الأرجل القصيرة بالخط - في لوحة التجارب، ثم اربط هذا الخط بـ GND في الأردوينو."
+        },
+        "image": "assets/images/projets/chenillard-led/etape-3.jpg"
+      },
+      {
+        "titre": {
+          "fr": "Téléverser le code",
+          "ar": "ارفع الشفرة"
+        },
+        "texte": {
+          "fr": "Copie le code, téléverse-le et regarde la lumière aller puis revenir.",
+          "ar": "انسخ الشفرة وارفعها، ثم لاحظ الضوء وهو يذهب ثم يعود."
+        },
+        "image": "assets/images/projets/chenillard-led/etape-4.jpg"
+      },
+      {
+        "titre": {
+          "fr": "Changer la vitesse",
+          "ar": "غيّر السرعة"
+        },
+        "texte": {
+          "fr": "Modifie la valeur de PAUSE (50, puis 300) et observe la différence.",
+          "ar": "غيّر قيمة PAUSE (50 ثم 300) ولاحظ الفرق."
+        },
+        "image": "assets/images/projets/chenillard-led/etape-5.jpg"
+      }
+    ],
+    "bibliotheques": [],
+    "code": "// Chenillard à 5 LED\nconst int LEDS[] = {2, 3, 4, 5, 6};   // Les 5 broches dans un tableau\nconst int NB = 5;\nconst int PAUSE = 100;                // Temps d'allumage en ms\n\nvoid setup() {\n  for (int i = 0; i < NB; i++) {\n    pinMode(LEDS[i], OUTPUT);\n  }\n}\n\nvoid loop() {\n  // Aller : de la première à la dernière LED\n  for (int i = 0; i < NB; i++) {\n    digitalWrite(LEDS[i], HIGH);\n    delay(PAUSE);\n    digitalWrite(LEDS[i], LOW);\n  }\n  // Retour : de l'avant-dernière à la deuxième\n  for (int i = NB - 2; i > 0; i--) {\n    digitalWrite(LEDS[i], HIGH);\n    delay(PAUSE);\n    digitalWrite(LEDS[i], LOW);\n  }\n}\n",
+    "explications": [
+      {
+        "ligne": "const int LEDS[] = {2, 3, 4, 5, 6};",
+        "texte": {
+          "fr": "Un tableau range plusieurs valeurs sous un seul nom. LEDS[0] vaut 2, LEDS[4] vaut 6.",
+          "ar": "الجدول يجمع عدة قيم تحت اسم واحد. LEDS[0] تساوي 2، و LEDS[4] تساوي 6."
+        }
+      },
+      {
+        "ligne": "for (int i = 0; i < NB; i++)",
+        "texte": {
+          "fr": "La boucle for répète le bloc en faisant varier i de 0 à 4 : une fois pour chaque LED.",
+          "ar": "الحلقة for تكرر المقطع مع تغيير i من 0 إلى 4: مرة واحدة لكل مصباح."
+        }
+      },
+      {
+        "ligne": "for (int i = NB - 2; i > 0; i--)",
+        "texte": {
+          "fr": "Pour le retour, i diminue de 3 à 1. On évite ainsi d'allumer deux fois de suite les LED des bouts.",
+          "ar": "في العودة، تتناقص i من 3 إلى 1. هكذا نتجنب إشعال مصباحي الطرفين مرتين متتاليتين."
+        }
+      }
+    ],
+    "wokwiUrl": "https://wokwi.com/projects/new/arduino-uno",
+    "depannage": [
+      {
+        "probleme": {
+          "fr": "Une seule LED ne s'allume pas.",
+          "ar": "مصباح واحد لا يضيء."
+        },
+        "solution": {
+          "fr": "Elle est sûrement à l'envers ou sa résistance n'est pas dans la bonne colonne.",
+          "ar": "على الأرجح هو مقلوب أو مقاومته ليست في العمود الصحيح."
+        }
+      },
+      {
+        "probleme": {
+          "fr": "Les LED s'allument dans le désordre.",
+          "ar": "المصابيح تضيء بدون ترتيب."
+        },
+        "solution": {
+          "fr": "Vérifie que les fils suivent l'ordre D2, D3, D4, D5, D6 de gauche à droite.",
+          "ar": "تحقق من أن الأسلاك تتبع الترتيب D2 ثم D3 ثم D4 ثم D5 ثم D6 من اليسار إلى اليمين."
+        }
+      },
+      {
+        "probleme": {
+          "fr": "Aucune LED ne s'allume.",
+          "ar": "لا يضيء أي مصباح."
+        },
+        "solution": {
+          "fr": "La ligne - de la breadboard n'est sans doute pas reliée au GND.",
+          "ar": "على الأرجح الخط - في لوحة التجارب غير مربوط بـ GND."
+        }
+      }
+    ],
+    "quiz": [
+      {
+        "question": {
+          "fr": "Que vaut LEDS[0] dans ce programme ?",
+          "ar": "كم تساوي LEDS[0] في هذا البرنامج؟"
+        },
+        "choix": [
+          {
+            "fr": "0",
+            "ar": "0"
+          },
+          {
+            "fr": "2",
+            "ar": "2"
+          },
+          {
+            "fr": "6",
+            "ar": "6"
+          }
+        ],
+        "bonne": 1,
+        "explication": {
+          "fr": "Les cases d'un tableau sont numérotées à partir de 0 : la première case contient 2.",
+          "ar": "خانات الجدول مرقمة انطلاقا من 0: الخانة الأولى تحتوي على 2."
+        }
+      },
+      {
+        "question": {
+          "fr": "Combien de fois la première boucle for se répète-t-elle ?",
+          "ar": "كم مرة تتكرر الحلقة for الأولى؟"
+        },
+        "choix": [
+          {
+            "fr": "4 fois",
+            "ar": "4 مرات"
+          },
+          {
+            "fr": "5 fois",
+            "ar": "5 مرات"
+          },
+          {
+            "fr": "6 fois",
+            "ar": "6 مرات"
+          }
+        ],
+        "bonne": 1,
+        "explication": {
+          "fr": "i prend les valeurs 0, 1, 2, 3 et 4 : cela fait 5 tours.",
+          "ar": "تأخذ i القيم 0 و 1 و 2 و 3 و 4: أي 5 دورات."
+        }
+      },
+      {
+        "question": {
+          "fr": "Pourquoi utiliser un tableau ?",
+          "ar": "لماذا نستعمل جدولا؟"
+        },
+        "choix": [
+          {
+            "fr": "Pour écrire moins de code",
+            "ar": "لكتابة شفرة أقصر"
+          },
+          {
+            "fr": "Pour que les LED brillent plus",
+            "ar": "لكي تضيء المصابيح أكثر"
+          },
+          {
+            "fr": "C'est obligatoire",
+            "ar": "لأنه إجباري"
+          }
+        ],
+        "bonne": 0,
+        "explication": {
+          "fr": "Avec un tableau et une boucle, le même code sert pour toutes les LED.",
+          "ar": "بفضل الجدول والحلقة، نفس الشفرة تصلح لكل المصابيح."
+        }
+      }
+    ],
+    "defi": {
+      "fr": "Ajoute une 6e LED sur la broche 7, puis invente un nouvel effet : allumer les LED une par une jusqu'à ce qu'elles soient toutes allumées.",
+      "ar": "أضف مصباحا سادسا على المنفذ 7، ثم ابتكر مؤثرا جديدا: إشعال المصابيح واحدا تلو الآخر حتى تضيء كلها."
+    },
+    "points": 105,
+    "images": {
+      "couverture": "assets/images/projets/chenillard-led/couverture.svg",
+      "cablage": "assets/images/projets/chenillard-led/cablage.svg",
+      "resultat": "assets/images/projets/chenillard-led/resultat.jpg"
+    }
+  },
+  {
+    "id": "bouton-interrupteur",
+    "niveau": 1,
+    "ordre": 4,
+    "statut": "disponible",
+    "carte": "arduino-uno",
+    "duree": 45,
+    "difficulte": 1,
+    "titre": {
+      "fr": "Bouton marche / arrêt",
+      "ar": "زر التشغيل والإطفاء"
+    },
+    "resume": {
+      "fr": "Un appui allume la LED, l'appui suivant l'éteint : comme l'interrupteur de ta chambre.",
+      "ar": "ضغطة تشعل المصباح، والضغطة التالية تطفئه: مثل قاطع الضوء في غرفتك."
+    },
+    "objectif": {
+      "fr": "Lire un bouton avec INPUT_PULLUP, détecter le moment de l'appui et mémoriser un état dans une variable.",
+      "ar": "قراءة زر بواسطة INPUT_PULLUP، واكتشاف لحظة الضغط، وحفظ حالة في متغير."
+    },
+    "materiel": [
+      {
+        "id": "arduino-uno",
+        "quantite": 1
+      },
+      {
+        "id": "breadboard",
+        "quantite": 1
+      },
+      {
         "id": "bouton",
+        "quantite": 1
+      },
+      {
+        "id": "led",
+        "quantite": 1
+      },
+      {
+        "id": "resistances",
+        "quantite": 1
+      },
+      {
+        "id": "fils-dupont",
+        "quantite": 4
+      }
+    ],
+    "connexions": [
+      {
+        "composant": "Bouton",
+        "brocheComposant": "Patte 1",
+        "brocheCarte": "D2",
+        "couleur": "#2563eb",
+        "via": null
+      },
+      {
+        "composant": "Bouton",
+        "brocheComposant": "Patte 2",
+        "brocheCarte": "GND",
+        "couleur": "#334155",
+        "via": null
+      },
+      {
+        "composant": "LED",
+        "brocheComposant": "Anode (+)",
+        "brocheCarte": "D8",
+        "couleur": "#16a34a",
+        "via": {
+          "fr": "résistance 220 Ω",
+          "ar": "مقاومة 220 أوم"
+        }
+      },
+      {
+        "composant": "LED",
+        "brocheComposant": "Cathode (-)",
+        "brocheCarte": "GND",
+        "couleur": "#334155",
+        "via": null
+      }
+    ],
+    "etapes": [
+      {
+        "titre": {
+          "fr": "Placer le bouton",
+          "ar": "ضع الزر"
+        },
+        "texte": {
+          "fr": "Pose le bouton à cheval sur la rainure du milieu de la breadboard.",
+          "ar": "ضع الزر فوق الشق الأوسط للوحة التجارب، بحيث تكون أرجله على الجانبين."
+        },
+        "image": "assets/images/projets/bouton-interrupteur/etape-1.jpg"
+      },
+      {
+        "titre": {
+          "fr": "Câbler le bouton",
+          "ar": "اربط الزر"
+        },
+        "texte": {
+          "fr": "Relie une patte du bouton à D2 et la patte opposée (en diagonale) au GND. Pas besoin de résistance : on utilise celle de l'Arduino.",
+          "ar": "اربط رِجلا من الزر بالمنفذ D2 والرِّجل المقابلة لها (قطريا) بـ GND. لا حاجة إلى مقاومة: نستعمل المقاومة الداخلية للأردوينو."
+        },
+        "image": "assets/images/projets/bouton-interrupteur/etape-2.jpg"
+      },
+      {
+        "titre": {
+          "fr": "Câbler la LED",
+          "ar": "اربط المصباح"
+        },
+        "texte": {
+          "fr": "Patte longue vers D8 à travers une résistance de 220 Ω, patte courte au GND.",
+          "ar": "الرِّجل الطويلة نحو D8 عبر مقاومة 220 أوم، والرِّجل القصيرة بـ GND."
+        },
+        "image": "assets/images/projets/bouton-interrupteur/etape-3.jpg"
+      },
+      {
+        "titre": {
+          "fr": "Téléverser et tester",
+          "ar": "ارفع الشفرة وجرّب"
+        },
+        "texte": {
+          "fr": "Appuie une fois : la LED s'allume. Appuie encore : elle s'éteint.",
+          "ar": "اضغط مرة: يضيء المصباح. اضغط مرة أخرى: ينطفئ."
+        },
+        "image": "assets/images/projets/bouton-interrupteur/etape-4.jpg"
+      },
+      {
+        "titre": {
+          "fr": "Tester sans anti-rebond",
+          "ar": "جرّب بدون مضاد الارتداد"
+        },
+        "texte": {
+          "fr": "Mets delay(50) en commentaire et appuie plusieurs fois : la LED se trompe parfois. C'est le rebond du bouton.",
+          "ar": "ضع delay(50) في تعليق واضغط عدة مرات: المصباح يخطئ أحيانا. هذا هو ارتداد الزر."
+        },
+        "image": "assets/images/projets/bouton-interrupteur/etape-5.jpg"
+      }
+    ],
+    "bibliotheques": [],
+    "code": "// Bouton marche / arrêt\nconst int BOUTON = 2;   // Bouton entre D2 et GND\nconst int LED = 8;\n\nbool ledAllumee = false;\nint etatPrecedent = HIGH;   // HIGH = relâché (INPUT_PULLUP)\n\nvoid setup() {\n  pinMode(BOUTON, INPUT_PULLUP);   // Résistance interne activée\n  pinMode(LED, OUTPUT);\n}\n\nvoid loop() {\n  int etat = digitalRead(BOUTON);\n  // On réagit seulement au moment où le bouton s'enfonce\n  if (etatPrecedent == HIGH && etat == LOW) {\n    ledAllumee = !ledAllumee;                 // On inverse l'état\n    digitalWrite(LED, ledAllumee ? HIGH : LOW);\n    delay(50);                                // Anti-rebond\n  }\n  etatPrecedent = etat;\n}\n",
+    "explications": [
+      {
+        "ligne": "pinMode(BOUTON, INPUT_PULLUP);",
+        "texte": {
+          "fr": "Active la résistance interne : la broche lit HIGH au repos et LOW quand on appuie.",
+          "ar": "تشغّل المقاومة الداخلية: المنفذ يقرأ HIGH في حالة الراحة و LOW عند الضغط."
+        }
+      },
+      {
+        "ligne": "if (etatPrecedent == HIGH && etat == LOW)",
+        "texte": {
+          "fr": "On compare l'état d'avant et l'état actuel : on ne réagit qu'au moment précis de l'appui, pas tant qu'on garde le doigt dessus.",
+          "ar": "نقارن الحالة السابقة بالحالة الحالية: لا نتفاعل إلا في لحظة الضغط بالضبط، وليس طوال بقاء الإصبع على الزر."
+        }
+      },
+      {
+        "ligne": "ledAllumee = !ledAllumee;",
+        "texte": {
+          "fr": "Le ! inverse la valeur : vrai devient faux, faux devient vrai.",
+          "ar": "العلامة ! تعكس القيمة: الصحيح يصبح خاطئا، والخاطئ يصبح صحيحا."
+        }
+      },
+      {
+        "ligne": "delay(50);",
+        "texte": {
+          "fr": "Un bouton « rebondit » pendant quelques millisecondes. Cette petite pause évite de compter plusieurs appuis.",
+          "ar": "الزر « يرتد » لبضع ميلي ثوان. هذه الاستراحة القصيرة تمنع احتساب عدة ضغطات."
+        }
+      }
+    ],
+    "wokwiUrl": "https://wokwi.com/projects/new/arduino-uno",
+    "depannage": [
+      {
+        "probleme": {
+          "fr": "La LED reste toujours allumée ou toujours éteinte.",
+          "ar": "المصباح يبقى دائما مشتعلا أو دائما مطفأ."
+        },
+        "solution": {
+          "fr": "Les deux pattes du bouton sont peut-être reliées en permanence : utilise deux pattes en diagonale.",
+          "ar": "ربما رِجلا الزر متصلتان بشكل دائم: استعمل رِجلين متقابلتين قطريا."
+        }
+      },
+      {
+        "probleme": {
+          "fr": "La LED change plusieurs fois pour un seul appui.",
+          "ar": "المصباح يتغير عدة مرات بضغطة واحدة."
+        },
+        "solution": {
+          "fr": "Augmente l'anti-rebond : delay(80) au lieu de delay(50).",
+          "ar": "زد مدة مضاد الارتداد: delay(80) بدل delay(50)."
+        }
+      },
+      {
+        "probleme": {
+          "fr": "Rien ne se passe quand j'appuie.",
+          "ar": "لا يحدث شيء عندما أضغط."
+        },
+        "solution": {
+          "fr": "Vérifie que le bouton est relié à D2 et au GND, et que le code contient bien INPUT_PULLUP.",
+          "ar": "تحقق من أن الزر مربوط بـ D2 وبـ GND، وأن الشفرة تحتوي فعلا على INPUT_PULLUP."
+        }
+      }
+    ],
+    "quiz": [
+      {
+        "question": {
+          "fr": "Avec INPUT_PULLUP, que lit la broche quand on appuie ?",
+          "ar": "مع INPUT_PULLUP، ماذا يقرأ المنفذ عند الضغط؟"
+        },
+        "choix": [
+          {
+            "fr": "HIGH",
+            "ar": "HIGH"
+          },
+          {
+            "fr": "LOW",
+            "ar": "LOW"
+          },
+          {
+            "fr": "1023",
+            "ar": "1023"
+          }
+        ],
+        "bonne": 1,
+        "explication": {
+          "fr": "Le bouton relie la broche au GND : elle lit LOW. La logique est inversée.",
+          "ar": "الزر يربط المنفذ بـ GND: فيقرأ LOW. المنطق معكوس."
+        }
+      },
+      {
+        "question": {
+          "fr": "Que fait l'opérateur ! devant une variable bool ?",
+          "ar": "ماذا تفعل العلامة ! أمام متغير من نوع bool؟"
+        },
+        "choix": [
+          {
+            "fr": "Il l'inverse",
+            "ar": "تعكسه"
+          },
+          {
+            "fr": "Il l'efface",
+            "ar": "تمحوه"
+          },
+          {
+            "fr": "Il l'affiche",
+            "ar": "تعرضه"
+          }
+        ],
+        "bonne": 0,
+        "explication": {
+          "fr": "!true donne false et !false donne true.",
+          "ar": "!true تعطي false و !false تعطي true."
+        }
+      },
+      {
+        "question": {
+          "fr": "À quoi sert la variable etatPrecedent ?",
+          "ar": "ما فائدة المتغير etatPrecedent؟"
+        },
+        "choix": [
+          {
+            "fr": "À détecter le moment de l'appui",
+            "ar": "اكتشاف لحظة الضغط"
+          },
+          {
+            "fr": "À compter le temps",
+            "ar": "حساب الوقت"
+          },
+          {
+            "fr": "À régler la luminosité",
+            "ar": "ضبط الإضاءة"
+          }
+        ],
+        "bonne": 0,
+        "explication": {
+          "fr": "En la comparant à l'état actuel, on sait si le bouton vient juste d'être enfoncé.",
+          "ar": "بمقارنته بالحالة الحالية، نعرف هل ضُغط الزر للتو."
+        }
+      },
+      {
+        "question": {
+          "fr": "Qu'est-ce que le rebond d'un bouton ?",
+          "ar": "ما هو ارتداد الزر؟"
+        },
+        "choix": [
+          {
+            "fr": "Des contacts rapides et parasites au moment de l'appui",
+            "ar": "اتصالات سريعة ومشوشة لحظة الضغط"
+          },
+          {
+            "fr": "Le bouton qui saute de la breadboard",
+            "ar": "قفز الزر من لوحة التجارب"
+          },
+          {
+            "fr": "Un bouton cassé",
+            "ar": "زر مكسور"
+          }
+        ],
+        "bonne": 0,
+        "explication": {
+          "fr": "Le métal vibre un court instant : l'Arduino, très rapide, peut voir plusieurs appuis.",
+          "ar": "المعدن يهتز لحظة قصيرة: والأردوينو السريع جدا قد يرى عدة ضغطات."
+        }
+      }
+    ],
+    "defi": {
+      "fr": "Ajoute un compteur : la LED clignote autant de fois que le nombre d'appuis depuis le démarrage (affiche aussi ce nombre au moniteur série).",
+      "ar": "أضف عدّادا: يومض المصباح بعدد الضغطات منذ التشغيل (واعرض هذا العدد أيضا في الشاشة التسلسلية)."
+    },
+    "points": 115,
+    "images": {
+      "couverture": "assets/images/projets/bouton-interrupteur/couverture.svg",
+      "cablage": "assets/images/projets/bouton-interrupteur/cablage.svg",
+      "resultat": "assets/images/projets/bouton-interrupteur/resultat.jpg"
+    }
+  },
+  {
+    "id": "variateur-potentiometre",
+    "niveau": 1,
+    "ordre": 5,
+    "statut": "disponible",
+    "carte": "arduino-uno",
+    "duree": 45,
+    "difficulte": 1,
+    "titre": {
+      "fr": "Variateur de lumière",
+      "ar": "مُعدِّل شدة الضوء"
+    },
+    "resume": {
+      "fr": "Tourne le bouton du potentiomètre : la LED brille plus ou moins fort.",
+      "ar": "أدر مقبض مقياس الجهد: يضيء المصباح بقوة أكبر أو أقل."
+    },
+    "objectif": {
+      "fr": "Lire une valeur analogique avec analogRead, la convertir avec map et régler la luminosité d'une LED avec la PWM (analogWrite).",
+      "ar": "قراءة قيمة تماثلية بالدالة analogRead، وتحويلها بالدالة map، وضبط إضاءة مصباح بواسطة PWM (analogWrite)."
+    },
+    "materiel": [
+      {
+        "id": "arduino-uno",
+        "quantite": 1
+      },
+      {
+        "id": "breadboard",
+        "quantite": 1
+      },
+      {
+        "id": "potentiometre",
+        "quantite": 1
+      },
+      {
+        "id": "led",
+        "quantite": 1
+      },
+      {
+        "id": "resistances",
+        "quantite": 1
+      },
+      {
+        "id": "fils-dupont",
+        "quantite": 6
+      }
+    ],
+    "connexions": [
+      {
+        "composant": "Potentiomètre",
+        "brocheComposant": "Patte gauche",
+        "brocheCarte": "5V",
+        "couleur": "#e11d48",
+        "via": null
+      },
+      {
+        "composant": "Potentiomètre",
+        "brocheComposant": "Curseur (milieu)",
+        "brocheCarte": "A0",
+        "couleur": "#2563eb",
+        "via": null
+      },
+      {
+        "composant": "Potentiomètre",
+        "brocheComposant": "Patte droite",
+        "brocheCarte": "GND",
+        "couleur": "#334155",
+        "via": null
+      },
+      {
+        "composant": "LED",
+        "brocheComposant": "Anode (+)",
+        "brocheCarte": "D9",
+        "couleur": "#16a34a",
+        "via": {
+          "fr": "résistance 220 Ω",
+          "ar": "مقاومة 220 أوم"
+        }
+      },
+      {
+        "composant": "LED",
+        "brocheComposant": "Cathode (-)",
+        "brocheCarte": "GND",
+        "couleur": "#334155",
+        "via": null
+      }
+    ],
+    "etapes": [
+      {
+        "titre": {
+          "fr": "Brancher le potentiomètre",
+          "ar": "اربط مقياس الجهد"
+        },
+        "texte": {
+          "fr": "Patte de gauche au 5V, patte de droite au GND et patte du milieu (le curseur) sur A0.",
+          "ar": "الرِّجل اليسرى بـ 5V، والرِّجل اليمنى بـ GND، والرِّجل الوسطى (المنزلق) بالمنفذ A0."
+        },
+        "image": "assets/images/projets/variateur-potentiometre/etape-1.jpg"
+      },
+      {
+        "titre": {
+          "fr": "Brancher la LED sur une broche ~",
+          "ar": "اربط المصباح بمنفذ ~"
+        },
+        "texte": {
+          "fr": "Patte longue sur D9 à travers une résistance de 220 Ω : la broche 9 porte le signe ~, elle sait faire de la PWM.",
+          "ar": "الرِّجل الطويلة بالمنفذ D9 عبر مقاومة 220 أوم: المنفذ 9 يحمل العلامة ~، أي أنه يدعم PWM."
+        },
+        "image": "assets/images/projets/variateur-potentiometre/etape-2.jpg"
+      },
+      {
+        "titre": {
+          "fr": "Téléverser le code",
+          "ar": "ارفع الشفرة"
+        },
+        "texte": {
+          "fr": "Téléverse le programme et ouvre le moniteur série à 9600 bauds.",
+          "ar": "ارفع البرنامج وافتح الشاشة التسلسلية بسرعة 9600."
+        },
+        "image": "assets/images/projets/variateur-potentiometre/etape-3.jpg"
+      },
+      {
+        "titre": {
+          "fr": "Observer les valeurs",
+          "ar": "لاحظ القيم"
+        },
+        "texte": {
+          "fr": "Tourne le potentiomètre : la valeur lue va de 0 à 1023 et la luminosité de 0 à 255.",
+          "ar": "أدر مقياس الجهد: القيمة المقروءة تتغير من 0 إلى 1023، والإضاءة من 0 إلى 255."
+        },
+        "image": "assets/images/projets/variateur-potentiometre/etape-4.jpg"
+      },
+      {
+        "titre": {
+          "fr": "Essayer une broche sans ~",
+          "ar": "جرّب منفذا بدون ~"
+        },
+        "texte": {
+          "fr": "Déplace la LED sur D8 (et change le code) : elle ne fait plus qu'allumé ou éteint. La PWM ne marche que sur les broches ~.",
+          "ar": "انقل المصباح إلى D8 (وغيّر الشفرة): لم يعد إلا مشتعلا أو مطفأ. PWM لا يعمل إلا على المنافذ ~."
+        },
+        "image": "assets/images/projets/variateur-potentiometre/etape-5.jpg"
+      }
+    ],
+    "bibliotheques": [],
+    "code": "// Variateur de lumière\nconst int POT = A0;\nconst int LED = 9;   // Broche ~9 : PWM\n\nvoid setup() {\n  pinMode(LED, OUTPUT);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  int valeur = analogRead(POT);                    // 0 à 1023\n  int luminosite = map(valeur, 0, 1023, 0, 255);   // 0 à 255\n  analogWrite(LED, luminosite);\n\n  Serial.print(\"Potentiometre : \");\n  Serial.print(valeur);\n  Serial.print(\"  LED : \");\n  Serial.println(luminosite);\n  delay(50);\n}\n",
+    "explications": [
+      {
+        "ligne": "analogRead(POT)",
+        "texte": {
+          "fr": "Mesure la tension du curseur et donne un nombre entre 0 (0 V) et 1023 (5 V).",
+          "ar": "تقيس توتر المنزلق وتعطي عددا بين 0 (0 فولط) و 1023 (5 فولط)."
+        }
+      },
+      {
+        "ligne": "map(valeur, 0, 1023, 0, 255)",
+        "texte": {
+          "fr": "Convertit la plage 0..1023 du capteur en plage 0..255 attendue par analogWrite.",
+          "ar": "تحوّل مجال المستشعر 0..1023 إلى المجال 0..255 الذي تنتظره analogWrite."
+        }
+      },
+      {
+        "ligne": "analogWrite(LED, luminosite);",
+        "texte": {
+          "fr": "PWM : la broche s'allume et s'éteint très vite. Plus la valeur est grande, plus elle reste allumée longtemps.",
+          "ar": "PWM: المنفذ يشتعل وينطفئ بسرعة كبيرة. كلما كبرت القيمة، طالت مدة الاشتعال."
+        }
+      },
+      {
+        "ligne": "Serial.println(luminosite);",
+        "texte": {
+          "fr": "Affiche la valeur et va à la ligne : pratique pour vérifier le montage.",
+          "ar": "تعرض القيمة ثم ترجع إلى السطر: مفيدة للتحقق من التركيب."
+        }
+      }
+    ],
+    "wokwiUrl": "https://wokwi.com/projects/new/arduino-uno",
+    "depannage": [
+      {
+        "probleme": {
+          "fr": "La valeur lue reste à 0 ou à 1023.",
+          "ar": "القيمة المقروءة تبقى 0 أو 1023."
+        },
+        "solution": {
+          "fr": "La patte du milieu n'est pas sur A0, ou une patte du bord n'est pas branchée.",
+          "ar": "الرِّجل الوسطى ليست على A0، أو إحدى الرِّجلين الجانبيتين غير مربوطة."
+        }
+      },
+      {
+        "probleme": {
+          "fr": "La LED est allumée ou éteinte, sans intermédiaire.",
+          "ar": "المصباح مشتعل أو مطفأ فقط، دون درجات بينهما."
+        },
+        "solution": {
+          "fr": "La LED est sur une broche sans ~. Utilise 3, 5, 6, 9, 10 ou 11.",
+          "ar": "المصباح على منفذ بدون ~. استعمل 3 أو 5 أو 6 أو 9 أو 10 أو 11."
+        }
+      },
+      {
+        "probleme": {
+          "fr": "La lumière varie à l'envers.",
+          "ar": "الضوء يتغير بشكل معكوس."
+        },
+        "solution": {
+          "fr": "Inverse les fils 5V et GND du potentiomètre, ou écris map(valeur, 0, 1023, 255, 0).",
+          "ar": "اعكس سلكي 5V و GND لمقياس الجهد، أو اكتب map(valeur, 0, 1023, 255, 0)."
+        }
+      }
+    ],
+    "quiz": [
+      {
+        "question": {
+          "fr": "Quelle est la plus grande valeur que peut donner analogRead ?",
+          "ar": "ما أكبر قيمة يمكن أن تعطيها analogRead؟"
+        },
+        "choix": [
+          {
+            "fr": "255",
+            "ar": "255"
+          },
+          {
+            "fr": "1023",
+            "ar": "1023"
+          },
+          {
+            "fr": "5",
+            "ar": "5"
+          }
+        ],
+        "bonne": 1,
+        "explication": {
+          "fr": "Le convertisseur de l'Uno découpe 0..5 V en 1024 niveaux : de 0 à 1023.",
+          "ar": "محوّل أونو يقسم 0..5 فولط إلى 1024 مستوى: من 0 إلى 1023."
+        }
+      },
+      {
+        "question": {
+          "fr": "Quelle valeur maximale accepte analogWrite ?",
+          "ar": "ما القيمة القصوى التي تقبلها analogWrite؟"
+        },
+        "choix": [
+          {
+            "fr": "1023",
+            "ar": "1023"
+          },
+          {
+            "fr": "100",
+            "ar": "100"
+          },
+          {
+            "fr": "255",
+            "ar": "255"
+          }
+        ],
+        "bonne": 2,
+        "explication": {
+          "fr": "analogWrite va de 0 (éteint) à 255 (allumé en permanence).",
+          "ar": "analogWrite تتراوح بين 0 (مطفأ) و 255 (مشتعل باستمرار)."
+        }
+      },
+      {
+        "question": {
+          "fr": "Sur quelle broche la PWM fonctionne-t-elle ?",
+          "ar": "على أي منفذ يعمل PWM؟"
+        },
+        "choix": [
+          {
+            "fr": "D8",
+            "ar": "D8"
+          },
+          {
+            "fr": "D9",
+            "ar": "D9"
+          },
+          {
+            "fr": "D13",
+            "ar": "D13"
+          }
+        ],
+        "bonne": 1,
+        "explication": {
+          "fr": "Seules les broches marquées ~ (3, 5, 6, 9, 10, 11) font de la PWM sur l'Uno.",
+          "ar": "المنافذ التي تحمل العلامة ~ (3 و 5 و 6 و 9 و 10 و 11) هي وحدها التي تدعم PWM في أونو."
+        }
+      },
+      {
+        "question": {
+          "fr": "À quoi sert map() ici ?",
+          "ar": "ما فائدة map() هنا؟"
+        },
+        "choix": [
+          {
+            "fr": "À convertir 0..1023 en 0..255",
+            "ar": "تحويل 0..1023 إلى 0..255"
+          },
+          {
+            "fr": "À dessiner une carte",
+            "ar": "رسم خريطة"
+          },
+          {
+            "fr": "À ralentir le programme",
+            "ar": "إبطاء البرنامج"
+          }
+        ],
+        "bonne": 0,
+        "explication": {
+          "fr": "map() fait une règle de trois : elle passe d'une plage de valeurs à une autre.",
+          "ar": "map() تطبق قاعدة التناسب: تنقل القيمة من مجال إلى آخر."
+        }
+      }
+    ],
+    "defi": {
+      "fr": "Remplace la LED par un servomoteur sur la broche 9 : le potentiomètre doit commander l'angle de 0 à 180°.",
+      "ar": "عوّض المصباح بمحرك سيرفو على المنفذ 9: يجب أن يتحكم مقياس الجهد في الزاوية من 0 إلى 180 درجة."
+    },
+    "points": 115,
+    "images": {
+      "couverture": "assets/images/projets/variateur-potentiometre/couverture.svg",
+      "cablage": "assets/images/projets/variateur-potentiometre/cablage.svg",
+      "resultat": "assets/images/projets/variateur-potentiometre/resultat.jpg"
+    }
+  },
+  {
+    "id": "piano-boutons",
+    "niveau": 1,
+    "ordre": 6,
+    "statut": "disponible",
+    "carte": "arduino-uno",
+    "duree": 60,
+    "difficulte": 1,
+    "titre": {
+      "fr": "Mini piano",
+      "ar": "البيانو الصغير"
+    },
+    "resume": {
+      "fr": "Quatre boutons, quatre notes : joue Do, Ré, Mi, Fa avec un buzzer passif.",
+      "ar": "أربعة أزرار وأربع نغمات: اعزف دو، ري، مي، فا بواسطة طنان خامل."
+    },
+    "objectif": {
+      "fr": "Lire plusieurs boutons avec des tableaux et produire des notes de musique avec tone() et noTone().",
+      "ar": "قراءة عدة أزرار بواسطة الجداول وإصدار نغمات موسيقية بالدالتين tone() و noTone()."
+    },
+    "materiel": [
+      {
+        "id": "arduino-uno",
+        "quantite": 1
+      },
+      {
+        "id": "breadboard",
+        "quantite": 1
+      },
+      {
+        "id": "bouton",
+        "quantite": 4
+      },
+      {
+        "id": "buzzer",
+        "quantite": 1
+      },
+      {
+        "id": "fils-dupont",
+        "quantite": 10
+      }
+    ],
+    "connexions": [
+      {
+        "composant": "Bouton Do",
+        "brocheComposant": "Patte 1",
+        "brocheCarte": "D2",
+        "couleur": "#2563eb",
+        "via": null
+      },
+      {
+        "composant": "Bouton Ré",
+        "brocheComposant": "Patte 1",
+        "brocheCarte": "D3",
+        "couleur": "#16a34a",
+        "via": null
+      },
+      {
+        "composant": "Bouton Mi",
+        "brocheComposant": "Patte 1",
+        "brocheCarte": "D4",
+        "couleur": "#f97316",
+        "via": null
+      },
+      {
+        "composant": "Bouton Fa",
+        "brocheComposant": "Patte 1",
+        "brocheCarte": "D5",
+        "couleur": "#eab308",
+        "via": null
+      },
+      {
+        "composant": "4 boutons",
+        "brocheComposant": "Patte 2",
+        "brocheCarte": "GND",
+        "couleur": "#334155",
+        "via": null
+      },
+      {
+        "composant": "Buzzer passif",
+        "brocheComposant": "+",
+        "brocheCarte": "D8",
+        "couleur": "#9333ea",
+        "via": null
+      },
+      {
+        "composant": "Buzzer passif",
+        "brocheComposant": "-",
+        "brocheCarte": "GND",
+        "couleur": "#334155",
+        "via": null
+      }
+    ],
+    "etapes": [
+      {
+        "titre": {
+          "fr": "Vérifier le buzzer",
+          "ar": "تحقق من الطنان"
+        },
+        "texte": {
+          "fr": "Il faut un buzzer passif. Test : branche-le sur 5V et GND. S'il bipe tout seul, il est actif et ne jouera qu'une seule note.",
+          "ar": "يلزم طنان خامل. اختبار: اربطه بـ 5V و GND. إذا صفر وحده فهو نشيط ولن يعزف إلا نغمة واحدة."
+        },
+        "image": "assets/images/projets/piano-boutons/etape-1.jpg"
+      },
+      {
+        "titre": {
+          "fr": "Placer les 4 boutons",
+          "ar": "ضع الأزرار الأربعة"
+        },
+        "texte": {
+          "fr": "Pose les boutons à cheval sur la rainure du milieu, bien espacés comme les touches d'un clavier.",
+          "ar": "ضع الأزرار فوق الشق الأوسط، متباعدة جيدا مثل مفاتيح لوحة البيانو."
+        },
+        "image": "assets/images/projets/piano-boutons/etape-2.jpg"
+      },
+      {
+        "titre": {
+          "fr": "Câbler les boutons",
+          "ar": "اربط الأزرار"
+        },
+        "texte": {
+          "fr": "Une patte de chaque bouton va sur D2, D3, D4 et D5. La patte opposée va sur la ligne - reliée au GND.",
+          "ar": "رِجل من كل زر تذهب إلى D2 و D3 و D4 و D5. والرِّجل المقابلة تذهب إلى الخط - المربوط بـ GND."
+        },
+        "image": "assets/images/projets/piano-boutons/etape-3.jpg"
+      },
+      {
+        "titre": {
+          "fr": "Câbler le buzzer",
+          "ar": "اربط الطنان"
+        },
+        "texte": {
+          "fr": "Patte + (longue) sur D8, patte - au GND.",
+          "ar": "الرِّجل + (الطويلة) بالمنفذ D8، والرِّجل - بـ GND."
+        },
+        "image": "assets/images/projets/piano-boutons/etape-4.jpg"
+      },
+      {
+        "titre": {
+          "fr": "Jouer",
+          "ar": "اعزف"
+        },
+        "texte": {
+          "fr": "Téléverse le code et joue la gamme Do, Ré, Mi, Fa. Essaie de jouer une comptine.",
+          "ar": "ارفع الشفرة واعزف السلم دو، ري، مي، فا. حاول عزف أنشودة قصيرة."
+        },
+        "image": "assets/images/projets/piano-boutons/etape-5.jpg"
+      }
+    ],
+    "bibliotheques": [],
+    "code": "// Mini piano (buzzer PASSIF obligatoire)\nconst int BOUTONS[] = {2, 3, 4, 5};\nconst int NOTES[] = {262, 294, 330, 349};   // Do, Ré, Mi, Fa en hertz\nconst int BUZZER = 8;\n\nvoid setup() {\n  for (int i = 0; i < 4; i++) {\n    pinMode(BOUTONS[i], INPUT_PULLUP);\n  }\n  pinMode(BUZZER, OUTPUT);\n}\n\nvoid loop() {\n  int note = 0;                         // 0 = aucun bouton appuyé\n  for (int i = 0; i < 4; i++) {\n    if (digitalRead(BOUTONS[i]) == LOW) {\n      note = NOTES[i];\n    }\n  }\n  if (note > 0) {\n    tone(BUZZER, note);                 // Joue la note tant qu'on appuie\n  } else {\n    noTone(BUZZER);                     // Silence\n  }\n}\n",
+    "explications": [
+      {
+        "ligne": "const int NOTES[] = {262, 294, 330, 349};",
+        "texte": {
+          "fr": "Chaque note est une fréquence en hertz : le nombre de vibrations par seconde. Plus il est grand, plus le son est aigu.",
+          "ar": "كل نغمة تردد بالهرتز: عدد الاهتزازات في الثانية. كلما كبر العدد، صار الصوت أحد."
+        }
+      },
+      {
+        "ligne": "note = NOTES[i];",
+        "texte": {
+          "fr": "Le bouton numéro i joue la note numéro i : les deux tableaux sont rangés dans le même ordre.",
+          "ar": "الزر رقم i يعزف النغمة رقم i: الجدولان مرتبان بنفس الترتيب."
+        }
+      },
+      {
+        "ligne": "tone(BUZZER, note);",
+        "texte": {
+          "fr": "Fait vibrer le buzzer passif à la fréquence demandée. Un buzzer actif ne peut pas le faire.",
+          "ar": "تجعل الطنان الخامل يهتز بالتردد المطلوب. الطنان النشيط لا يستطيع ذلك."
+        }
+      },
+      {
+        "ligne": "noTone(BUZZER);",
+        "texte": {
+          "fr": "Arrête le son quand aucun bouton n'est appuyé.",
+          "ar": "توقف الصوت عندما لا يكون أي زر مضغوطا."
+        }
+      }
+    ],
+    "wokwiUrl": "https://wokwi.com/projects/new/arduino-uno",
+    "depannage": [
+      {
+        "probleme": {
+          "fr": "Toutes les touches font le même son.",
+          "ar": "كل الأزرار تصدر نفس الصوت."
+        },
+        "solution": {
+          "fr": "Ton buzzer est actif : il ne sait jouer qu'une note. Remplace-le par un buzzer passif.",
+          "ar": "طنانك نشيط: لا يعرف إلا نغمة واحدة. عوّضه بطنان خامل."
+        }
+      },
+      {
+        "probleme": {
+          "fr": "Le buzzer sonne sans arrêt.",
+          "ar": "الطنان يصفر بلا توقف."
+        },
+        "solution": {
+          "fr": "Un bouton est relié en permanence : tourne-le d'un quart de tour sur la breadboard.",
+          "ar": "أحد الأزرار مربوط بشكل دائم: أدره ربع دورة في لوحة التجارب."
+        }
+      },
+      {
+        "probleme": {
+          "fr": "Un bouton ne joue rien.",
+          "ar": "أحد الأزرار لا يعزف شيئا."
+        },
+        "solution": {
+          "fr": "Vérifie son fil vers D2 à D5 et sa patte reliée au GND.",
+          "ar": "تحقق من سلكه نحو D2 إلى D5 ومن رِجله المربوطة بـ GND."
+        }
+      }
+    ],
+    "quiz": [
+      {
+        "question": {
+          "fr": "Quel type de buzzer faut-il pour jouer plusieurs notes ?",
+          "ar": "أي نوع من الطنانات يلزم لعزف عدة نغمات؟"
+        },
+        "choix": [
+          {
+            "fr": "Un buzzer actif",
+            "ar": "طنان نشيط"
+          },
+          {
+            "fr": "Un buzzer passif",
+            "ar": "طنان خامل"
+          },
+          {
+            "fr": "N'importe lequel",
+            "ar": "أي نوع"
+          }
+        ],
+        "bonne": 1,
+        "explication": {
+          "fr": "Le buzzer passif suit la fréquence envoyée par tone(). L'actif a sa propre note fixe.",
+          "ar": "الطنان الخامل يتبع التردد الذي ترسله tone(). أما النشيط فله نغمة ثابتة خاصة به."
+        }
+      },
+      {
+        "question": {
+          "fr": "Quelle fonction arrête le son ?",
+          "ar": "ما الدالة التي توقف الصوت؟"
+        },
+        "choix": [
+          {
+            "fr": "tone()",
+            "ar": "tone()"
+          },
+          {
+            "fr": "noTone()",
+            "ar": "noTone()"
+          },
+          {
+            "fr": "delay()",
+            "ar": "delay()"
+          }
+        ],
+        "bonne": 1,
+        "explication": {
+          "fr": "noTone(broche) coupe la note en cours.",
+          "ar": "noTone(broche) توقف النغمة الجارية."
+        }
+      },
+      {
+        "question": {
+          "fr": "Si on double une fréquence (262 → 524 Hz), le son devient :",
+          "ar": "إذا ضاعفنا التردد (262 ← 524 هرتز)، يصبح الصوت:"
+        },
+        "choix": [
+          {
+            "fr": "Plus aigu",
+            "ar": "أحدّ"
+          },
+          {
+            "fr": "Plus grave",
+            "ar": "أغلظ"
+          },
+          {
+            "fr": "Plus fort",
+            "ar": "أقوى"
+          }
+        ],
+        "bonne": 0,
+        "explication": {
+          "fr": "Doubler la fréquence donne la même note, une octave plus haut.",
+          "ar": "مضاعفة التردد تعطي نفس النغمة، أعلى بثُمن (أوكتاف)."
+        }
+      },
+      {
+        "question": {
+          "fr": "Pourquoi les boutons n'ont-ils pas de résistance ?",
+          "ar": "لماذا لا توجد مقاومة مع الأزرار؟"
+        },
+        "choix": [
+          {
+            "fr": "Grâce à INPUT_PULLUP",
+            "ar": "بفضل INPUT_PULLUP"
+          },
+          {
+            "fr": "Ils n'en ont jamais besoin",
+            "ar": "لا تحتاجها أبدا"
+          },
+          {
+            "fr": "Le buzzer la remplace",
+            "ar": "الطنان يعوضها"
+          }
+        ],
+        "bonne": 0,
+        "explication": {
+          "fr": "INPUT_PULLUP active une résistance cachée à l'intérieur de l'Arduino.",
+          "ar": "INPUT_PULLUP تشغّل مقاومة مخفية داخل الأردوينو."
+        }
+      }
+    ],
+    "defi": {
+      "fr": "Ajoute une 5e touche (Sol = 392 Hz) sur la broche 6, puis un bouton qui rejoue automatiquement une petite mélodie enregistrée dans deux tableaux (notes et durées).",
+      "ar": "أضف زرا خامسا (صول = 392 هرتز) على المنفذ 6، ثم زرا يعيد تلقائيا عزف لحن قصير محفوظ في جدولين (النغمات والمدد)."
+    },
+    "points": 115,
+    "images": {
+      "couverture": "assets/images/projets/piano-boutons/couverture.svg",
+      "cablage": "assets/images/projets/piano-boutons/cablage.svg",
+      "resultat": "assets/images/projets/piano-boutons/resultat.jpg"
+    }
+  },
+  {
+    "id": "melodie-buzzer",
+    "niveau": 1,
+    "ordre": 7,
+    "statut": "bientot",
+    "carte": "arduino-uno",
+    "titre": {
+      "fr": "Mélodie au buzzer",
+      "ar": "لحن بالطنان"
+    },
+    "resume": {
+      "fr": "Joue une vraie petite mélodie avec un buzzer passif, des tableaux de notes et de durées.",
+      "ar": "اعزف لحنا قصيرا حقيقيا بطنان خامل وجدولين للنغمات والمدد."
+    },
+    "materiel": [
+      {
+        "id": "arduino-uno",
+        "quantite": 1
+      },
+      {
+        "id": "breadboard",
         "quantite": 1
       },
       {
@@ -606,12 +1873,60 @@ window.ROBOLAB_PROJETS = [
         "quantite": 1
       },
       {
-        "id": "breadboard",
-        "quantite": 1
+        "id": "fils-dupont",
+        "quantite": 2
       }
     ],
     "images": {
-      "couverture": "assets/images/projets/piano-boutons/couverture.svg"
+      "couverture": "assets/images/projets/melodie-buzzer/couverture.svg"
+    }
+  },
+  {
+    "id": "jeu-reflexes",
+    "niveau": 1,
+    "ordre": 8,
+    "statut": "bientot",
+    "carte": "arduino-uno",
+    "titre": {
+      "fr": "Jeu de réflexes",
+      "ar": "لعبة ردود الفعل"
+    },
+    "resume": {
+      "fr": "Une LED s'allume au hasard : le premier qui appuie sur son bouton gagne.",
+      "ar": "يضيء مصباح في لحظة عشوائية: أول من يضغط على زره يفوز."
+    },
+    "materiel": [
+      {
+        "id": "arduino-uno",
+        "quantite": 1
+      },
+      {
+        "id": "breadboard",
+        "quantite": 1
+      },
+      {
+        "id": "led",
+        "quantite": 3
+      },
+      {
+        "id": "bouton",
+        "quantite": 2
+      },
+      {
+        "id": "resistances",
+        "quantite": 3
+      },
+      {
+        "id": "buzzer",
+        "quantite": 1
+      },
+      {
+        "id": "fils-dupont",
+        "quantite": 10
+      }
+    ],
+    "images": {
+      "couverture": "assets/images/projets/jeu-reflexes/couverture.svg"
     }
   },
   {
@@ -765,7 +2080,7 @@ window.ROBOLAB_PROJETS = [
       }
     ],
     "bibliotheques": [],
-    "code": "// Projet 3 : Lampe automatique avec LDR\nconst int CAPTEUR = A0;   // Point milieu LDR / résistance 10 kΩ\nconst int LED = 9;\nconst int SEUIL = 400;    // À ajuster selon la lumière de la salle\n\nvoid setup() {\n  pinMode(LED, OUTPUT);\n  Serial.begin(9600);     // Pour afficher les valeurs\n}\n\nvoid loop() {\n  int lumiere = analogRead(CAPTEUR);  // Valeur entre 0 et 1023\n  Serial.print(\"Lumiere : \");\n  Serial.println(lumiere);\n\n  if (lumiere < SEUIL) {\n    digitalWrite(LED, HIGH);  // Il fait sombre : on allume\n  } else {\n    digitalWrite(LED, LOW);   // Il fait clair : on éteint\n  }\n  delay(200);\n}\n",
+    "code": "// Lampe automatique avec LDR\nconst int CAPTEUR = A0;   // Point milieu LDR / résistance 10 kΩ\nconst int LED = 9;\nconst int SEUIL = 400;    // À ajuster selon la lumière de la salle\n\nvoid setup() {\n  pinMode(LED, OUTPUT);\n  Serial.begin(9600);     // Pour afficher les valeurs\n}\n\nvoid loop() {\n  int lumiere = analogRead(CAPTEUR);  // Valeur entre 0 et 1023\n  Serial.print(\"Lumiere : \");\n  Serial.println(lumiere);\n\n  if (lumiere < SEUIL) {\n    digitalWrite(LED, HIGH);  // Il fait sombre : on allume\n  } else {\n    digitalWrite(LED, LOW);   // Il fait clair : on éteint\n  }\n  delay(200);\n}\n",
     "explications": [
       {
         "ligne": "analogRead(CAPTEUR)",
@@ -943,9 +2258,693 @@ window.ROBOLAB_PROJETS = [
     }
   },
   {
-    "id": "alarme-recul",
+    "id": "detecteur-noir-blanc",
     "niveau": 2,
     "ordre": 2,
+    "statut": "disponible",
+    "carte": "arduino-uno",
+    "duree": 45,
+    "difficulte": 2,
+    "titre": {
+      "fr": "Détecteur noir ou blanc",
+      "ar": "كاشف الأسود والأبيض"
+    },
+    "resume": {
+      "fr": "Le capteur infrarouge reconnaît une surface noire ou blanche : la base des robots suiveurs de ligne.",
+      "ar": "مستشعر الأشعة تحت الحمراء يتعرف على سطح أسود أو أبيض: إنه أساس روبوتات تتبع الخط."
+    },
+    "objectif": {
+      "fr": "Comprendre le capteur TCRT5000, comparer sa sortie numérique (DO) et sa sortie analogique (AO), et choisir un seuil par calibration.",
+      "ar": "فهم المستشعر TCRT5000، ومقارنة مخرجه الرقمي (DO) بمخرجه التماثلي (AO)، واختيار عتبة بواسطة المعايرة."
+    },
+    "materiel": [
+      {
+        "id": "arduino-uno",
+        "quantite": 1
+      },
+      {
+        "id": "breadboard",
+        "quantite": 1
+      },
+      {
+        "id": "capteur-ir",
+        "quantite": 1
+      },
+      {
+        "id": "led",
+        "quantite": 2
+      },
+      {
+        "id": "resistances",
+        "quantite": 2
+      },
+      {
+        "id": "fils-dupont",
+        "quantite": 9
+      }
+    ],
+    "connexions": [
+      {
+        "composant": "Capteur TCRT5000",
+        "brocheComposant": "VCC",
+        "brocheCarte": "5V",
+        "couleur": "#e11d48",
+        "via": null
+      },
+      {
+        "composant": "Capteur TCRT5000",
+        "brocheComposant": "GND",
+        "brocheCarte": "GND",
+        "couleur": "#334155",
+        "via": null
+      },
+      {
+        "composant": "Capteur TCRT5000",
+        "brocheComposant": "DO",
+        "brocheCarte": "D2",
+        "couleur": "#9333ea",
+        "via": null
+      },
+      {
+        "composant": "Capteur TCRT5000",
+        "brocheComposant": "AO",
+        "brocheCarte": "A0",
+        "couleur": "#2563eb",
+        "via": null
+      },
+      {
+        "composant": "LED verte",
+        "brocheComposant": "Anode (+)",
+        "brocheCarte": "D9",
+        "couleur": "#16a34a",
+        "via": {
+          "fr": "résistance 220 Ω",
+          "ar": "مقاومة 220 أوم"
+        }
+      },
+      {
+        "composant": "LED rouge",
+        "brocheComposant": "Anode (+)",
+        "brocheCarte": "D10",
+        "couleur": "#f97316",
+        "via": {
+          "fr": "résistance 220 Ω",
+          "ar": "مقاومة 220 أوم"
+        }
+      },
+      {
+        "composant": "2 LED",
+        "brocheComposant": "Cathodes (-)",
+        "brocheCarte": "GND",
+        "couleur": "#334155",
+        "via": null
+      }
+    ],
+    "etapes": [
+      {
+        "titre": {
+          "fr": "Brancher le capteur",
+          "ar": "اربط المستشعر"
+        },
+        "texte": {
+          "fr": "VCC au 5V, GND au GND, DO sur D2 et AO sur A0. La LED d'alimentation du module s'allume.",
+          "ar": "VCC بـ 5V، و GND بـ GND، و DO بالمنفذ D2، و AO بالمنفذ A0. يضيء مصباح التغذية في الوحدة."
+        },
+        "image": "assets/images/projets/detecteur-noir-blanc/etape-1.jpg"
+      },
+      {
+        "titre": {
+          "fr": "Brancher les 2 LED",
+          "ar": "اربط المصباحين"
+        },
+        "texte": {
+          "fr": "LED verte sur D9 et LED rouge sur D10, chacune avec une résistance de 220 Ω. Les pattes courtes vont au GND.",
+          "ar": "المصباح الأخضر على D9 والأحمر على D10، كل واحد مع مقاومة 220 أوم. الأرجل القصيرة تذهب إلى GND."
+        },
+        "image": "assets/images/projets/detecteur-noir-blanc/etape-2.jpg"
+      },
+      {
+        "titre": {
+          "fr": "Mesurer le blanc et le noir",
+          "ar": "قِس الأبيض والأسود"
+        },
+        "texte": {
+          "fr": "Téléverse le code, ouvre le moniteur série et tiens le capteur à 5-10 mm d'une feuille blanche puis d'un ruban noir. Note les deux valeurs AO.",
+          "ar": "ارفع الشفرة، وافتح الشاشة التسلسلية، وأمسك المستشعر على بعد 5 إلى 10 مم من ورقة بيضاء ثم من شريط أسود. سجّل قيمتي AO."
+        },
+        "image": "assets/images/projets/detecteur-noir-blanc/etape-3.jpg"
+      },
+      {
+        "titre": {
+          "fr": "Régler le seuil",
+          "ar": "اضبط العتبة"
+        },
+        "texte": {
+          "fr": "Calcule (blanc + noir) / 2 et écris ce nombre dans SEUIL. Téléverse de nouveau.",
+          "ar": "احسب (الأبيض + الأسود) / 2 واكتب هذا العدد في SEUIL. ارفع الشفرة من جديد."
+        },
+        "image": "assets/images/projets/detecteur-noir-blanc/etape-4.jpg"
+      },
+      {
+        "titre": {
+          "fr": "Comparer avec DO",
+          "ar": "قارن مع DO"
+        },
+        "texte": {
+          "fr": "Tourne doucement le potentiomètre bleu du module : la petite LED du module et la valeur DO basculent à un autre endroit. DO est un seuil réglé à la main.",
+          "ar": "أدر ببطء مقياس الجهد الأزرق في الوحدة: المصباح الصغير في الوحدة وقيمة DO يتغيران في موضع آخر. DO عتبة نضبطها باليد."
+        },
+        "image": "assets/images/projets/detecteur-noir-blanc/etape-5.jpg"
+      }
+    ],
+    "bibliotheques": [],
+    "code": "// Détecteur noir ou blanc (capteur TCRT5000)\nconst int CAPTEUR_AO = A0;   // Valeur analogique : 0 à 1023\nconst int CAPTEUR_DO = 2;    // Valeur numérique : 0 ou 1\nconst int LED_VERTE = 9;\nconst int LED_ROUGE = 10;\nconst int SEUIL = 500;       // À remplacer par (blanc + noir) / 2\n\nvoid setup() {\n  pinMode(CAPTEUR_DO, INPUT);\n  pinMode(LED_VERTE, OUTPUT);\n  pinMode(LED_ROUGE, OUTPUT);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  int valeur = analogRead(CAPTEUR_AO);\n  int numerique = digitalRead(CAPTEUR_DO);\n  Serial.print(\"AO = \");\n  Serial.print(valeur);\n  Serial.print(\"   DO = \");\n  Serial.println(numerique);\n\n  if (valeur > SEUIL) {           // Peu de lumière renvoyée : surface noire\n    digitalWrite(LED_ROUGE, HIGH);\n    digitalWrite(LED_VERTE, LOW);\n  } else {                        // Beaucoup de lumière renvoyée : surface blanche\n    digitalWrite(LED_ROUGE, LOW);\n    digitalWrite(LED_VERTE, HIGH);\n  }\n  delay(100);\n}\n",
+    "explications": [
+      {
+        "ligne": "analogRead(CAPTEUR_AO)",
+        "texte": {
+          "fr": "Le noir absorbe l'infrarouge : peu de lumière revient et la valeur AO est grande. Le blanc renvoie la lumière : la valeur est petite.",
+          "ar": "الأسود يمتص الأشعة تحت الحمراء: يرتد قليل من الضوء فتكون قيمة AO كبيرة. الأبيض يعكس الضوء: فتكون القيمة صغيرة."
+        }
+      },
+      {
+        "ligne": "digitalRead(CAPTEUR_DO)",
+        "texte": {
+          "fr": "Le module compare lui-même AO à un seuil réglé avec sa vis bleue, et donne directement 0 ou 1.",
+          "ar": "الوحدة تقارن بنفسها AO بعتبة مضبوطة ببرغيها الأزرق، وتعطي مباشرة 0 أو 1."
+        }
+      },
+      {
+        "ligne": "const int SEUIL = 500;",
+        "texte": {
+          "fr": "Le seuil sépare le noir du blanc. On le choisit au milieu des deux valeurs mesurées : c'est la calibration.",
+          "ar": "العتبة تفصل الأسود عن الأبيض. نختارها في منتصف القيمتين المقاستين: هذه هي المعايرة."
+        }
+      },
+      {
+        "ligne": "if (valeur > SEUIL)",
+        "texte": {
+          "fr": "Au-dessus du seuil : noir, LED rouge. En dessous : blanc, LED verte.",
+          "ar": "فوق العتبة: أسود، المصباح الأحمر. تحتها: أبيض، المصباح الأخضر."
+        }
+      }
+    ],
+    "wokwiUrl": "https://wokwi.com/projects/new/arduino-uno",
+    "depannage": [
+      {
+        "probleme": {
+          "fr": "Les valeurs AO bougent à peine entre le noir et le blanc.",
+          "ar": "قيم AO لا تتغير تقريبا بين الأسود والأبيض."
+        },
+        "solution": {
+          "fr": "Le capteur est trop haut : rapproche-le à 5-10 mm de la surface. Évite aussi le soleil direct.",
+          "ar": "المستشعر مرتفع جدا: قرّبه إلى 5 أو 10 مم من السطح. وتجنب أيضا أشعة الشمس المباشرة."
+        }
+      },
+      {
+        "probleme": {
+          "fr": "Les LED font l'inverse (rouge sur le blanc).",
+          "ar": "المصباحان يفعلان العكس (الأحمر فوق الأبيض)."
+        },
+        "solution": {
+          "fr": "Certains modules donnent l'inverse : remplace > par < dans le test, ou échange les deux LED dans le code.",
+          "ar": "بعض الوحدات تعطي العكس: عوّض > بـ < في الاختبار، أو بدّل المصباحين في الشفرة."
+        }
+      },
+      {
+        "probleme": {
+          "fr": "DO ne change jamais.",
+          "ar": "DO لا يتغير أبدا."
+        },
+        "solution": {
+          "fr": "Tourne la vis bleue du module jusqu'à ce que sa petite LED change entre le noir et le blanc.",
+          "ar": "أدر البرغي الأزرق في الوحدة حتى يتغير مصباحها الصغير بين الأسود والأبيض."
+        }
+      }
+    ],
+    "quiz": [
+      {
+        "question": {
+          "fr": "Pourquoi la valeur AO est-elle grande sur le noir ?",
+          "ar": "لماذا تكون قيمة AO كبيرة فوق الأسود؟"
+        },
+        "choix": [
+          {
+            "fr": "Le noir absorbe l'infrarouge",
+            "ar": "الأسود يمتص الأشعة تحت الحمراء"
+          },
+          {
+            "fr": "Le noir est chaud",
+            "ar": "الأسود ساخن"
+          },
+          {
+            "fr": "Le noir conduit le courant",
+            "ar": "الأسود يوصل التيار"
+          }
+        ],
+        "bonne": 0,
+        "explication": {
+          "fr": "Peu de lumière revient vers le capteur : sa sortie AO monte.",
+          "ar": "يرتد قليل من الضوء نحو المستشعر: فيرتفع مخرجه AO."
+        }
+      },
+      {
+        "question": {
+          "fr": "Quelle sortie donne seulement 0 ou 1 ?",
+          "ar": "أي مخرج يعطي 0 أو 1 فقط؟"
+        },
+        "choix": [
+          {
+            "fr": "AO",
+            "ar": "AO"
+          },
+          {
+            "fr": "DO",
+            "ar": "DO"
+          },
+          {
+            "fr": "VCC",
+            "ar": "VCC"
+          }
+        ],
+        "bonne": 1,
+        "explication": {
+          "fr": "DO est numérique (Digital Output). AO est analogique (Analog Output).",
+          "ar": "DO رقمي (Digital Output). و AO تماثلي (Analog Output)."
+        }
+      },
+      {
+        "question": {
+          "fr": "Blanc = 120 et noir = 880. Quel seuil choisir ?",
+          "ar": "الأبيض = 120 والأسود = 880. أي عتبة نختار؟"
+        },
+        "choix": [
+          {
+            "fr": "120",
+            "ar": "120"
+          },
+          {
+            "fr": "500",
+            "ar": "500"
+          },
+          {
+            "fr": "880",
+            "ar": "880"
+          }
+        ],
+        "bonne": 1,
+        "explication": {
+          "fr": "(120 + 880) / 2 = 500 : le seuil se place au milieu.",
+          "ar": "(120 + 880) / 2 = 500: نضع العتبة في المنتصف."
+        }
+      },
+      {
+        "question": {
+          "fr": "À quoi sert le potentiomètre bleu du module ?",
+          "ar": "ما فائدة مقياس الجهد الأزرق في الوحدة؟"
+        },
+        "choix": [
+          {
+            "fr": "Régler le seuil de DO",
+            "ar": "ضبط عتبة DO"
+          },
+          {
+            "fr": "Régler la couleur",
+            "ar": "ضبط اللون"
+          },
+          {
+            "fr": "Allumer le module",
+            "ar": "تشغيل الوحدة"
+          }
+        ],
+        "bonne": 0,
+        "explication": {
+          "fr": "Il règle à partir de quelle valeur la sortie DO bascule.",
+          "ar": "يضبط القيمة التي يتغير عندها المخرج DO."
+        }
+      }
+    ],
+    "defi": {
+      "fr": "Calibration automatique : au démarrage, la LED verte clignote 3 s (pose le capteur sur le blanc), puis la rouge 3 s (sur le noir). Le programme mesure les deux et calcule le seuil tout seul.",
+      "ar": "معايرة تلقائية: عند التشغيل، يومض المصباح الأخضر 3 ثوان (ضع المستشعر فوق الأبيض)، ثم الأحمر 3 ثوان (فوق الأسود). يقيس البرنامج القيمتين ويحسب العتبة وحده."
+    },
+    "points": 115,
+    "images": {
+      "couverture": "assets/images/projets/detecteur-noir-blanc/couverture.svg",
+      "cablage": "assets/images/projets/detecteur-noir-blanc/cablage.svg",
+      "resultat": "assets/images/projets/detecteur-noir-blanc/resultat.jpg"
+    }
+  },
+  {
+    "id": "alarme-proximite",
+    "niveau": 2,
+    "ordre": 3,
+    "statut": "disponible",
+    "carte": "arduino-uno",
+    "duree": 60,
+    "difficulte": 2,
+    "titre": {
+      "fr": "Alarme de proximité",
+      "ar": "إنذار الاقتراب"
+    },
+    "resume": {
+      "fr": "Comme une chauve-souris, l'Arduino « voit » avec le son : la LED et le buzzer réagissent selon la distance.",
+      "ar": "مثل الخفاش، « يرى » الأردوينو بالصوت: المصباح والطنان يتفاعلان حسب المسافة."
+    },
+    "objectif": {
+      "fr": "Mesurer une distance avec le HC-SR04, la ranger dans des zones avec if / else if, et commander un buzzer actif ou passif avec le même programme.",
+      "ar": "قياس مسافة بالمستشعر HC-SR04، وتصنيفها في مناطق بواسطة if / else if، والتحكم في طنان نشيط أو خامل بنفس البرنامج."
+    },
+    "materiel": [
+      {
+        "id": "arduino-uno",
+        "quantite": 1
+      },
+      {
+        "id": "breadboard",
+        "quantite": 1
+      },
+      {
+        "id": "hc-sr04",
+        "quantite": 1
+      },
+      {
+        "id": "led",
+        "quantite": 1
+      },
+      {
+        "id": "resistances",
+        "quantite": 1
+      },
+      {
+        "id": "buzzer",
+        "quantite": 1
+      },
+      {
+        "id": "fils-dupont",
+        "quantite": 9
+      }
+    ],
+    "connexions": [
+      {
+        "composant": "HC-SR04",
+        "brocheComposant": "VCC",
+        "brocheCarte": "5V",
+        "couleur": "#e11d48",
+        "via": null
+      },
+      {
+        "composant": "HC-SR04",
+        "brocheComposant": "Trig",
+        "brocheCarte": "D9",
+        "couleur": "#2563eb",
+        "via": null
+      },
+      {
+        "composant": "HC-SR04",
+        "brocheComposant": "Echo",
+        "brocheCarte": "D10",
+        "couleur": "#16a34a",
+        "via": null
+      },
+      {
+        "composant": "HC-SR04",
+        "brocheComposant": "GND",
+        "brocheCarte": "GND",
+        "couleur": "#334155",
+        "via": null
+      },
+      {
+        "composant": "LED",
+        "brocheComposant": "Anode (+)",
+        "brocheCarte": "D8",
+        "couleur": "#f97316",
+        "via": {
+          "fr": "résistance 220 Ω",
+          "ar": "مقاومة 220 أوم"
+        }
+      },
+      {
+        "composant": "LED",
+        "brocheComposant": "Cathode (-)",
+        "brocheCarte": "GND",
+        "couleur": "#334155",
+        "via": null
+      },
+      {
+        "composant": "Buzzer",
+        "brocheComposant": "+",
+        "brocheCarte": "D7",
+        "couleur": "#9333ea",
+        "via": null
+      },
+      {
+        "composant": "Buzzer",
+        "brocheComposant": "-",
+        "brocheCarte": "GND",
+        "couleur": "#334155",
+        "via": null
+      }
+    ],
+    "etapes": [
+      {
+        "titre": {
+          "fr": "Brancher le capteur ultrason",
+          "ar": "اربط المستشعر فوق الصوتي"
+        },
+        "texte": {
+          "fr": "VCC au 5V, GND au GND, Trig sur D9 et Echo sur D10.",
+          "ar": "VCC بـ 5V، و GND بـ GND، و Trig بالمنفذ D9، و Echo بالمنفذ D10."
+        },
+        "image": "assets/images/projets/alarme-proximite/etape-1.jpg"
+      },
+      {
+        "titre": {
+          "fr": "Brancher la LED et le buzzer",
+          "ar": "اربط المصباح والطنان"
+        },
+        "texte": {
+          "fr": "LED sur D8 avec une résistance de 220 Ω. Buzzer : patte + sur D7, patte - au GND.",
+          "ar": "المصباح على D8 مع مقاومة 220 أوم. الطنان: الرِّجل + بالمنفذ D7، والرِّجل - بـ GND."
+        },
+        "image": "assets/images/projets/alarme-proximite/etape-2.jpg"
+      },
+      {
+        "titre": {
+          "fr": "Choisir le type de buzzer",
+          "ar": "اختر نوع الطنان"
+        },
+        "texte": {
+          "fr": "Dans le code, laisse BUZZER_ACTIF = true pour un buzzer actif, ou mets false pour un buzzer passif.",
+          "ar": "في الشفرة، اترك BUZZER_ACTIF = true لطنان نشيط، أو ضع false لطنان خامل."
+        },
+        "image": "assets/images/projets/alarme-proximite/etape-3.jpg"
+      },
+      {
+        "titre": {
+          "fr": "Vérifier la mesure",
+          "ar": "تحقق من القياس"
+        },
+        "texte": {
+          "fr": "Téléverse et ouvre le moniteur série. Place une boîte à 30 cm et vérifie la distance avec une règle.",
+          "ar": "ارفع الشفرة وافتح الشاشة التسلسلية. ضع علبة على بعد 30 سم وتحقق من المسافة بمسطرة."
+        },
+        "image": "assets/images/projets/alarme-proximite/etape-4.jpg"
+      },
+      {
+        "titre": {
+          "fr": "Traverser les zones",
+          "ar": "اعبر المناطق"
+        },
+        "texte": {
+          "fr": "Approche lentement ta main : plus de 50 cm calme, 20 à 50 cm la LED clignote, 10 à 20 cm la LED et le buzzer bipent, moins de 10 cm tout reste allumé.",
+          "ar": "قرّب يدك ببطء: أكثر من 50 سم هدوء، من 20 إلى 50 سم يومض المصباح، من 10 إلى 20 سم يصفر الطنان مع المصباح، أقل من 10 سم يبقى كل شيء مشتغلا."
+        },
+        "image": "assets/images/projets/alarme-proximite/etape-5.jpg"
+      }
+    ],
+    "bibliotheques": [],
+    "code": "// Alarme de proximité\nconst int TRIG = 9;\nconst int ECHO = 10;\nconst int LED = 8;\nconst int BUZZER = 7;\nconst bool BUZZER_ACTIF = true;    // false si ton buzzer est passif\nconst float VITESSE_SON = 0.034;   // cm par microseconde (float, pas int !)\n\nvoid setup() {\n  pinMode(TRIG, OUTPUT);\n  pinMode(ECHO, INPUT);\n  pinMode(LED, OUTPUT);\n  pinMode(BUZZER, OUTPUT);\n  Serial.begin(9600);\n}\n\n// Distance en cm, ou -1 si aucun écho (rien devant, ou plus de 5 m)\nfloat mesurerDistance() {\n  digitalWrite(TRIG, LOW);\n  delayMicroseconds(2);\n  digitalWrite(TRIG, HIGH);                  // Impulsion de 10 µs\n  delayMicroseconds(10);\n  digitalWrite(TRIG, LOW);\n  long duree = pulseIn(ECHO, HIGH, 30000);   // Attente maximale : 30 ms\n  if (duree == 0) return -1;\n  return duree * VITESSE_SON / 2;            // Aller-retour : on divise par 2\n}\n\n// Le même programme marche avec les deux sortes de buzzer\nvoid sonOn() {\n  if (BUZZER_ACTIF) digitalWrite(BUZZER, HIGH);   // Actif : il suffit de l'alimenter\n  else tone(BUZZER, 1000);                         // Passif : on lui envoie 1000 Hz\n}\n\nvoid sonOff() {\n  if (BUZZER_ACTIF) digitalWrite(BUZZER, LOW);\n  else noTone(BUZZER);\n}\n\nvoid bip(int duree) {\n  sonOn();\n  delay(duree);\n  sonOff();\n}\n\nvoid loop() {\n  float d = mesurerDistance();\n  Serial.print(\"Distance : \");\n  Serial.println(d);\n\n  if (d < 0 || d > 50) {           // Zone calme\n    sonOff();\n    digitalWrite(LED, LOW);\n    delay(200);\n  } else if (d > 20) {             // 20 à 50 cm : attention\n    sonOff();\n    digitalWrite(LED, HIGH);\n    delay(300);\n    digitalWrite(LED, LOW);\n    delay(300);\n  } else if (d > 10) {             // 10 à 20 cm : alerte\n    digitalWrite(LED, HIGH);\n    bip(100);\n    digitalWrite(LED, LOW);\n    delay(150);\n  } else {                         // Moins de 10 cm : danger\n    digitalWrite(LED, HIGH);\n    sonOn();\n    delay(100);\n  }\n}\n",
+    "explications": [
+      {
+        "ligne": "const float VITESSE_SON = 0.034;",
+        "texte": {
+          "fr": "Le type float garde les chiffres après la virgule. Avec int, 0.034 deviendrait 0 et toutes les distances vaudraient 0.",
+          "ar": "النوع float يحتفظ بالأرقام بعد الفاصلة. مع int تصبح 0.034 صفرا، وتصبح كل المسافات 0."
+        }
+      },
+      {
+        "ligne": "pulseIn(ECHO, HIGH, 30000)",
+        "texte": {
+          "fr": "Mesure la durée de l'écho en microsecondes. Le 3e nombre est l'attente maximale (30 ms) : sans lui, le programme pourrait rester bloqué une seconde entière quand rien ne renvoie l'écho.",
+          "ar": "تقيس مدة الصدى بالميكرو ثانية. العدد الثالث هو مدة الانتظار القصوى (30 ميلي ثانية): بدونه قد يبقى البرنامج متوقفا ثانية كاملة عندما لا يرتد أي صدى."
+        }
+      },
+      {
+        "ligne": "const bool BUZZER_ACTIF = true;",
+        "texte": {
+          "fr": "Un buzzer actif sonne dès qu'on l'alimente (digitalWrite). Un passif a besoin d'une fréquence (tone). Cette constante choisit la bonne méthode dans sonOn() et sonOff().",
+          "ar": "الطنان النشيط يصفر بمجرد تزويده بالتيار (digitalWrite). أما الخامل فيحتاج إلى تردد (tone). هذا الثابت يختار الطريقة الصحيحة في sonOn() و sonOff()."
+        }
+      },
+      {
+        "ligne": "} else if (d > 20) {",
+        "texte": {
+          "fr": "Les conditions sont testées dans l'ordre : on arrive ici seulement si d est entre 0 et 50. Donc cette zone va de 20 à 50 cm.",
+          "ar": "الشروط تُختبر بالترتيب: لا نصل إلى هنا إلا إذا كانت d بين 0 و 50. إذن هذه المنطقة من 20 إلى 50 سم."
+        }
+      }
+    ],
+    "wokwiUrl": "https://wokwi.com/projects/new/arduino-uno",
+    "depannage": [
+      {
+        "probleme": {
+          "fr": "La distance vaut toujours -1.",
+          "ar": "المسافة دائما -1."
+        },
+        "solution": {
+          "fr": "Trig et Echo sont sûrement inversés, ou le capteur n'est pas alimenté en 5V.",
+          "ar": "على الأرجح Trig و Echo معكوسان، أو المستشعر غير مغذى بـ 5V."
+        }
+      },
+      {
+        "probleme": {
+          "fr": "La distance vaut toujours 0.",
+          "ar": "المسافة دائما 0."
+        },
+        "solution": {
+          "fr": "Vérifie que VITESSE_SON est bien déclarée en float : en int, 0.034 devient 0.",
+          "ar": "تحقق من أن VITESSE_SON معرّف فعلا بالنوع float: مع int تصبح 0.034 صفرا."
+        }
+      },
+      {
+        "probleme": {
+          "fr": "Le buzzer fait un clic mais ne sonne pas.",
+          "ar": "الطنان يصدر طقة لكنه لا يصفر."
+        },
+        "solution": {
+          "fr": "C'est un buzzer passif : mets BUZZER_ACTIF à false.",
+          "ar": "إنه طنان خامل: ضع BUZZER_ACTIF على false."
+        }
+      }
+    ],
+    "quiz": [
+      {
+        "question": {
+          "fr": "Pourquoi VITESSE_SON doit-elle être un float ?",
+          "ar": "لماذا يجب أن يكون VITESSE_SON من نوع float؟"
+        },
+        "choix": [
+          {
+            "fr": "Pour garder 0.034 et ne pas obtenir 0",
+            "ar": "للاحتفاظ بـ 0.034 وعدم الحصول على 0"
+          },
+          {
+            "fr": "Pour aller plus vite",
+            "ar": "للحصول على سرعة أكبر"
+          },
+          {
+            "fr": "Parce que le son flotte",
+            "ar": "لأن الصوت يطفو"
+          }
+        ],
+        "bonne": 0,
+        "explication": {
+          "fr": "Un int ne garde que la partie entière : 0.034 deviendrait 0.",
+          "ar": "النوع int لا يحتفظ إلا بالجزء الصحيح: 0.034 تصبح 0."
+        }
+      },
+      {
+        "question": {
+          "fr": "À quoi sert le 30000 dans pulseIn ?",
+          "ar": "ما فائدة العدد 30000 في pulseIn؟"
+        },
+        "choix": [
+          {
+            "fr": "À limiter l'attente à 30 ms",
+            "ar": "تحديد مدة الانتظار في 30 ميلي ثانية"
+          },
+          {
+            "fr": "À mesurer 30 m",
+            "ar": "قياس 30 مترا"
+          },
+          {
+            "fr": "À émettre 30000 ultrasons",
+            "ar": "إصدار 30000 موجة فوق صوتية"
+          }
+        ],
+        "bonne": 0,
+        "explication": {
+          "fr": "Sans écho, pulseIn abandonne après 30 ms et renvoie 0 : le programme ne reste pas bloqué.",
+          "ar": "بدون صدى، تتوقف pulseIn بعد 30 ميلي ثانية وتعيد 0: فلا يبقى البرنامج متوقفا."
+        }
+      },
+      {
+        "question": {
+          "fr": "Avec un buzzer passif, quelle fonction le fait sonner ?",
+          "ar": "مع طنان خامل، ما الدالة التي تجعله يصفر؟"
+        },
+        "choix": [
+          {
+            "fr": "digitalWrite(BUZZER, HIGH)",
+            "ar": "digitalWrite(BUZZER, HIGH)"
+          },
+          {
+            "fr": "tone(BUZZER, 1000)",
+            "ar": "tone(BUZZER, 1000)"
+          },
+          {
+            "fr": "analogRead(BUZZER)",
+            "ar": "analogRead(BUZZER)"
+          }
+        ],
+        "bonne": 1,
+        "explication": {
+          "fr": "Le passif n'a pas d'oscillateur : il faut lui envoyer une fréquence avec tone().",
+          "ar": "الخامل ليس له مذبذب: يجب أن نرسل له ترددا بالدالة tone()."
+        }
+      },
+      {
+        "question": {
+          "fr": "La distance mesurée est 15 cm. Que se passe-t-il ?",
+          "ar": "المسافة المقاسة 15 سم. ماذا يحدث؟"
+        },
+        "choix": [
+          {
+            "fr": "Rien",
+            "ar": "لا شيء"
+          },
+          {
+            "fr": "La LED clignote seule",
+            "ar": "يومض المصباح وحده"
+          },
+          {
+            "fr": "La LED et le buzzer bipent",
+            "ar": "يصفر الطنان مع المصباح"
+          }
+        ],
+        "bonne": 2,
+        "explication": {
+          "fr": "15 cm est entre 10 et 20 cm : c'est la zone d'alerte.",
+          "ar": "15 سم بين 10 و 20 سم: إنها منطقة التنبيه."
+        }
+      }
+    ],
+    "defi": {
+      "fr": "Ajoute un bouton « silence » : un appui coupe le buzzer pendant 10 secondes, mais la LED continue de prévenir.",
+      "ar": "أضف زر « صمت »: ضغطة توقف الطنان مدة 10 ثوان، لكن المصباح يستمر في التنبيه."
+    },
+    "points": 115,
+    "images": {
+      "couverture": "assets/images/projets/alarme-proximite/couverture.svg",
+      "cablage": "assets/images/projets/alarme-proximite/cablage.svg",
+      "resultat": "assets/images/projets/alarme-proximite/resultat.jpg"
+    }
+  },
+  {
+    "id": "alarme-recul",
+    "niveau": 2,
+    "ordre": 4,
     "statut": "disponible",
     "carte": "arduino-uno",
     "duree": 60,
@@ -1075,7 +3074,7 @@ window.ROBOLAB_PROJETS = [
       }
     ],
     "bibliotheques": [],
-    "code": "// Projet 4 : Radar de recul\nconst int TRIG = 9;\nconst int ECHO = 10;\nconst int BUZZER = 8;   // Buzzer actif\n\nvoid setup() {\n  pinMode(TRIG, OUTPUT);\n  pinMode(ECHO, INPUT);\n  pinMode(BUZZER, OUTPUT);\n  Serial.begin(9600);\n}\n\n// Mesure la distance en cm (renvoie -1 si aucun écho)\nlong mesurerDistance() {\n  digitalWrite(TRIG, LOW);\n  delayMicroseconds(2);\n  digitalWrite(TRIG, HIGH);       // Impulsion de 10 µs\n  delayMicroseconds(10);\n  digitalWrite(TRIG, LOW);\n  long duree = pulseIn(ECHO, HIGH, 30000); // Temps aller-retour en µs\n  if (duree == 0) return -1;\n  return duree * 0.034 / 2;        // Vitesse du son : 0,034 cm/µs\n}\n\nvoid loop() {\n  long distance = mesurerDistance();\n  Serial.print(\"Distance : \");\n  Serial.print(distance);\n  Serial.println(\" cm\");\n\n  if (distance < 0 || distance > 100) {\n    digitalWrite(BUZZER, LOW);      // Rien de proche : silence\n    delay(100);\n  } else if (distance < 10) {\n    digitalWrite(BUZZER, HIGH);     // Danger : son continu\n    delay(100);\n  } else {\n    digitalWrite(BUZZER, HIGH);     // Bip court\n    delay(50);\n    digitalWrite(BUZZER, LOW);\n    delay(distance * 10);           // Pause proportionnelle à la distance\n  }\n}\n",
+    "code": "// Radar de recul\nconst int TRIG = 9;\nconst int ECHO = 10;\nconst int BUZZER = 8;   // Buzzer actif\n\nvoid setup() {\n  pinMode(TRIG, OUTPUT);\n  pinMode(ECHO, INPUT);\n  pinMode(BUZZER, OUTPUT);\n  Serial.begin(9600);\n}\n\n// Mesure la distance en cm (renvoie -1 si aucun écho)\nlong mesurerDistance() {\n  digitalWrite(TRIG, LOW);\n  delayMicroseconds(2);\n  digitalWrite(TRIG, HIGH);       // Impulsion de 10 µs\n  delayMicroseconds(10);\n  digitalWrite(TRIG, LOW);\n  long duree = pulseIn(ECHO, HIGH, 30000); // Temps aller-retour en µs\n  if (duree == 0) return -1;\n  return duree * 0.034 / 2;        // Vitesse du son : 0,034 cm/µs\n}\n\nvoid loop() {\n  long distance = mesurerDistance();\n  Serial.print(\"Distance : \");\n  Serial.print(distance);\n  Serial.println(\" cm\");\n\n  if (distance < 0 || distance > 100) {\n    digitalWrite(BUZZER, LOW);      // Rien de proche : silence\n    delay(100);\n  } else if (distance < 10) {\n    digitalWrite(BUZZER, HIGH);     // Danger : son continu\n    delay(100);\n  } else {\n    digitalWrite(BUZZER, HIGH);     // Bip court\n    delay(50);\n    digitalWrite(BUZZER, LOW);\n    delay(distance * 10);           // Pause proportionnelle à la distance\n  }\n}\n",
     "explications": [
       {
         "ligne": "digitalWrite(TRIG, HIGH); ... delayMicroseconds(10);",
@@ -1228,9 +3227,374 @@ window.ROBOLAB_PROJETS = [
     }
   },
   {
+    "id": "telemetre-lcd",
+    "niveau": 2,
+    "ordre": 5,
+    "statut": "disponible",
+    "carte": "arduino-uno",
+    "duree": 60,
+    "difficulte": 2,
+    "titre": {
+      "fr": "Télémètre à écran LCD",
+      "ar": "جهاز قياس المسافة بشاشة LCD"
+    },
+    "resume": {
+      "fr": "Un mètre électronique : la distance s'affiche sur un écran, sans ordinateur.",
+      "ar": "متر إلكتروني: المسافة تظهر على شاشة، بدون حاسوب."
+    },
+    "objectif": {
+      "fr": "Utiliser une bibliothèque, piloter un écran LCD I2C (position du curseur, effacement d'une ligne) et afficher un nombre à virgule.",
+      "ar": "استعمال مكتبة، والتحكم في شاشة LCD بواجهة I2C (موضع المؤشر، ومسح سطر)، وعرض عدد عشري."
+    },
+    "materiel": [
+      {
+        "id": "arduino-uno",
+        "quantite": 1
+      },
+      {
+        "id": "breadboard",
+        "quantite": 1
+      },
+      {
+        "id": "hc-sr04",
+        "quantite": 1
+      },
+      {
+        "id": "lcd-i2c",
+        "quantite": 1
+      },
+      {
+        "id": "fils-dupont",
+        "quantite": 10
+      }
+    ],
+    "connexions": [
+      {
+        "composant": "HC-SR04",
+        "brocheComposant": "VCC",
+        "brocheCarte": "5V",
+        "couleur": "#e11d48",
+        "via": null
+      },
+      {
+        "composant": "HC-SR04",
+        "brocheComposant": "Trig",
+        "brocheCarte": "D9",
+        "couleur": "#2563eb",
+        "via": null
+      },
+      {
+        "composant": "HC-SR04",
+        "brocheComposant": "Echo",
+        "brocheCarte": "D10",
+        "couleur": "#16a34a",
+        "via": null
+      },
+      {
+        "composant": "HC-SR04",
+        "brocheComposant": "GND",
+        "brocheCarte": "GND",
+        "couleur": "#334155",
+        "via": null
+      },
+      {
+        "composant": "Écran LCD I2C",
+        "brocheComposant": "VCC",
+        "brocheCarte": "5V",
+        "couleur": "#e11d48",
+        "via": null
+      },
+      {
+        "composant": "Écran LCD I2C",
+        "brocheComposant": "GND",
+        "brocheCarte": "GND",
+        "couleur": "#334155",
+        "via": null
+      },
+      {
+        "composant": "Écran LCD I2C",
+        "brocheComposant": "SDA",
+        "brocheCarte": "A4",
+        "couleur": "#f97316",
+        "via": null
+      },
+      {
+        "composant": "Écran LCD I2C",
+        "brocheComposant": "SCL",
+        "brocheCarte": "A5",
+        "couleur": "#9333ea",
+        "via": null
+      }
+    ],
+    "etapes": [
+      {
+        "titre": {
+          "fr": "Installer la bibliothèque",
+          "ar": "ثبّت المكتبة"
+        },
+        "texte": {
+          "fr": "Dans l'IDE : Outils → Gérer les bibliothèques, cherche « LiquidCrystal I2C » et installe-la.",
+          "ar": "في البرنامج: من قائمة « Outils » اختر « Gérer les bibliothèques »، ابحث عن « LiquidCrystal I2C » ثم ثبّتها."
+        },
+        "image": "assets/images/projets/telemetre-lcd/etape-1.jpg"
+      },
+      {
+        "titre": {
+          "fr": "Brancher l'écran",
+          "ar": "اربط الشاشة"
+        },
+        "texte": {
+          "fr": "VCC au 5V, GND au GND, SDA sur A4 et SCL sur A5. Utilise la ligne + de la breadboard pour partager le 5V avec le capteur.",
+          "ar": "VCC بـ 5V، و GND بـ GND، و SDA بالمنفذ A4، و SCL بالمنفذ A5. استعمل الخط + في لوحة التجارب لتقاسم 5V مع المستشعر."
+        },
+        "image": "assets/images/projets/telemetre-lcd/etape-2.jpg"
+      },
+      {
+        "titre": {
+          "fr": "Brancher le capteur ultrason",
+          "ar": "اربط المستشعر فوق الصوتي"
+        },
+        "texte": {
+          "fr": "VCC au 5V, GND au GND, Trig sur D9 et Echo sur D10.",
+          "ar": "VCC بـ 5V، و GND بـ GND، و Trig بالمنفذ D9، و Echo بالمنفذ D10."
+        },
+        "image": "assets/images/projets/telemetre-lcd/etape-3.jpg"
+      },
+      {
+        "titre": {
+          "fr": "Téléverser",
+          "ar": "ارفع الشفرة"
+        },
+        "texte": {
+          "fr": "Téléverse le code. La ligne du haut affiche « Telemetre ».",
+          "ar": "ارفع الشفرة. يعرض السطر العلوي الكلمة « Telemetre »."
+        },
+        "image": "assets/images/projets/telemetre-lcd/etape-4.jpg"
+      },
+      {
+        "titre": {
+          "fr": "Régler l'affichage",
+          "ar": "اضبط العرض"
+        },
+        "texte": {
+          "fr": "Si l'écran est éclairé mais vide, tourne la vis bleue au dos. S'il reste vide, remplace 0x27 par 0x3F dans le code.",
+          "ar": "إذا كانت الشاشة مضيئة لكن فارغة، أدر البرغي الأزرق خلفها. إذا بقيت فارغة، عوّض 0x27 بـ 0x3F في الشفرة."
+        },
+        "image": "assets/images/projets/telemetre-lcd/etape-5.jpg"
+      },
+      {
+        "titre": {
+          "fr": "Mesurer des objets",
+          "ar": "قِس أشياء"
+        },
+        "texte": {
+          "fr": "Mesure la largeur de la table, la distance jusqu'au mur… et compare avec un mètre ruban.",
+          "ar": "قِس عرض الطاولة، والمسافة حتى الجدار… وقارن مع شريط القياس."
+        },
+        "image": "assets/images/projets/telemetre-lcd/etape-6.jpg"
+      }
+    ],
+    "bibliotheques": [
+      "LiquidCrystal I2C"
+    ],
+    "code": "// Télémètre à écran LCD\n#include <Wire.h>\n#include <LiquidCrystal_I2C.h>\n\nLiquidCrystal_I2C lcd(0x27, 16, 2);   // Adresse 0x27 (ou 0x3F), 16 colonnes, 2 lignes\n\nconst int TRIG = 9;\nconst int ECHO = 10;\nconst float VITESSE_SON = 0.034;      // cm par microseconde\n\nvoid setup() {\n  pinMode(TRIG, OUTPUT);\n  pinMode(ECHO, INPUT);\n  lcd.init();\n  lcd.backlight();\n  lcd.setCursor(0, 0);                // Colonne 0, ligne 0 (en haut)\n  lcd.print(\"Telemetre\");             // Pas d'accents sur l'écran LCD\n}\n\n// Distance en cm, ou -1 si aucun écho (rien devant, ou plus de 5 m)\nfloat mesurerDistance() {\n  digitalWrite(TRIG, LOW);\n  delayMicroseconds(2);\n  digitalWrite(TRIG, HIGH);                  // Impulsion de 10 µs\n  delayMicroseconds(10);\n  digitalWrite(TRIG, LOW);\n  long duree = pulseIn(ECHO, HIGH, 30000);   // Attente maximale : 30 ms\n  if (duree == 0) return -1;\n  return duree * VITESSE_SON / 2;            // Aller-retour : on divise par 2\n}\n\nvoid loop() {\n  float d = mesurerDistance();\n\n  lcd.setCursor(0, 1);                // Ligne du bas\n  lcd.print(\"                \");      // 16 espaces : efface l'ancien texte\n  lcd.setCursor(0, 1);\n  if (d < 0) {\n    lcd.print(\"Hors de portee\");\n  } else {\n    lcd.print(d, 1);                  // 1 chiffre après la virgule\n    lcd.print(\" cm\");\n  }\n  delay(300);\n}\n",
+    "explications": [
+      {
+        "ligne": "LiquidCrystal_I2C lcd(0x27, 16, 2);",
+        "texte": {
+          "fr": "Crée l'objet lcd : adresse I2C de l'écran, nombre de colonnes et de lignes.",
+          "ar": "تُنشئ الكائن lcd: عنوان الشاشة في I2C، وعدد الأعمدة والأسطر."
+        }
+      },
+      {
+        "ligne": "lcd.setCursor(0, 1);",
+        "texte": {
+          "fr": "Place le curseur. Attention : la colonne d'abord, puis la ligne. Les deux commencent à 0.",
+          "ar": "تضع المؤشر. انتبه: العمود أولا ثم السطر. وكلاهما يبدأ من 0."
+        }
+      },
+      {
+        "ligne": "lcd.print(\"                \");",
+        "texte": {
+          "fr": "L'écran garde les anciens caractères. Si on écrit 9.5 après 120.3, il resterait « 9.5.3 ». On efface donc la ligne avec 16 espaces.",
+          "ar": "الشاشة تحتفظ بالحروف القديمة. إذا كتبنا 9.5 بعد 120.3 فسيبقى « 9.5.3 ». لذلك نمسح السطر بـ 16 فراغا."
+        }
+      },
+      {
+        "ligne": "lcd.print(d, 1);",
+        "texte": {
+          "fr": "Affiche le nombre avec 1 chiffre après la virgule (par exemple 23.4).",
+          "ar": "تعرض العدد برقم واحد بعد الفاصلة (مثلا 23.4)."
+        }
+      },
+      {
+        "ligne": "pulseIn(ECHO, HIGH, 30000)",
+        "texte": {
+          "fr": "Mesure la durée de l'écho en microsecondes. Le 3e nombre est l'attente maximale (30 ms) : sans lui, le programme pourrait rester bloqué une seconde entière quand rien ne renvoie l'écho.",
+          "ar": "تقيس مدة الصدى بالميكرو ثانية. العدد الثالث هو مدة الانتظار القصوى (30 ميلي ثانية): بدونه قد يبقى البرنامج متوقفا ثانية كاملة عندما لا يرتد أي صدى."
+        }
+      }
+    ],
+    "wokwiUrl": "https://wokwi.com/projects/new/arduino-uno",
+    "depannage": [
+      {
+        "probleme": {
+          "fr": "L'écran est éclairé mais n'affiche rien.",
+          "ar": "الشاشة مضيئة لكنها لا تعرض شيئا."
+        },
+        "solution": {
+          "fr": "Tourne la vis du contraste au dos, puis essaie l'adresse 0x3F à la place de 0x27.",
+          "ar": "أدر برغي التباين خلفها، ثم جرّب العنوان 0x3F بدل 0x27."
+        }
+      },
+      {
+        "probleme": {
+          "fr": "L'écran affiche des carrés ou des signes bizarres.",
+          "ar": "الشاشة تعرض مربعات أو رموزا غريبة."
+        },
+        "solution": {
+          "fr": "N'écris pas de lettres accentuées : l'écran ne les connaît pas.",
+          "ar": "لا تكتب حروفا منبورة ولا حروفا عربية: الشاشة لا تعرفها."
+        }
+      },
+      {
+        "probleme": {
+          "fr": "Erreur « LiquidCrystal_I2C.h: No such file » à la compilation.",
+          "ar": "خطأ « LiquidCrystal_I2C.h: No such file » عند الترجمة."
+        },
+        "solution": {
+          "fr": "La bibliothèque n'est pas installée : refais l'étape 1.",
+          "ar": "المكتبة غير مثبتة: أعد الخطوة 1."
+        }
+      },
+      {
+        "probleme": {
+          "fr": "Des chiffres restent à la fin du nombre.",
+          "ar": "تبقى أرقام في نهاية العدد."
+        },
+        "solution": {
+          "fr": "Vérifie que la ligne est bien effacée avec 16 espaces avant d'écrire la distance.",
+          "ar": "تحقق من أن السطر يُمسح فعلا بـ 16 فراغا قبل كتابة المسافة."
+        }
+      }
+    ],
+    "quiz": [
+      {
+        "question": {
+          "fr": "Sur quelles broches de l'Uno se branche le bus I2C ?",
+          "ar": "بأي منافذ أونو يُربط ناقل I2C؟"
+        },
+        "choix": [
+          {
+            "fr": "D0 et D1",
+            "ar": "D0 و D1"
+          },
+          {
+            "fr": "A4 (SDA) et A5 (SCL)",
+            "ar": "A4 (SDA) و A5 (SCL)"
+          },
+          {
+            "fr": "D9 et D10",
+            "ar": "D9 و D10"
+          }
+        ],
+        "bonne": 1,
+        "explication": {
+          "fr": "Sur l'Uno, SDA est sur A4 et SCL sur A5.",
+          "ar": "في أونو، SDA على A4 و SCL على A5."
+        }
+      },
+      {
+        "question": {
+          "fr": "Que fait lcd.setCursor(0, 1) ?",
+          "ar": "ماذا تفعل lcd.setCursor(0, 1)؟"
+        },
+        "choix": [
+          {
+            "fr": "Place le curseur au début de la 2e ligne",
+            "ar": "تضع المؤشر في بداية السطر الثاني"
+          },
+          {
+            "fr": "Efface l'écran",
+            "ar": "تمسح الشاشة"
+          },
+          {
+            "fr": "Allume l'écran",
+            "ar": "تشغّل الشاشة"
+          }
+        ],
+        "bonne": 0,
+        "explication": {
+          "fr": "Colonne 0, ligne 1 : la numérotation commence à 0, donc c'est la ligne du bas.",
+          "ar": "العمود 0، السطر 1: الترقيم يبدأ من 0، إذن إنه السطر السفلي."
+        }
+      },
+      {
+        "question": {
+          "fr": "Pourquoi écrire 16 espaces avant la distance ?",
+          "ar": "لماذا نكتب 16 فراغا قبل المسافة؟"
+        },
+        "choix": [
+          {
+            "fr": "Pour effacer les anciens chiffres",
+            "ar": "لمسح الأرقام القديمة"
+          },
+          {
+            "fr": "Pour centrer le texte",
+            "ar": "لتوسيط النص"
+          },
+          {
+            "fr": "Pour économiser l'énergie",
+            "ar": "لتوفير الطاقة"
+          }
+        ],
+        "bonne": 0,
+        "explication": {
+          "fr": "L'écran n'efface rien tout seul : un nombre plus court laisserait des restes du précédent.",
+          "ar": "الشاشة لا تمسح شيئا وحدها: العدد الأقصر يترك بقايا من العدد السابق."
+        }
+      },
+      {
+        "question": {
+          "fr": "L'écran n'affiche rien avec 0x27. Que faire ?",
+          "ar": "الشاشة لا تعرض شيئا مع 0x27. ماذا نفعل؟"
+        },
+        "choix": [
+          {
+            "fr": "Essayer l'adresse 0x3F",
+            "ar": "تجربة العنوان 0x3F"
+          },
+          {
+            "fr": "Changer de câble USB",
+            "ar": "تغيير كابل USB"
+          },
+          {
+            "fr": "Brancher SDA sur D2",
+            "ar": "ربط SDA بـ D2"
+          }
+        ],
+        "bonne": 0,
+        "explication": {
+          "fr": "Selon le fabricant, le module I2C répond à 0x27 ou à 0x3F.",
+          "ar": "حسب الصانع، تجيب وحدة I2C على العنوان 0x27 أو 0x3F."
+        }
+      }
+    ],
+    "defi": {
+      "fr": "Ajoute une barre de progression sur la ligne du haut : un caractère plein (lcd.write(255)) par tranche de 10 cm, jusqu'à 16.",
+      "ar": "أضف شريط تقدم في السطر العلوي: حرف ممتلئ (lcd.write(255)) لكل 10 سم، حتى 16 حرفا."
+    },
+    "points": 120,
+    "images": {
+      "couverture": "assets/images/projets/telemetre-lcd/couverture.svg",
+      "cablage": "assets/images/projets/telemetre-lcd/cablage.svg",
+      "resultat": "assets/images/projets/telemetre-lcd/resultat.jpg"
+    }
+  },
+  {
     "id": "barriere-servo",
     "niveau": 2,
-    "ordre": 3,
+    "ordre": 6,
     "statut": "disponible",
     "carte": "arduino-uno",
     "duree": 60,
@@ -1380,7 +3744,7 @@ window.ROBOLAB_PROJETS = [
     "bibliotheques": [
       "Servo"
     ],
-    "code": "// Projet 5 : Barrière automatique\n#include <Servo.h>\n\nconst int TRIG = 9;\nconst int ECHO = 10;\nconst int PIN_SERVO = 6;\nconst int FERMEE = 0;     // Angle barrière baissée\nconst int OUVERTE = 90;   // Angle barrière levée\n\nServo barriere;\n\nvoid setup() {\n  pinMode(TRIG, OUTPUT);\n  pinMode(ECHO, INPUT);\n  barriere.attach(PIN_SERVO);\n  barriere.write(FERMEE);\n  Serial.begin(9600);\n}\n\n// Mesure la distance en cm (renvoie -1 si aucun écho)\nlong mesurerDistance() {\n  digitalWrite(TRIG, LOW);\n  delayMicroseconds(2);\n  digitalWrite(TRIG, HIGH);       // Impulsion de 10 µs\n  delayMicroseconds(10);\n  digitalWrite(TRIG, LOW);\n  long duree = pulseIn(ECHO, HIGH, 30000); // Temps aller-retour en µs\n  if (duree == 0) return -1;\n  return duree * 0.034 / 2;        // Vitesse du son : 0,034 cm/µs\n}\n\nvoid loop() {\n  long distance = mesurerDistance();\n  Serial.println(distance);\n\n  if (distance > 0 && distance < 15) {   // Une voiture arrive\n    barriere.write(OUVERTE);\n    delay(3000);                         // Laisser passer\n    barriere.write(FERMEE);\n    delay(1000);\n  }\n  delay(100);\n}\n",
+    "code": "// Barrière automatique\n#include <Servo.h>\n\nconst int TRIG = 9;\nconst int ECHO = 10;\nconst int PIN_SERVO = 6;\nconst int FERMEE = 0;     // Angle barrière baissée\nconst int OUVERTE = 90;   // Angle barrière levée\n\nServo barriere;\n\nvoid setup() {\n  pinMode(TRIG, OUTPUT);\n  pinMode(ECHO, INPUT);\n  barriere.attach(PIN_SERVO);\n  barriere.write(FERMEE);\n  Serial.begin(9600);\n}\n\n// Mesure la distance en cm (renvoie -1 si aucun écho)\nlong mesurerDistance() {\n  digitalWrite(TRIG, LOW);\n  delayMicroseconds(2);\n  digitalWrite(TRIG, HIGH);       // Impulsion de 10 µs\n  delayMicroseconds(10);\n  digitalWrite(TRIG, LOW);\n  long duree = pulseIn(ECHO, HIGH, 30000); // Temps aller-retour en µs\n  if (duree == 0) return -1;\n  return duree * 0.034 / 2;        // Vitesse du son : 0,034 cm/µs\n}\n\nvoid loop() {\n  long distance = mesurerDistance();\n  Serial.println(distance);\n\n  if (distance > 0 && distance < 15) {   // Une voiture arrive\n    barriere.write(OUVERTE);\n    delay(3000);                         // Laisser passer\n    barriere.write(FERMEE);\n    delay(1000);\n  }\n  delay(100);\n}\n",
     "explications": [
       {
         "ligne": "#include <Servo.h>",
@@ -1525,7 +3889,7 @@ window.ROBOLAB_PROJETS = [
   {
     "id": "thermometre-lcd",
     "niveau": 2,
-    "ordre": 4,
+    "ordre": 7,
     "statut": "bientot",
     "carte": "arduino-uno",
     "titre": {
@@ -1555,9 +3919,540 @@ window.ROBOLAB_PROJETS = [
     }
   },
   {
-    "id": "robot-evite-obstacles",
+    "id": "compteur-passages",
+    "niveau": 2,
+    "ordre": 8,
+    "statut": "bientot",
+    "carte": "arduino-uno",
+    "titre": {
+      "fr": "Compteur de passages",
+      "ar": "عدّاد المرور"
+    },
+    "resume": {
+      "fr": "Le capteur infrarouge compte les objets qui passent devant lui et l'écran affiche le total.",
+      "ar": "مستشعر الأشعة تحت الحمراء يعدّ الأشياء التي تمر أمامه، والشاشة تعرض المجموع."
+    },
+    "materiel": [
+      {
+        "id": "arduino-uno",
+        "quantite": 1
+      },
+      {
+        "id": "breadboard",
+        "quantite": 1
+      },
+      {
+        "id": "capteur-ir",
+        "quantite": 1
+      },
+      {
+        "id": "lcd-i2c",
+        "quantite": 1
+      },
+      {
+        "id": "fils-dupont",
+        "quantite": 8
+      }
+    ],
+    "images": {
+      "couverture": "assets/images/projets/compteur-passages/couverture.svg"
+    }
+  },
+  {
+    "id": "theremine",
+    "niveau": 2,
+    "ordre": 9,
+    "statut": "bientot",
+    "carte": "arduino-uno",
+    "titre": {
+      "fr": "Thérémine à ultrason",
+      "ar": "آلة موسيقية بالموجات فوق الصوتية"
+    },
+    "resume": {
+      "fr": "Fais de la musique sans rien toucher : la note change avec la distance de ta main.",
+      "ar": "اعزف الموسيقى دون لمس أي شيء: النغمة تتغير حسب بُعد يدك."
+    },
+    "materiel": [
+      {
+        "id": "arduino-uno",
+        "quantite": 1
+      },
+      {
+        "id": "breadboard",
+        "quantite": 1
+      },
+      {
+        "id": "hc-sr04",
+        "quantite": 1
+      },
+      {
+        "id": "buzzer",
+        "quantite": 1
+      },
+      {
+        "id": "fils-dupont",
+        "quantite": 6
+      }
+    ],
+    "images": {
+      "couverture": "assets/images/projets/theremine/couverture.svg"
+    }
+  },
+  {
+    "id": "radar-ultrason",
     "niveau": 3,
     "ordre": 1,
+    "statut": "disponible",
+    "carte": "arduino-uno",
+    "duree": 90,
+    "difficulte": 3,
+    "titre": {
+      "fr": "Radar à ultrason",
+      "ar": "رادار بالموجات فوق الصوتية"
+    },
+    "resume": {
+      "fr": "Un capteur ultrason monté sur un servomoteur balaie la pièce et repère les obstacles, comme un vrai radar.",
+      "ar": "مستشعر فوق صوتي مثبت على محرك سيرفو يمسح الغرفة ويحدد العوائق، مثل رادار حقيقي."
+    },
+    "objectif": {
+      "fr": "Combiner un servomoteur et un capteur ultrason, découper le programme en fonctions et tracer des mesures avec le traceur série.",
+      "ar": "الجمع بين محرك سيرفو ومستشعر فوق صوتي، وتقسيم البرنامج إلى دوال، ورسم القياسات بالراسم التسلسلي."
+    },
+    "materiel": [
+      {
+        "id": "arduino-uno",
+        "quantite": 1
+      },
+      {
+        "id": "breadboard",
+        "quantite": 1
+      },
+      {
+        "id": "servo-sg90",
+        "quantite": 1
+      },
+      {
+        "id": "hc-sr04",
+        "quantite": 1
+      },
+      {
+        "id": "led",
+        "quantite": 3
+      },
+      {
+        "id": "resistances",
+        "quantite": 3
+      },
+      {
+        "id": "fils-dupont",
+        "quantite": 14
+      }
+    ],
+    "connexions": [
+      {
+        "composant": "Servo SG90",
+        "brocheComposant": "Rouge (VCC)",
+        "brocheCarte": "5V",
+        "couleur": "#e11d48",
+        "via": null
+      },
+      {
+        "composant": "Servo SG90",
+        "brocheComposant": "Marron (GND)",
+        "brocheCarte": "GND",
+        "couleur": "#334155",
+        "via": null
+      },
+      {
+        "composant": "Servo SG90",
+        "brocheComposant": "Orange (signal)",
+        "brocheCarte": "D6",
+        "couleur": "#f97316",
+        "via": null
+      },
+      {
+        "composant": "HC-SR04",
+        "brocheComposant": "VCC",
+        "brocheCarte": "5V",
+        "couleur": "#e11d48",
+        "via": null
+      },
+      {
+        "composant": "HC-SR04",
+        "brocheComposant": "Trig",
+        "brocheCarte": "D9",
+        "couleur": "#2563eb",
+        "via": null
+      },
+      {
+        "composant": "HC-SR04",
+        "brocheComposant": "Echo",
+        "brocheCarte": "D10",
+        "couleur": "#16a34a",
+        "via": null
+      },
+      {
+        "composant": "HC-SR04",
+        "brocheComposant": "GND",
+        "brocheCarte": "GND",
+        "couleur": "#334155",
+        "via": null
+      },
+      {
+        "composant": "LED verte",
+        "brocheComposant": "Anode (+)",
+        "brocheCarte": "D3",
+        "couleur": "#16a34a",
+        "via": {
+          "fr": "résistance 220 Ω",
+          "ar": "مقاومة 220 أوم"
+        }
+      },
+      {
+        "composant": "LED jaune",
+        "brocheComposant": "Anode (+)",
+        "brocheCarte": "D4",
+        "couleur": "#eab308",
+        "via": {
+          "fr": "résistance 220 Ω",
+          "ar": "مقاومة 220 أوم"
+        }
+      },
+      {
+        "composant": "LED rouge",
+        "brocheComposant": "Anode (+)",
+        "brocheCarte": "D5",
+        "couleur": "#9333ea",
+        "via": {
+          "fr": "résistance 220 Ω",
+          "ar": "مقاومة 220 أوم"
+        }
+      },
+      {
+        "composant": "3 LED",
+        "brocheComposant": "Cathodes (-)",
+        "brocheCarte": "GND",
+        "couleur": "#334155",
+        "via": null
+      }
+    ],
+    "etapes": [
+      {
+        "titre": {
+          "fr": "Fixer le capteur sur le servo",
+          "ar": "ثبّت المستشعر على السيرفو"
+        },
+        "texte": {
+          "fr": "Colle ou attache le HC-SR04 sur le palonnier du servo (ruban adhésif double face ou élastique). Le servo doit pouvoir tourner librement.",
+          "ar": "ألصق أو اربط HC-SR04 فوق ذراع السيرفو (شريط لاصق مزدوج الوجه أو مطاط). يجب أن يستطيع السيرفو الدوران بحرية."
+        },
+        "image": "assets/images/projets/radar-ultrason/etape-1.jpg"
+      },
+      {
+        "titre": {
+          "fr": "Brancher le servo",
+          "ar": "اربط السيرفو"
+        },
+        "texte": {
+          "fr": "Fil marron au GND, fil rouge au 5V et fil orange sur D6.",
+          "ar": "السلك البني بـ GND، والسلك الأحمر بـ 5V، والسلك البرتقالي بالمنفذ D6."
+        },
+        "image": "assets/images/projets/radar-ultrason/etape-2.jpg"
+      },
+      {
+        "titre": {
+          "fr": "Brancher le capteur ultrason",
+          "ar": "اربط المستشعر فوق الصوتي"
+        },
+        "texte": {
+          "fr": "VCC au 5V, GND au GND, Trig sur D9 et Echo sur D10. Laisse les fils assez longs pour suivre la rotation.",
+          "ar": "VCC بـ 5V، و GND بـ GND، و Trig بالمنفذ D9، و Echo بالمنفذ D10. اترك الأسلاك طويلة بما يكفي لتتبع الدوران."
+        },
+        "image": "assets/images/projets/radar-ultrason/etape-3.jpg"
+      },
+      {
+        "titre": {
+          "fr": "Brancher les 3 LED",
+          "ar": "اربط المصابيح الثلاثة"
+        },
+        "texte": {
+          "fr": "Verte sur D3, jaune sur D4, rouge sur D5, chacune avec une résistance de 220 Ω. Pattes courtes au GND.",
+          "ar": "الأخضر على D3، والأصفر على D4، والأحمر على D5، كل واحد مع مقاومة 220 أوم. الأرجل القصيرة بـ GND."
+        },
+        "image": "assets/images/projets/radar-ultrason/etape-4.jpg"
+      },
+      {
+        "titre": {
+          "fr": "Lancer le balayage",
+          "ar": "ابدأ المسح"
+        },
+        "texte": {
+          "fr": "Téléverse le code : le servo tourne de 0 à 180° et revient. Les LED indiquent si un obstacle est loin, proche ou très proche.",
+          "ar": "ارفع الشفرة: يدور السيرفو من 0 إلى 180 درجة ثم يعود. المصابيح تبين هل العائق بعيد أو قريب أو قريب جدا."
+        },
+        "image": "assets/images/projets/radar-ultrason/etape-5.jpg"
+      },
+      {
+        "titre": {
+          "fr": "Voir le radar en courbe",
+          "ar": "شاهد الرادار على شكل منحنى"
+        },
+        "texte": {
+          "fr": "Ferme le moniteur série et ouvre le traceur série : tu vois l'angle et la distance évoluer. Place des objets autour et repère-les.",
+          "ar": "أغلق الشاشة التسلسلية وافتح الراسم التسلسلي: سترى الزاوية والمسافة تتغيران. ضع أشياء حوله وحدد مواضعها."
+        },
+        "image": "assets/images/projets/radar-ultrason/etape-6.jpg"
+      }
+    ],
+    "bibliotheques": [
+      "Servo"
+    ],
+    "code": "// Radar à ultrason\n#include <Servo.h>\n\nconst int PIN_SERVO = 6;\nconst int TRIG = 9;\nconst int ECHO = 10;\nconst int LED_VERTE = 3;\nconst int LED_JAUNE = 4;\nconst int LED_ROUGE = 5;\nconst float VITESSE_SON = 0.034;   // cm par microseconde\nconst int PAS = 5;                  // Degrés entre deux mesures\n\nServo tourelle;\n\nvoid setup() {\n  pinMode(TRIG, OUTPUT);\n  pinMode(ECHO, INPUT);\n  pinMode(LED_VERTE, OUTPUT);\n  pinMode(LED_JAUNE, OUTPUT);\n  pinMode(LED_ROUGE, OUTPUT);\n  tourelle.attach(PIN_SERVO);\n  Serial.begin(9600);\n}\n\n// Distance en cm, ou -1 si aucun écho (rien devant, ou plus de 5 m)\nfloat mesurerDistance() {\n  digitalWrite(TRIG, LOW);\n  delayMicroseconds(2);\n  digitalWrite(TRIG, HIGH);                  // Impulsion de 10 µs\n  delayMicroseconds(10);\n  digitalWrite(TRIG, LOW);\n  long duree = pulseIn(ECHO, HIGH, 30000);   // Attente maximale : 30 ms\n  if (duree == 0) return -1;\n  return duree * VITESSE_SON / 2;            // Aller-retour : on divise par 2\n}\n\n// Une seule LED allumée selon la distance\nvoid afficherZone(float d) {\n  bool loin = (d < 0 || d > 40);\n  digitalWrite(LED_VERTE, loin ? HIGH : LOW);\n  digitalWrite(LED_JAUNE, (!loin && d > 15) ? HIGH : LOW);\n  digitalWrite(LED_ROUGE, (!loin && d <= 15) ? HIGH : LOW);\n}\n\n// Tourne, mesure, affiche\nvoid mesurerA(int angle) {\n  tourelle.write(angle);\n  delay(60);                        // Laisser le servo arriver\n  float d = mesurerDistance();\n  afficherZone(d);\n  // Format Nom:valeur pour le traceur série\n  Serial.print(\"Angle:\");\n  Serial.print(angle);\n  Serial.print(\",Distance:\");\n  Serial.println(d < 0 ? 0 : d);\n}\n\nvoid loop() {\n  for (int angle = 0; angle <= 180; angle += PAS) {\n    mesurerA(angle);\n  }\n  for (int angle = 180; angle >= 0; angle -= PAS) {\n    mesurerA(angle);\n  }\n}\n",
+    "explications": [
+      {
+        "ligne": "for (int angle = 0; angle <= 180; angle += PAS)",
+        "texte": {
+          "fr": "Le servo avance de 5° à chaque tour de boucle : 37 mesures pour un demi-tour.",
+          "ar": "يتقدم السيرفو 5 درجات في كل دورة: 37 قياسا لنصف دورة."
+        }
+      },
+      {
+        "ligne": "delay(60);",
+        "texte": {
+          "fr": "Le servo a besoin d'un peu de temps pour arriver à l'angle demandé avant la mesure.",
+          "ar": "يحتاج السيرفو إلى بعض الوقت ليصل إلى الزاوية المطلوبة قبل القياس."
+        }
+      },
+      {
+        "ligne": "void mesurerA(int angle)",
+        "texte": {
+          "fr": "Une fonction regroupe des instructions sous un nom. On l'appelle deux fois (aller et retour) sans recopier le code.",
+          "ar": "الدالة تجمع تعليمات تحت اسم واحد. نستدعيها مرتين (الذهاب والإياب) دون إعادة كتابة الشفرة."
+        }
+      },
+      {
+        "ligne": "Serial.print(\"Angle:\");",
+        "texte": {
+          "fr": "Le format Nom:valeur, séparé par des virgules, permet au traceur série de dessiner une courbe par valeur.",
+          "ar": "الصيغة Nom:valeur المفصولة بفواصل تسمح للراسم التسلسلي برسم منحنى لكل قيمة."
+        }
+      },
+      {
+        "ligne": "const float VITESSE_SON = 0.034;",
+        "texte": {
+          "fr": "Le type float garde les chiffres après la virgule. Avec int, 0.034 deviendrait 0 et toutes les distances vaudraient 0.",
+          "ar": "النوع float يحتفظ بالأرقام بعد الفاصلة. مع int تصبح 0.034 صفرا، وتصبح كل المسافات 0."
+        }
+      }
+    ],
+    "wokwiUrl": "https://wokwi.com/projects/new/arduino-uno",
+    "depannage": [
+      {
+        "probleme": {
+          "fr": "L'Arduino redémarre quand le servo bouge.",
+          "ar": "الأردوينو يعيد التشغيل عندما يتحرك السيرفو."
+        },
+        "solution": {
+          "fr": "Le servo consomme beaucoup : branche l'Arduino directement sur un port USB de l'ordinateur, ou utilise une alimentation externe.",
+          "ar": "السيرفو يستهلك كثيرا: اربط الأردوينو مباشرة بمنفذ USB في الحاسوب، أو استعمل تغذية خارجية."
+        }
+      },
+      {
+        "probleme": {
+          "fr": "Les fils du capteur se débranchent pendant la rotation.",
+          "ar": "أسلاك المستشعر تنفصل أثناء الدوران."
+        },
+        "solution": {
+          "fr": "Utilise des fils plus longs et laisse-les former une boucle souple.",
+          "ar": "استعمل أسلاكا أطول واتركها تشكل حلقة مرنة."
+        }
+      },
+      {
+        "probleme": {
+          "fr": "Les distances sautent beaucoup.",
+          "ar": "المسافات غير مستقرة."
+        },
+        "solution": {
+          "fr": "Augmente delay(60) à delay(100) : le capteur bouge encore pendant la mesure.",
+          "ar": "زد delay(60) إلى delay(100): المستشعر ما زال يتحرك أثناء القياس."
+        }
+      },
+      {
+        "probleme": {
+          "fr": "Le traceur n'affiche rien.",
+          "ar": "الراسم لا يعرض شيئا."
+        },
+        "solution": {
+          "fr": "Ferme d'abord le moniteur série : les deux ne peuvent pas être ouverts en même temps.",
+          "ar": "أغلق الشاشة التسلسلية أولا: لا يمكن فتح الاثنين في نفس الوقت."
+        }
+      }
+    ],
+    "quiz": [
+      {
+        "question": {
+          "fr": "Avec PAS = 5, combien de mesures pour aller de 0 à 180° ?",
+          "ar": "مع PAS = 5، كم قياسا يلزم للانتقال من 0 إلى 180 درجة؟"
+        },
+        "choix": [
+          {
+            "fr": "36",
+            "ar": "36"
+          },
+          {
+            "fr": "37",
+            "ar": "37"
+          },
+          {
+            "fr": "180",
+            "ar": "180"
+          }
+        ],
+        "bonne": 1,
+        "explication": {
+          "fr": "0, 5, 10… 180 : 180 / 5 + 1 = 37 mesures.",
+          "ar": "0، 5، 10… 180: أي 180 / 5 + 1 = 37 قياسا."
+        }
+      },
+      {
+        "question": {
+          "fr": "Pourquoi faire une fonction mesurerA() ?",
+          "ar": "لماذا نكتب الدالة mesurerA()؟"
+        },
+        "choix": [
+          {
+            "fr": "Pour ne pas recopier le même code",
+            "ar": "لكي لا نكرر نفس الشفرة"
+          },
+          {
+            "fr": "Pour que le servo tourne plus vite",
+            "ar": "لكي يدور السيرفو أسرع"
+          },
+          {
+            "fr": "C'est obligatoire en Arduino",
+            "ar": "لأنها إجبارية في الأردوينو"
+          }
+        ],
+        "bonne": 0,
+        "explication": {
+          "fr": "Elle est utilisée à l'aller et au retour : le code est plus court et plus clair.",
+          "ar": "تُستعمل في الذهاب والإياب: الشفرة أقصر وأوضح."
+        }
+      },
+      {
+        "question": {
+          "fr": "Quel format comprend le traceur série ?",
+          "ar": "ما الصيغة التي يفهمها الراسم التسلسلي؟"
+        },
+        "choix": [
+          {
+            "fr": "Angle:90,Distance:25",
+            "ar": "Angle:90,Distance:25"
+          },
+          {
+            "fr": "Angle = 90 ; Distance = 25",
+            "ar": "Angle = 90 ; Distance = 25"
+          },
+          {
+            "fr": "90 degrés 25 cm",
+            "ar": "90 درجة 25 سم"
+          }
+        ],
+        "bonne": 0,
+        "explication": {
+          "fr": "Des paires Nom:valeur séparées par des virgules, une ligne par mesure.",
+          "ar": "أزواج Nom:valeur مفصولة بفواصل، سطر واحد لكل قياس."
+        }
+      },
+      {
+        "question": {
+          "fr": "Un objet est à 12 cm. Quelle LED s'allume ?",
+          "ar": "عائق على بعد 12 سم. أي مصباح يضيء؟"
+        },
+        "choix": [
+          {
+            "fr": "Verte",
+            "ar": "الأخضر"
+          },
+          {
+            "fr": "Jaune",
+            "ar": "الأصفر"
+          },
+          {
+            "fr": "Rouge",
+            "ar": "الأحمر"
+          }
+        ],
+        "bonne": 2,
+        "explication": {
+          "fr": "12 cm est inférieur ou égal à 15 cm : zone rouge.",
+          "ar": "12 سم أصغر من 15 سم أو تساويها: المنطقة الحمراء."
+        }
+      }
+    ],
+    "defi": {
+      "fr": "Mémorise l'obstacle le plus proche pendant un balayage (sa distance et son angle), puis affiche-le au moniteur série à la fin de chaque aller.",
+      "ar": "احفظ أقرب عائق خلال المسح (مسافته وزاويته)، ثم اعرضه في الشاشة التسلسلية في نهاية كل ذهاب."
+    },
+    "points": 120,
+    "images": {
+      "couverture": "assets/images/projets/radar-ultrason/couverture.svg",
+      "cablage": "assets/images/projets/radar-ultrason/cablage.svg",
+      "resultat": "assets/images/projets/radar-ultrason/resultat.jpg"
+    }
+  },
+  {
+    "id": "robot-figures",
+    "niveau": 3,
+    "ordre": 2,
+    "statut": "bientot",
+    "carte": "arduino-uno",
+    "titre": {
+      "fr": "Robot qui trace des figures",
+      "ar": "روبوت يرسم أشكالا"
+    },
+    "resume": {
+      "fr": "Premiers pas avec les moteurs : le robot avance, tourne et dessine un carré ou un cercle sur le sol.",
+      "ar": "الخطوات الأولى مع المحركات: الروبوت يتقدم ويدور ويرسم مربعا أو دائرة على الأرض."
+    },
+    "materiel": [
+      {
+        "id": "arduino-uno",
+        "quantite": 1
+      },
+      {
+        "id": "chassis-robot",
+        "quantite": 1
+      },
+      {
+        "id": "moteur-dc",
+        "quantite": 2
+      },
+      {
+        "id": "l298n",
+        "quantite": 1
+      },
+      {
+        "id": "batterie",
+        "quantite": 1
+      },
+      {
+        "id": "interrupteur",
+        "quantite": 1
+      },
+      {
+        "id": "fils-dupont",
+        "quantite": 10
+      }
+    ],
+    "images": {
+      "couverture": "assets/images/projets/robot-figures/couverture.svg"
+    }
+  },
+  {
+    "id": "robot-evite-obstacles",
+    "niveau": 3,
+    "ordre": 3,
     "statut": "disponible",
     "carte": "arduino-uno",
     "duree": 120,
@@ -1759,7 +4654,7 @@ window.ROBOLAB_PROJETS = [
       }
     ],
     "bibliotheques": [],
-    "code": "// Projet 6 : Robot évite-obstacles\n// Broches du driver L298N\nconst int ENA = 5;   // Vitesse moteur gauche (PWM)\nconst int IN1 = 7;\nconst int IN2 = 8;\nconst int ENB = 6;   // Vitesse moteur droit (PWM)\nconst int IN3 = 9;\nconst int IN4 = 10;\nconst int TRIG = 11;\nconst int ECHO = 12;\n\nconst int VITESSE = 160;       // 0 à 255\nconst int DISTANCE_MIN = 20;   // Distance de sécurité en cm\n\n// Moteur A = gauche, moteur B = droit\nvoid moteurGauche(int sens, int vitesse) {   // sens : 1 avant, -1 arrière, 0 stop\n  digitalWrite(IN1, sens == 1 ? HIGH : LOW);\n  digitalWrite(IN2, sens == -1 ? HIGH : LOW);\n  analogWrite(ENA, sens == 0 ? 0 : vitesse);\n}\n\nvoid moteurDroit(int sens, int vitesse) {\n  digitalWrite(IN3, sens == 1 ? HIGH : LOW);\n  digitalWrite(IN4, sens == -1 ? HIGH : LOW);\n  analogWrite(ENB, sens == 0 ? 0 : vitesse);\n}\n\nvoid avancer(int v)        { moteurGauche(1, v);  moteurDroit(1, v);  }\nvoid reculer(int v)        { moteurGauche(-1, v); moteurDroit(-1, v); }\nvoid tournerDroite(int v)  { moteurGauche(1, v);  moteurDroit(-1, v); }\nvoid tournerGauche(int v)  { moteurGauche(-1, v); moteurDroit(1, v);  }\nvoid arreter()             { moteurGauche(0, 0);  moteurDroit(0, 0);  }\n\n// Mesure la distance en cm (renvoie -1 si aucun écho)\nlong mesurerDistance() {\n  digitalWrite(TRIG, LOW);\n  delayMicroseconds(2);\n  digitalWrite(TRIG, HIGH);       // Impulsion de 10 µs\n  delayMicroseconds(10);\n  digitalWrite(TRIG, LOW);\n  long duree = pulseIn(ECHO, HIGH, 30000); // Temps aller-retour en µs\n  if (duree == 0) return -1;\n  return duree * 0.034 / 2;        // Vitesse du son : 0,034 cm/µs\n}\n\nvoid setup() {\n  pinMode(ENA, OUTPUT); pinMode(IN1, OUTPUT); pinMode(IN2, OUTPUT);\n  pinMode(ENB, OUTPUT); pinMode(IN3, OUTPUT); pinMode(IN4, OUTPUT);\n  pinMode(TRIG, OUTPUT);\n  pinMode(ECHO, INPUT);\n  Serial.begin(9600);\n  delay(2000);   // 2 secondes pour poser le robot\n}\n\nvoid loop() {\n  long distance = mesurerDistance();\n  Serial.println(distance);\n\n  if (distance > 0 && distance < DISTANCE_MIN) {\n    arreter();               // Obstacle !\n    delay(200);\n    reculer(VITESSE);\n    delay(400);\n    tournerDroite(VITESSE);  // Changer de direction\n    delay(400);\n  } else {\n    avancer(VITESSE);        // Voie libre\n  }\n  delay(50);\n}\n",
+    "code": "// Robot évite-obstacles\n// Broches du driver L298N\nconst int ENA = 5;   // Vitesse moteur gauche (PWM)\nconst int IN1 = 7;\nconst int IN2 = 8;\nconst int ENB = 6;   // Vitesse moteur droit (PWM)\nconst int IN3 = 9;\nconst int IN4 = 10;\nconst int TRIG = 11;\nconst int ECHO = 12;\n\nconst int VITESSE = 160;       // 0 à 255\nconst int DISTANCE_MIN = 20;   // Distance de sécurité en cm\n\n// Moteur A = gauche, moteur B = droit\nvoid moteurGauche(int sens, int vitesse) {   // sens : 1 avant, -1 arrière, 0 stop\n  digitalWrite(IN1, sens == 1 ? HIGH : LOW);\n  digitalWrite(IN2, sens == -1 ? HIGH : LOW);\n  analogWrite(ENA, sens == 0 ? 0 : vitesse);\n}\n\nvoid moteurDroit(int sens, int vitesse) {\n  digitalWrite(IN3, sens == 1 ? HIGH : LOW);\n  digitalWrite(IN4, sens == -1 ? HIGH : LOW);\n  analogWrite(ENB, sens == 0 ? 0 : vitesse);\n}\n\nvoid avancer(int v)        { moteurGauche(1, v);  moteurDroit(1, v);  }\nvoid reculer(int v)        { moteurGauche(-1, v); moteurDroit(-1, v); }\nvoid tournerDroite(int v)  { moteurGauche(1, v);  moteurDroit(-1, v); }\nvoid tournerGauche(int v)  { moteurGauche(-1, v); moteurDroit(1, v);  }\nvoid arreter()             { moteurGauche(0, 0);  moteurDroit(0, 0);  }\n\n// Mesure la distance en cm (renvoie -1 si aucun écho)\nlong mesurerDistance() {\n  digitalWrite(TRIG, LOW);\n  delayMicroseconds(2);\n  digitalWrite(TRIG, HIGH);       // Impulsion de 10 µs\n  delayMicroseconds(10);\n  digitalWrite(TRIG, LOW);\n  long duree = pulseIn(ECHO, HIGH, 30000); // Temps aller-retour en µs\n  if (duree == 0) return -1;\n  return duree * 0.034 / 2;        // Vitesse du son : 0,034 cm/µs\n}\n\nvoid setup() {\n  pinMode(ENA, OUTPUT); pinMode(IN1, OUTPUT); pinMode(IN2, OUTPUT);\n  pinMode(ENB, OUTPUT); pinMode(IN3, OUTPUT); pinMode(IN4, OUTPUT);\n  pinMode(TRIG, OUTPUT);\n  pinMode(ECHO, INPUT);\n  Serial.begin(9600);\n  delay(2000);   // 2 secondes pour poser le robot\n}\n\nvoid loop() {\n  long distance = mesurerDistance();\n  Serial.println(distance);\n\n  if (distance > 0 && distance < DISTANCE_MIN) {\n    arreter();               // Obstacle !\n    delay(200);\n    reculer(VITESSE);\n    delay(400);\n    tournerDroite(VITESSE);  // Changer de direction\n    delay(400);\n  } else {\n    avancer(VITESSE);        // Voie libre\n  }\n  delay(50);\n}\n",
     "explications": [
       {
         "ligne": "moteurGauche(int sens, int vitesse)",
@@ -1949,7 +4844,7 @@ window.ROBOLAB_PROJETS = [
   {
     "id": "robot-suiveur-ligne",
     "niveau": 3,
-    "ordre": 2,
+    "ordre": 4,
     "statut": "disponible",
     "carte": "arduino-uno",
     "duree": 120,
@@ -2176,7 +5071,7 @@ window.ROBOLAB_PROJETS = [
       }
     ],
     "bibliotheques": [],
-    "code": "// Projet 7 : Robot suiveur de ligne\n// Broches du driver L298N\nconst int ENA = 5;   // Vitesse moteur gauche (PWM)\nconst int IN1 = 7;\nconst int IN2 = 8;\nconst int ENB = 6;   // Vitesse moteur droit (PWM)\nconst int IN3 = 9;\nconst int IN4 = 10;\nconst int IR_GAUCHE = 2;\nconst int IR_DROIT  = 3;\nconst int NOIR_DETECTE = HIGH;  // Mettre LOW si vos capteurs fonctionnent à l'inverse\n\nconst int VITESSE = 130;        // Lent = plus précis\n\n// Moteur A = gauche, moteur B = droit\nvoid moteurGauche(int sens, int vitesse) {   // sens : 1 avant, -1 arrière, 0 stop\n  digitalWrite(IN1, sens == 1 ? HIGH : LOW);\n  digitalWrite(IN2, sens == -1 ? HIGH : LOW);\n  analogWrite(ENA, sens == 0 ? 0 : vitesse);\n}\n\nvoid moteurDroit(int sens, int vitesse) {\n  digitalWrite(IN3, sens == 1 ? HIGH : LOW);\n  digitalWrite(IN4, sens == -1 ? HIGH : LOW);\n  analogWrite(ENB, sens == 0 ? 0 : vitesse);\n}\n\nvoid avancer(int v)        { moteurGauche(1, v);  moteurDroit(1, v);  }\nvoid reculer(int v)        { moteurGauche(-1, v); moteurDroit(-1, v); }\nvoid tournerDroite(int v)  { moteurGauche(1, v);  moteurDroit(-1, v); }\nvoid tournerGauche(int v)  { moteurGauche(-1, v); moteurDroit(1, v);  }\nvoid arreter()             { moteurGauche(0, 0);  moteurDroit(0, 0);  }\n\nvoid setup() {\n  pinMode(ENA, OUTPUT); pinMode(IN1, OUTPUT); pinMode(IN2, OUTPUT);\n  pinMode(ENB, OUTPUT); pinMode(IN3, OUTPUT); pinMode(IN4, OUTPUT);\n  pinMode(IR_GAUCHE, INPUT);\n  pinMode(IR_DROIT, INPUT);\n  delay(2000);\n}\n\nvoid loop() {\n  bool gaucheNoir = digitalRead(IR_GAUCHE) == NOIR_DETECTE;\n  bool droitNoir  = digitalRead(IR_DROIT)  == NOIR_DETECTE;\n\n  if (!gaucheNoir && !droitNoir) {\n    avancer(VITESSE);              // Ligne entre les capteurs : tout droit\n  } else if (gaucheNoir && !droitNoir) {\n    moteurGauche(0, 0);            // Ligne à gauche : on tourne à gauche\n    moteurDroit(1, VITESSE);\n  } else if (!gaucheNoir && droitNoir) {\n    moteurGauche(1, VITESSE);      // Ligne à droite : on tourne à droite\n    moteurDroit(0, 0);\n  } else {\n    arreter();                     // Les deux sur le noir : fin de piste\n  }\n}\n",
+    "code": "// Robot suiveur de ligne\n// Broches du driver L298N\nconst int ENA = 5;   // Vitesse moteur gauche (PWM)\nconst int IN1 = 7;\nconst int IN2 = 8;\nconst int ENB = 6;   // Vitesse moteur droit (PWM)\nconst int IN3 = 9;\nconst int IN4 = 10;\nconst int IR_GAUCHE = 2;\nconst int IR_DROIT  = 3;\nconst int NOIR_DETECTE = HIGH;  // Mettre LOW si vos capteurs fonctionnent à l'inverse\n\nconst int VITESSE = 130;        // Lent = plus précis\n\n// Moteur A = gauche, moteur B = droit\nvoid moteurGauche(int sens, int vitesse) {   // sens : 1 avant, -1 arrière, 0 stop\n  digitalWrite(IN1, sens == 1 ? HIGH : LOW);\n  digitalWrite(IN2, sens == -1 ? HIGH : LOW);\n  analogWrite(ENA, sens == 0 ? 0 : vitesse);\n}\n\nvoid moteurDroit(int sens, int vitesse) {\n  digitalWrite(IN3, sens == 1 ? HIGH : LOW);\n  digitalWrite(IN4, sens == -1 ? HIGH : LOW);\n  analogWrite(ENB, sens == 0 ? 0 : vitesse);\n}\n\nvoid avancer(int v)        { moteurGauche(1, v);  moteurDroit(1, v);  }\nvoid reculer(int v)        { moteurGauche(-1, v); moteurDroit(-1, v); }\nvoid tournerDroite(int v)  { moteurGauche(1, v);  moteurDroit(-1, v); }\nvoid tournerGauche(int v)  { moteurGauche(-1, v); moteurDroit(1, v);  }\nvoid arreter()             { moteurGauche(0, 0);  moteurDroit(0, 0);  }\n\nvoid setup() {\n  pinMode(ENA, OUTPUT); pinMode(IN1, OUTPUT); pinMode(IN2, OUTPUT);\n  pinMode(ENB, OUTPUT); pinMode(IN3, OUTPUT); pinMode(IN4, OUTPUT);\n  pinMode(IR_GAUCHE, INPUT);\n  pinMode(IR_DROIT, INPUT);\n  delay(2000);\n}\n\nvoid loop() {\n  bool gaucheNoir = digitalRead(IR_GAUCHE) == NOIR_DETECTE;\n  bool droitNoir  = digitalRead(IR_DROIT)  == NOIR_DETECTE;\n\n  if (!gaucheNoir && !droitNoir) {\n    avancer(VITESSE);              // Ligne entre les capteurs : tout droit\n  } else if (gaucheNoir && !droitNoir) {\n    moteurGauche(0, 0);            // Ligne à gauche : on tourne à gauche\n    moteurDroit(1, VITESSE);\n  } else if (!gaucheNoir && droitNoir) {\n    moteurGauche(1, VITESSE);      // Ligne à droite : on tourne à droite\n    moteurDroit(0, 0);\n  } else {\n    arreter();                     // Les deux sur le noir : fin de piste\n  }\n}\n",
     "explications": [
       {
         "ligne": "const int NOIR_DETECTE = HIGH;",
@@ -2349,41 +5244,9 @@ window.ROBOLAB_PROJETS = [
     }
   },
   {
-    "id": "radar-ultrason",
-    "niveau": 3,
-    "ordre": 3,
-    "statut": "bientot",
-    "carte": "arduino-uno",
-    "titre": {
-      "fr": "Radar à balayage",
-      "ar": "الرادار الماسح"
-    },
-    "resume": {
-      "fr": "Un capteur ultrason qui tourne sur un servo pour cartographier la pièce.",
-      "ar": "مستشعر فوق صوتي يدور فوق سيرفو لرسم خريطة القاعة."
-    },
-    "materiel": [
-      {
-        "id": "arduino-uno",
-        "quantite": 1
-      },
-      {
-        "id": "hc-sr04",
-        "quantite": 1
-      },
-      {
-        "id": "servo-sg90",
-        "quantite": 1
-      }
-    ],
-    "images": {
-      "couverture": "assets/images/projets/radar-ultrason/couverture.svg"
-    }
-  },
-  {
     "id": "bras-robotise",
     "niveau": 3,
-    "ordre": 4,
+    "ordre": 5,
     "statut": "bientot",
     "carte": "arduino-uno",
     "titre": {
@@ -2410,6 +5273,98 @@ window.ROBOLAB_PROJETS = [
     ],
     "images": {
       "couverture": "assets/images/projets/bras-robotise/couverture.svg"
+    }
+  },
+  {
+    "id": "quiz-lcd",
+    "niveau": 3,
+    "ordre": 6,
+    "statut": "bientot",
+    "carte": "arduino-uno",
+    "titre": {
+      "fr": "Quiz sur écran LCD",
+      "ar": "مسابقة على شاشة LCD"
+    },
+    "resume": {
+      "fr": "L'écran pose des questions, on répond avec deux boutons et le buzzer annonce le résultat.",
+      "ar": "الشاشة تطرح أسئلة، نجيب بزرين، والطنان يعلن النتيجة."
+    },
+    "materiel": [
+      {
+        "id": "arduino-uno",
+        "quantite": 1
+      },
+      {
+        "id": "breadboard",
+        "quantite": 1
+      },
+      {
+        "id": "lcd-i2c",
+        "quantite": 1
+      },
+      {
+        "id": "bouton",
+        "quantite": 2
+      },
+      {
+        "id": "buzzer",
+        "quantite": 1
+      },
+      {
+        "id": "fils-dupont",
+        "quantite": 10
+      }
+    ],
+    "images": {
+      "couverture": "assets/images/projets/quiz-lcd/couverture.svg"
+    }
+  },
+  {
+    "id": "centre-controle",
+    "niveau": 3,
+    "ordre": 7,
+    "statut": "bientot",
+    "carte": "arduino-uno",
+    "titre": {
+      "fr": "Centre de contrôle",
+      "ar": "مركز المراقبة"
+    },
+    "resume": {
+      "fr": "Capteurs, écran et alarme réunis dans un tableau de bord qui surveille la salle.",
+      "ar": "مستشعرات وشاشة وإنذار مجتمعة في لوحة قيادة تراقب القاعة."
+    },
+    "materiel": [
+      {
+        "id": "arduino-uno",
+        "quantite": 1
+      },
+      {
+        "id": "breadboard",
+        "quantite": 1
+      },
+      {
+        "id": "hc-sr04",
+        "quantite": 1
+      },
+      {
+        "id": "ldr",
+        "quantite": 1
+      },
+      {
+        "id": "lcd-i2c",
+        "quantite": 1
+      },
+      {
+        "id": "buzzer",
+        "quantite": 1
+      },
+      {
+        "id": "fils-dupont",
+        "quantite": 14
+      }
+    ],
+    "images": {
+      "couverture": "assets/images/projets/centre-controle/couverture.svg"
     }
   },
   {
@@ -2573,7 +5528,7 @@ window.ROBOLAB_PROJETS = [
     "bibliotheques": [
       "BluetoothSerial (incluse avec les cartes ESP32)"
     ],
-    "code": "// Projet 8 : Robot piloté par téléphone (ESP32 + Bluetooth)\n#include \"BluetoothSerial.h\"\n\nBluetoothSerial SerialBT;\n\n// Broches du L298N (cavaliers ENA et ENB laissés en place)\nconst int IN1 = 27;\nconst int IN2 = 26;\nconst int IN3 = 25;\nconst int IN4 = 33;\n\nvoid moteurs(int a, int b, int c, int d) {\n  digitalWrite(IN1, a);\n  digitalWrite(IN2, b);\n  digitalWrite(IN3, c);\n  digitalWrite(IN4, d);\n}\n\nvoid avancer()       { moteurs(HIGH, LOW,  HIGH, LOW);  }\nvoid reculer()       { moteurs(LOW,  HIGH, LOW,  HIGH); }\nvoid tournerGauche() { moteurs(LOW,  HIGH, HIGH, LOW);  }\nvoid tournerDroite() { moteurs(HIGH, LOW,  LOW,  HIGH); }\nvoid arreter()       { moteurs(LOW,  LOW,  LOW,  LOW);  }\n\nvoid setup() {\n  pinMode(IN1, OUTPUT);\n  pinMode(IN2, OUTPUT);\n  pinMode(IN3, OUTPUT);\n  pinMode(IN4, OUTPUT);\n  arreter();\n  Serial.begin(115200);\n  SerialBT.begin(\"RoboLab-Equipe1\");   // Nom visible sur le téléphone\n  Serial.println(\"Bluetooth pret !\");\n}\n\nvoid loop() {\n  if (SerialBT.available()) {\n    char commande = SerialBT.read();\n    Serial.println(commande);\n    switch (commande) {\n      case 'F': avancer();       break;\n      case 'B': reculer();       break;\n      case 'L': tournerGauche(); break;\n      case 'R': tournerDroite(); break;\n      case 'S': arreter();       break;\n    }\n  }\n}\n",
+    "code": "// Robot piloté par téléphone (ESP32 + Bluetooth)\n#include \"BluetoothSerial.h\"\n\nBluetoothSerial SerialBT;\n\n// Broches du L298N (cavaliers ENA et ENB laissés en place)\nconst int IN1 = 27;\nconst int IN2 = 26;\nconst int IN3 = 25;\nconst int IN4 = 33;\n\nvoid moteurs(int a, int b, int c, int d) {\n  digitalWrite(IN1, a);\n  digitalWrite(IN2, b);\n  digitalWrite(IN3, c);\n  digitalWrite(IN4, d);\n}\n\nvoid avancer()       { moteurs(HIGH, LOW,  HIGH, LOW);  }\nvoid reculer()       { moteurs(LOW,  HIGH, LOW,  HIGH); }\nvoid tournerGauche() { moteurs(LOW,  HIGH, HIGH, LOW);  }\nvoid tournerDroite() { moteurs(HIGH, LOW,  LOW,  HIGH); }\nvoid arreter()       { moteurs(LOW,  LOW,  LOW,  LOW);  }\n\nvoid setup() {\n  pinMode(IN1, OUTPUT);\n  pinMode(IN2, OUTPUT);\n  pinMode(IN3, OUTPUT);\n  pinMode(IN4, OUTPUT);\n  arreter();\n  Serial.begin(115200);\n  SerialBT.begin(\"RoboLab-Equipe1\");   // Nom visible sur le téléphone\n  Serial.println(\"Bluetooth pret !\");\n}\n\nvoid loop() {\n  if (SerialBT.available()) {\n    char commande = SerialBT.read();\n    Serial.println(commande);\n    switch (commande) {\n      case 'F': avancer();       break;\n      case 'B': reculer();       break;\n      case 'L': tournerGauche(); break;\n      case 'R': tournerDroite(); break;\n      case 'S': arreter();       break;\n    }\n  }\n}\n",
     "explications": [
       {
         "ligne": "#include \"BluetoothSerial.h\"",
@@ -2814,6 +5769,58 @@ window.ROBOLAB_PROJETS = [
     ],
     "images": {
       "couverture": "assets/images/projets/station-meteo-wifi/couverture.svg"
+    }
+  },
+  {
+    "id": "robot-tout-terrain",
+    "niveau": 4,
+    "ordre": 4,
+    "statut": "bientot",
+    "carte": "arduino-uno",
+    "titre": {
+      "fr": "Robot tout-terrain",
+      "ar": "روبوت كل التضاريس"
+    },
+    "resume": {
+      "fr": "Le robot suit une ligne et contourne les obstacles posés sur son chemin, puis retrouve sa ligne.",
+      "ar": "الروبوت يتتبع خطا ويلتف حول العوائق الموضوعة في طريقه، ثم يعود إلى خطه."
+    },
+    "materiel": [
+      {
+        "id": "arduino-uno",
+        "quantite": 1
+      },
+      {
+        "id": "chassis-robot",
+        "quantite": 1
+      },
+      {
+        "id": "moteur-dc",
+        "quantite": 2
+      },
+      {
+        "id": "l298n",
+        "quantite": 1
+      },
+      {
+        "id": "hc-sr04",
+        "quantite": 1
+      },
+      {
+        "id": "capteur-ir",
+        "quantite": 2
+      },
+      {
+        "id": "batterie",
+        "quantite": 1
+      },
+      {
+        "id": "interrupteur",
+        "quantite": 1
+      }
+    ],
+    "images": {
+      "couverture": "assets/images/projets/robot-tout-terrain/couverture.svg"
     }
   }
 ];

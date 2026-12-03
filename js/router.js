@@ -2,7 +2,7 @@
    RoboLab — router.js
    Navigation par hash : #/accueil, #/niveaux, #/bases, #/projets,
    #/projets/2 (filtre niveau), #/projet/<id>, #/materiel,
-   #/materiel/<id>, #/parcours, #/credits.
+   #/materiel/<id>, #/parcours, #/credits, #/bases/<id>, #/programme.
    Chaque page est une fonction RL.pages.<nom>(racine, parametre).
    ===================================================================== */
 window.RL = window.RL || {};
@@ -13,7 +13,7 @@ RL.router = (function () {
   var MENU = {
     accueil: "accueil", niveaux: "niveaux", bases: "bases",
     projets: "projets", projet: "projets", materiel: "materiel",
-    parcours: "parcours", credits: "credits"
+    parcours: "parcours", credits: "credits", programme: "bases"
   };
   var routeCourante = "";
 

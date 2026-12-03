@@ -30,8 +30,9 @@ js/
   app.js                démarrage, bouton de langue
   pwa.js                bouton « Installer l'application », bandeau « nouvelle version »
   pages/                une page par fichier (accueil, niveaux, bases, projets, projet,
-                        materiel, parcours, credits)
-data/                   tout le contenu (bilingue) : niveaux, matériel, projets, bases, crédits photos
+                        materiel, parcours, credits, programme)
+data/                   tout le contenu (bilingue) : niveaux, matériel, projets, bases,
+                        programme en séances, crédits photos
 assets/images/          illustrations, couvertures, schémas de câblage, photos,
                         apercu-og.png (image d'aperçu des liens WhatsApp / Facebook)
 assets/icons/           icônes de l'application (PNG 192/512, « maskable », apple-touch-icon)
@@ -39,7 +40,8 @@ assets/icons/           icônes de l'application (PNG 192/512, « maskable », a
 ```
 
 Adresses des pages : `#/accueil`, `#/niveaux`, `#/bases`, `#/projets` (ou `#/projets/2` pour
-filtrer le niveau 2), `#/projet/<id>`, `#/materiel`, `#/materiel/<id>`, `#/parcours`, `#/credits`.
+filtrer le niveau 2), `#/projet/<id>`, `#/materiel`, `#/materiel/<id>`, `#/parcours`, `#/credits`,
+`#/bases/<id>` (section des Bases), `#/programme` (programme en 13 séances).
 
 ## Ajouter un projet
 

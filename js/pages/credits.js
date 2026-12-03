@@ -32,6 +32,6 @@ RL.pages.credits = function (racine) {
     }).join("") + "</div>";
   }
 
-  html += '<section class="section carte carte-pad"><p>🎨 ' + esc(t("creditsIllustrations")) + "</p><p>🛠️ " + esc(t("creditsOutils")) + "</p></section>";
+  html += '<section class="section carte carte-pad"><p>🎨 ' + esc(t("creditsIllustrations")) + "</p><p>🛠️ " + esc(t("creditsOutils")) + "</p><p>📘 " + esc(t("creditsInspiration")) + "</p></section>";
   racine.innerHTML = html;
 };
