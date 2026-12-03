@@ -1,0 +1,260 @@
+// Les 4 niveaux
+// Fichier généré : modifiable à la main, garder la même structure.
+window.ROBOLAB_NIVEAUX = [
+  {
+    "id": 1,
+    "cle": "debutant",
+    "emoji": "🟢",
+    "couleur": "#22c55e",
+    "nom": {
+      "fr": "Débutant",
+      "ar": "مبتدئ"
+    },
+    "description": {
+      "fr": "Découvrir l'électricité, la breadboard et ses premiers programmes Arduino.",
+      "ar": "اكتشف الكهرباء ولوحة التجارب وأول برامجك على الأردوينو."
+    },
+    "notions": {
+      "fr": [
+        "Circuit électrique",
+        "LED et résistance",
+        "setup() et loop()",
+        "digitalWrite et delay"
+      ],
+      "ar": [
+        "الدارة الكهربائية",
+        "LED والمقاومة",
+        "الدالتان setup و loop",
+        "التعليمتان digitalWrite و delay"
+      ]
+    }
+  },
+  {
+    "id": 2,
+    "cle": "intermediaire",
+    "emoji": "🟡",
+    "couleur": "#eab308",
+    "nom": {
+      "fr": "Intermédiaire",
+      "ar": "متوسط"
+    },
+    "description": {
+      "fr": "Faire réagir ses montages grâce aux capteurs : lumière, distance, mouvement.",
+      "ar": "اجعل تركيباتك تتفاعل بفضل المستشعرات: الضوء، المسافة، الحركة."
+    },
+    "notions": {
+      "fr": [
+        "Entrées analogiques",
+        "Capteur ultrason",
+        "Servomoteur",
+        "Moniteur série",
+        "Conditions if/else"
+      ],
+      "ar": [
+        "المداخل التماثلية",
+        "مستشعر الموجات فوق الصوتية",
+        "محرك السيرفو",
+        "الشاشة التسلسلية",
+        "الشروط if/else"
+      ]
+    }
+  },
+  {
+    "id": 3,
+    "cle": "avance",
+    "emoji": "🟠",
+    "couleur": "#f97316",
+    "nom": {
+      "fr": "Avancé",
+      "ar": "متقدم"
+    },
+    "description": {
+      "fr": "Construire de vrais robots mobiles qui se déplacent tout seuls.",
+      "ar": "ابنِ روبوتات متحركة حقيقية تتنقل لوحدها."
+    },
+    "notions": {
+      "fr": [
+        "Moteurs DC et L298N",
+        "Fonctions",
+        "Robot autonome",
+        "Capteurs infrarouges"
+      ],
+      "ar": [
+        "محركات التيار المستمر و L298N",
+        "الدوال",
+        "الروبوت المستقل",
+        "مستشعرات الأشعة تحت الحمراء"
+      ]
+    }
+  },
+  {
+    "id": 4,
+    "cle": "expert",
+    "emoji": "🔴",
+    "couleur": "#ef4444",
+    "nom": {
+      "fr": "Expert",
+      "ar": "خبير"
+    },
+    "description": {
+      "fr": "Connecter ses robots : ESP32, Bluetooth, WiFi et Internet des objets.",
+      "ar": "اربط روبوتاتك: ESP32، البلوتوث، الواي فاي وإنترنت الأشياء."
+    },
+    "notions": {
+      "fr": [
+        "ESP32",
+        "Bluetooth",
+        "WiFi",
+        "Commande par téléphone"
+      ],
+      "ar": [
+        "بطاقة ESP32",
+        "البلوتوث",
+        "الواي فاي",
+        "التحكم عبر الهاتف"
+      ]
+    }
+  }
+];
+
+// Barème des points
+// Fichier généré : modifiable à la main, garder la même structure.
+window.ROBOLAB_POINTS = {
+  "etape": 5,
+  "quiz_bonne_reponse": 10,
+  "projet_termine": 50,
+  "defi": 30
+};
+
+// Badges
+// Fichier généré : modifiable à la main, garder la même structure.
+window.ROBOLAB_BADGES = [
+  {
+    "id": "premier-pas",
+    "emoji": "👣",
+    "nom": {
+      "fr": "Premier pas",
+      "ar": "الخطوة الأولى"
+    },
+    "condition": {
+      "fr": "Terminer sa première étape.",
+      "ar": "أنهِ أول خطوة لك."
+    },
+    "regle": {
+      "type": "etapes",
+      "valeur": 1
+    }
+  },
+  {
+    "id": "maitre-led",
+    "emoji": "💡",
+    "nom": {
+      "fr": "Maître des LED",
+      "ar": "سيد الأضواء"
+    },
+    "condition": {
+      "fr": "Terminer tous les projets du niveau Débutant.",
+      "ar": "أنهِ جميع مشاريع المستوى المبتدئ."
+    },
+    "regle": {
+      "type": "niveau",
+      "valeur": 1
+    }
+  },
+  {
+    "id": "chasseur-capteurs",
+    "emoji": "📡",
+    "nom": {
+      "fr": "Chasseur de capteurs",
+      "ar": "صياد المستشعرات"
+    },
+    "condition": {
+      "fr": "Terminer tous les projets du niveau Intermédiaire.",
+      "ar": "أنهِ جميع مشاريع المستوى المتوسط."
+    },
+    "regle": {
+      "type": "niveau",
+      "valeur": 2
+    }
+  },
+  {
+    "id": "ingenieur-robot",
+    "emoji": "🤖",
+    "nom": {
+      "fr": "Ingénieur robot",
+      "ar": "مهندس الروبوت"
+    },
+    "condition": {
+      "fr": "Terminer tous les projets du niveau Avancé.",
+      "ar": "أنهِ جميع مشاريع المستوى المتقدم."
+    },
+    "regle": {
+      "type": "niveau",
+      "valeur": 3
+    }
+  },
+  {
+    "id": "explorateur-iot",
+    "emoji": "🌐",
+    "nom": {
+      "fr": "Explorateur IoT",
+      "ar": "مستكشف إنترنت الأشياء"
+    },
+    "condition": {
+      "fr": "Terminer un projet du niveau Expert.",
+      "ar": "أنهِ مشروعا من المستوى الخبير."
+    },
+    "regle": {
+      "type": "niveau_un",
+      "valeur": 4
+    }
+  },
+  {
+    "id": "cerveau",
+    "emoji": "🧠",
+    "nom": {
+      "fr": "Cerveau",
+      "ar": "العبقري"
+    },
+    "condition": {
+      "fr": "Réussir 3 quiz sans aucune erreur.",
+      "ar": "انجح في 3 اختبارات دون أي خطأ."
+    },
+    "regle": {
+      "type": "quiz_parfaits",
+      "valeur": 3
+    }
+  },
+  {
+    "id": "releveur-defis",
+    "emoji": "🚀",
+    "nom": {
+      "fr": "Releveur de défis",
+      "ar": "رافع التحديات"
+    },
+    "condition": {
+      "fr": "Réussir 3 défis bonus.",
+      "ar": "أنجز 3 تحديات إضافية."
+    },
+    "regle": {
+      "type": "defis",
+      "valeur": 3
+    }
+  },
+  {
+    "id": "champion",
+    "emoji": "🏆",
+    "nom": {
+      "fr": "Champion RoboLab",
+      "ar": "بطل روبولاب"
+    },
+    "condition": {
+      "fr": "Terminer tous les projets disponibles.",
+      "ar": "أنهِ جميع المشاريع المتاحة."
+    },
+    "regle": {
+      "type": "tous",
+      "valeur": 0
+    }
+  }
+];

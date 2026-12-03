@@ -1,0 +1,32 @@
+# ---------------------------------------------------------------
+# RoboLab — fichiers à NE PAS publier sur GitHub
+# ---------------------------------------------------------------
+
+# Fichiers système (Windows, macOS, Linux)
+Thumbs.db
+ehthumbs.db
+desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+._*
+*~
+
+# Fichiers temporaires d'OneDrive et des éditeurs
+~$*
+*.tmp
+*.bak
+*.swp
+.~lock.*
+
+# Réglages personnels de l'éditeur
+.vscode/
+.idea/
+
+# Outils éventuels (si vous en installez un jour)
+node_modules/
+__pycache__/
+*.log
+
+# Photos originales en haute résolution : gardez-les hors du site
+# (déposez seulement les versions réduites dans assets/images/)
+originaux/

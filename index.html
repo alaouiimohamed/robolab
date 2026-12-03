@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="RoboLab : apprendre la robotique (Arduino, ESP32) projet après projet. تعلّم الروبوتيك مشروعا بعد مشروع.">
+  <meta name="theme-color" content="#1d4ed8">
+  <title>RoboLab</title>
+
+  <!-- Application installable (PWA) -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icons/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="RoboLab">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="application-name" content="RoboLab">
+
+  <!-- Polices : Cairo (arabe) et Nunito (français) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&display=swap">
+
+  <!-- Coloration du code (Prism.js, CDN). Sans Internet, le code s'affiche simplement sans couleurs. -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+
+  <!-- Styles de l'application -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/composants.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <!-- ======================= En-tête ======================= -->
+  <header class="entete">
+    <div class="entete-interieur">
+      <a class="logo" href="#/accueil" aria-label="RoboLab">
+        <img src="assets/images/favicon.svg" alt="" width="36" height="36">
+        <span class="logo-texte" dir="ltr">Robo<b>Lab</b></span>
+      </a>
+
+      <!-- Menu : en haut sur ordinateur, barre fixe en bas sur téléphone -->
+      <nav class="menu" data-t-aria="menuPrincipal">
+        <a href="#/accueil" data-nav="accueil">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+          <span data-t="navAccueil"></span>
+        </a>
+        <a href="#/niveaux" data-nav="niveaux">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V14h4v6zM10 20V9h4v11zM16 20V4h4v16z"/></svg>
+          <span data-t="navNiveaux"></span>
+        </a>
+        <a href="#/bases" data-nav="bases">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM6 19h13v2H6a2 2 0 0 1 0-4" /></svg>
+          <span data-t="navBases"></span>
+        </a>
+        <a href="#/projets" data-nav="projets">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v3h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3zM9 12a1.5 1.5 0 1 0 0 .01zM15 12a1.5 1.5 0 1 0 0 .01zM9 16h6v1.5H9z"/></svg>
+          <span data-t="navProjets"></span>
+        </a>
+        <a href="#/materiel" data-nav="materiel">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zM9 9v6h6V9zM2 9h2v2H2zM2 13h2v2H2zM20 9h2v2h-2zM20 13h2v2h-2z"/></svg>
+          <span data-t="navMateriel"></span>
+        </a>
+        <a href="#/parcours" data-nav="parcours">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6 6.5 1-4.7 4.6 1.1 6.4L12 17l-5.9 3 1.1-6.4L2.5 9 9 8z"/></svg>
+          <span class="nav-long" data-t="navParcours"></span>
+          <span class="nav-court" data-t="navParcoursCourt"></span>
+        </a>
+      </nav>
+
+      <div class="entete-actions">
+        <!-- Visible seulement quand l'installation est possible (js/pwa.js) -->
+        <button class="btn-installer" id="btn-installer" type="button" hidden data-t-aria="installerApp" data-t-title="installerApp">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v9.2l3.3-3.3 1.4 1.4L12 16l-5.7-5.7 1.4-1.4 3.3 3.3zM5 18h14v2H5z"/></svg>
+          <span data-t="installerApp"></span>
+        </button>
+        <a class="puce-points" href="#/parcours" id="entete-points" title="Points">0 pts</a>
+        <button class="btn-langue" id="btn-langue" type="button">العربية</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="alerte-stockage" id="alerte-stockage" hidden></div>
+
+  <!-- ======================= Contenu (rempli par le routeur) ======================= -->
+  <main id="app" class="contenu" tabindex="-1"></main>
+
+  <!-- ======================= Pied de page ======================= -->
+  <footer class="pied">
+    <p><span dir="ltr">RoboLab</span> · <span data-t="piedTexte"></span> · <span id="annee"></span></p>
+    <p><a href="#/credits" data-nav="credits" data-t="navCredits"></a></p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Bandeau affiché quand une nouvelle version a été téléchargée (js/pwa.js) -->
+  <div class="bandeau-maj" id="bandeau-maj" hidden role="status">
+    <span data-t="majDispo"></span>
+    <button type="button" class="btn btn-petit btn-orange" data-t="majBouton"></button>
+  </div>
+
+  <!-- ======================= Données (pas de fetch : fonctionne en file://) ======================= -->
+  <script src="data/niveaux.js"></script>
+  <script src="data/materiel.js"></script>
+  <script src="data/projets.js"></script>
+  <script src="data/bases.js"></script>
+  <script src="data/credits.js"></script>
+
+  <!-- Prism.js en mode manuel : c'est le routeur qui lance la coloration -->
+  <script>window.Prism = window.Prism || {}; window.Prism.manual = true;</script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-clike.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-cpp.min.js"></script>
+
+  <!-- ======================= Application ======================= -->
+  <script src="js/i18n.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/pwa.js"></script>
+  <script src="js/pages/accueil.js"></script>
+  <script src="js/pages/niveaux.js"></script>
+  <script src="js/pages/bases.js"></script>
+  <script src="js/pages/projets.js"></script>
+  <script src="js/pages/projet.js"></script>
+  <script src="js/pages/materiel.js"></script>
+  <script src="js/pages/parcours.js"></script>
+  <script src="js/pages/credits.js"></script>
+  <script src="js/app.js"></script>
+
+  <!-- Enregistrement du service worker (mode hors ligne).
+       Il ne fonctionne qu'en http(s) : GitHub Pages ou serveur local, pas en ouvrant le fichier directement. -->
+  <script>
+    if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+      window.RL_SW = new Promise(function (ok) {
+        window.addEventListener("load", function () {
+          navigator.serviceWorker.register("service-worker.js", { scope: "./" })
+            .then(ok)
+            .catch(function (e) { console.warn("Service worker non enregistré :", e); ok(null); });
+        });
+      });
+    }
+  </script>
+</body>
+</html>
