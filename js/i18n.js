@@ -170,7 +170,7 @@ RL.TEXTES = {
     source: "Source",
     voirSource: "Voir sur Wikimedia Commons",
     creditsIllustrations: "Illustrations, couvertures et schémas de câblage : RoboLab.",
-    creditsOutils: "Coloration du code : Prism.js · Police : Cairo et Nunito (Google Fonts) · Simulation : Wokwi.",
+    creditsOutils: "Coloration du code : Prism.js · Polices : Poppins, Inter et Noto Sans Arabic (Google Fonts) · Simulation : Wokwi.",
     creditsInspiration: "Certains contenus sont inspirés de ressources de formation en robotique.",
 
     // Kit de la formation (page Matériel)
@@ -355,7 +355,7 @@ RL.TEXTES = {
     source: "المصدر",
     voirSource: "عرض في ويكيميديا كومنز",
     creditsIllustrations: "الرسوم والأغلفة ومخططات التوصيل: روبولاب.",
-    creditsOutils: "تلوين الشفرة: Prism.js · الخط: Cairo و Nunito (Google Fonts) · المحاكاة: Wokwi.",
+    creditsOutils: "تلوين الشفرة: Prism.js · الخطوط: Poppins و Inter و Noto Sans Arabic (Google Fonts) · المحاكاة: Wokwi.",
     creditsInspiration: "بعض المحتويات مستوحاة من موارد تكوينية في الروبوتيك.",
 
     kitFormation: "عُدّة التكوين",

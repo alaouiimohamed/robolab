@@ -1,0 +1,69 @@
+/* =====================================================================
+   RoboLab — tokens.css
+   Jetons de la charte graphique « Synapse » : toutes les couleurs,
+   polices, rayons et ombres de l'interface sont définis ici.
+   Les autres fichiers CSS et JS n'utilisent que ces variables.
+   Règles de contraste :
+   - sur le sable : texte noir uniquement (jamais de blanc) ;
+   - blanc sur teal : texte d'au moins 16 px, graisse normale ou plus ;
+   - teal directement sur le fond crème : grands titres seulement ;
+   - succès et erreur : toujours accompagnés d'une icône ou d'un texte.
+   ===================================================================== */
+
+:root {
+  /* ---------- Palette ---------- */
+  --color-primary: #1e847f;
+  --color-accent: #ecc19c;
+  --color-dark: #000000;
+  --color-surface: #ffffff;
+  --color-bg: #faf4ec;
+  --color-border: #eadccb;
+  --color-text: #000000;
+  --color-text-muted: #4a4a4a;
+  --color-placeholder: #6b6b6b;
+  --color-success: #1f7a4d;
+  --color-danger: #b42318;
+  --color-action: var(--color-primary);
+  --color-on-action: #ffffff;
+
+  /* ---------- Couleurs des 4 niveaux (valeurs inchangées) ---------- */
+  /* Sur ces couleurs, le texte est toujours noir. */
+  --color-level-1: #22c55e;
+  --color-level-2: #eab308;
+  --color-level-3: #f97316;
+  --color-level-4: #ef4444;
+
+  /* ---------- Teintes dérivées (calculées à partir de la palette) ---------- */
+  --color-primary-hover: color-mix(in srgb, var(--color-primary) 82%, var(--color-dark));
+  --color-primary-soft: color-mix(in srgb, var(--color-primary) 10%, var(--color-surface));
+  --color-accent-soft: color-mix(in srgb, var(--color-accent) 35%, var(--color-surface));
+  --color-success-soft: color-mix(in srgb, var(--color-success) 10%, var(--color-surface));
+  --color-danger-soft: color-mix(in srgb, var(--color-danger) 8%, var(--color-surface));
+  --color-overlay: color-mix(in srgb, var(--color-dark) 55%, transparent);
+  --color-hairline: color-mix(in srgb, var(--color-dark) 15%, transparent);
+  --color-bg-translucent: color-mix(in srgb, var(--color-bg) 94%, transparent);
+
+  /* ---------- Code ---------- */
+  --color-code-bg: var(--color-surface);
+  --color-code-bar: var(--color-dark);
+  --color-on-code-bar: var(--color-surface);
+
+  /* ---------- Ombres et rayons ---------- */
+  --shadow-card: 0 8px 24px rgb(120 84 48 / 14%);
+  --shadow-raised: 0 14px 32px rgb(120 84 48 / 22%);
+  --radius-card: 20px;
+  --radius-button: 14px;
+  --radius-pill: 999px;
+  --radius-input: 16px;
+  --radius-small: 12px;
+
+  /* ---------- Typographie ---------- */
+  --font-heading: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-arabic: "Noto Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+  --font-code: "Consolas", "Fira Code", "Courier New", monospace;
+
+  /* ---------- Divers ---------- */
+  --touch-min: 44px;
+  --hauteur-menu-bas: 64px;
+}

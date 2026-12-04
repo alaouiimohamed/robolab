@@ -47,7 +47,7 @@ RL.ui = (function () {
   /** Difficulté en étoiles (sur 5). */
   function etoiles(n) {
     var s = "";
-    for (var i = 1; i <= 5; i++) s += '<span class="' + (i <= n ? "on" : "off") + '">★</span>';
+    for (var i = 1; i <= 5; i++) s += '<span class="' + (i <= n ? "on" : "off") + '">' + (i <= n ? "★" : "☆") + "</span>";
     return '<span class="etoiles" role="img" aria-label="' + esc(RL.t("difficulte") + " " + n + "/5") + '">' + s + "</span>";
   }
 
@@ -64,11 +64,13 @@ RL.ui = (function () {
   function materiel(id) {
     return (window.ROBOLAB_MATERIEL || []).filter(function (m) { return m.id === id; })[0] || null;
   }
+  /** Couleur d'un niveau : variable CSS --color-level-N (définie dans css/tokens.css). */
+  function couleurNiveau(n) { return n ? "var(--color-level-" + n.id + ")" : ""; }
   /** Pastille colorée « niveau ». */
   function pastilleNiveau(idNiveau) {
     var n = niveau(idNiveau);
     if (!n) return "";
-    return '<span class="pastille-niveau" style="--c:' + esc(n.couleur) + '">' + esc(n.emoji) + " " + esc(RL.tx(n.nom)) + "</span>";
+    return '<span class="pastille-niveau" style="--c:' + couleurNiveau(n) + '">' + esc(n.emoji) + " " + esc(RL.tx(n.nom)) + "</span>";
   }
 
   /* ---------- Notification courte (toast) ---------- */
@@ -103,7 +105,11 @@ RL.ui = (function () {
     document.body.appendChild(c);
     var ctx = c.getContext("2d");
     var W = c.width = window.innerWidth, H = c.height = window.innerHeight;
-    var couleurs = ["#2563eb", "#f97316", "#22c55e", "#eab308", "#ef4444", "#38bdf8"];
+    // Couleurs de la charte, lues dans les variables CSS (css/tokens.css)
+    var styles = getComputedStyle(document.documentElement);
+    var couleurs = ["--color-primary", "--color-accent", "--color-success", "--color-level-2", "--color-level-3", "--color-dark"].map(function (v) {
+      return styles.getPropertyValue(v).trim();
+    });
     var parts = [];
     for (var i = 0; i < 160; i++) {
       parts.push({
@@ -168,7 +174,7 @@ RL.ui = (function () {
   return {
     esc: esc, img: img, imgErreur: imgErreur, imgMateriel: imgMateriel,
     etoiles: etoiles, barre: barre, niveau: niveau, materiel: materiel,
-    pastilleNiveau: pastilleNiveau, toast: toast, flashPoints: flashPoints,
+    pastilleNiveau: pastilleNiveau, couleurNiveau: couleurNiveau, toast: toast, flashPoints: flashPoints,
     confettis: confettis, annoncerBadges: annoncerBadges, verifierBadges: verifierBadges,
     PLACEHOLDER: PLACEHOLDER
   };

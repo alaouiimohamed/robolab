@@ -11,10 +11,10 @@
    2. toutes les images citées dans data/*.js (couvertures, schémas,
       photos du matériel, et vos photos de résultats/étapes si elles
       existent) : pas besoin de les ajouter à la main ;
-   3. Prism.js (CDN) et les polices Cairo et Nunito (Google Fonts).
+   3. Prism.js (CDN) et les polices Poppins, Inter et Noto Sans Arabic (Google Fonts).
    ===================================================================== */
 
-var VERSION = "robolab-v6";
+var VERSION = "robolab-v7";
 
 /* Fichiers de l'application (chemins relatifs au dossier du site) */
 var FICHIERS = [
@@ -22,6 +22,7 @@ var FICHIERS = [
   "index.html",
   "qrcode.html",
   "manifest.json",
+  "css/tokens.css",
   "css/base.css",
   "css/composants.css",
   "css/pages.css",
@@ -57,13 +58,13 @@ var FICHIERS = [
 
 /* Bibliothèques externes (mêmes adresses que dans index.html) */
 var EXTERNES = [
-  "https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css",
+  "https://cdnjs.cloudflare.com/ajax/libs/prism-themes/1.9.0/prism-vs.min.css",
   "https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js",
   "https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-clike.min.js",
   "https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js",
   "https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-cpp.min.js"
 ];
-var POLICES = "https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&display=swap";
+var POLICES = "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap";
 
 /* Domaines externes mis en cache pendant l'utilisation */
 var DOMAINES_CACHES = ["fonts.googleapis.com", "fonts.gstatic.com", "cdnjs.cloudflare.com"];

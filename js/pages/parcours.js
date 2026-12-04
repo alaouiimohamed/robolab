@@ -37,7 +37,7 @@ RL.pages.parcours = function (racine) {
     '<div class="barre-legende"><span>' + esc(t("progressionGlobale")) + "</span><span>" + pg + "%</span></div>" + ui.barre(pg) +
     '<div class="niveaux-barres">' + (window.ROBOLAB_NIVEAUX || []).map(function (n) {
       var pn = s.progressionNiveau(n.id);
-      return '<div><div class="barre-legende"><span>' + esc(n.emoji) + " " + esc(tx(n.nom)) + "</span><span>" + pn + "%</span></div>" + ui.barre(pn, n.couleur, true) + "</div>";
+      return '<div><div class="barre-legende"><span>' + esc(n.emoji) + " " + esc(tx(n.nom)) + "</span><span>" + pn + "%</span></div>" + ui.barre(pn, ui.couleurNiveau(n), true) + "</div>";
     }).join("") + "</div></section>";
 
   /* --- Badges --- */

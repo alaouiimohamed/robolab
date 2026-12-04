@@ -218,7 +218,7 @@ RL.pages.projet = function (racine, id) {
     var kitRempli = s.etat.kit.length > 0;
     var manque = s.manquants(p);
     var h = '<section class="section" id="sec-mat"><div class="section-titre"><span class="icone">🧰</span><h2>' + esc(t("materielNecessaire")) + "</h2></div>";
-    if (!kitRempli) h += '<div class="astuce">💡 <a href="#/materiel">' + esc(t("kitAstuce")) + "</a></div>";
+    if (!kitRempli) h += '<div class="astuce"><a class="lien-bloc" href="#/materiel">💡 ' + esc(t("kitAstuce")) + "</a></div>";
     else if (manque.length) h += '<div class="astuce">⚠️ ' + esc(t("materielManquantResume", { n: manque.length })) + "</div>";
     else h += '<div class="succes">' + esc(t("materielCompletResume")) + "</div>";
 
@@ -320,7 +320,7 @@ RL.pages.projet = function (racine, id) {
           return '<button type="button" class="' + cls + '" data-c="' + j + '"' + (repondu ? " disabled" : "") + ">" +
             '<span class="choix-lettre" dir="ltr">' + String.fromCharCode(65 + j) + "</span><bdi>" + esc(tx(c)) + "</bdi></button>";
         }).join("") + "</div>" +
-        (repondu ? '<div class="correction ' + (juste ? "succes" : "astuce") + '"><strong>' + esc(juste ? "✅ " + t("bonneReponse") : "❌ " + t("mauvaiseReponse")) + "</strong> " + esc(tx(q.explication)) + "</div>" : "") +
+        (repondu ? '<div class="correction ' + (juste ? "succes" : "erreur") + '"><strong>' + esc(juste ? "✅ " + t("bonneReponse") : "❌ " + t("mauvaiseReponse")) + "</strong> " + esc(tx(q.explication)) + "</div>" : "") +
         "</div>";
     }).join("");
 

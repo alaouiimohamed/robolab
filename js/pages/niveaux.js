@@ -18,7 +18,7 @@ RL.pages.niveaux = function (racine) {
     var notions = RL.tx(n.notions) || [];
 
     html +=
-      '<section class="carte niveau-bloc" style="--c:' + esc(n.couleur) + '">' +
+      '<section class="carte niveau-bloc" style="--c:' + ui.couleurNiveau(n) + '">' +
       '<div class="niveau-bloc-entete">' +
       '<span class="niveau-bloc-emoji">' + esc(n.emoji) + "</span>" +
       "<div><span class=\"niveau-bloc-num\">" + esc(t("niveau")) + " " + n.id + "</span>" +
@@ -26,7 +26,7 @@ RL.pages.niveaux = function (racine) {
       '<div class="carte-pad">' +
       "<p>" + esc(RL.tx(n.description)) + "</p>" +
       '<div class="barre-legende"><span>' + esc(t("progressionGlobale")) + "</span><span>" + pct + "%</span></div>" +
-      ui.barre(pct, n.couleur) +
+      ui.barre(pct, ui.couleurNiveau(n)) +
       "<h3 class=\"sous-titre\">" + esc(t("notions")) + "</h3>" +
       '<ul class="notions">' + notions.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" +
       "<h3 class=\"sous-titre\">" + esc(t("projetsDuNiveau")) + "</h3>" +

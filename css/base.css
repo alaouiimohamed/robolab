@@ -1,36 +1,10 @@
 /* =====================================================================
    RoboLab — base.css
-   Variables de couleurs, typographie, mise en page générale, en-tête,
-   menu (haut sur PC / bas sur téléphone), pied de page.
+   Typographie, mise en page générale, en-tête, menu (haut sur PC /
+   bas sur téléphone), pied de page. Les couleurs viennent de tokens.css.
    On utilise les propriétés CSS « logiques » (margin-inline-start,
    inset-inline-end...) : la mise en page s'inverse toute seule en arabe.
    ===================================================================== */
-
-:root {
-  --bleu: #2563eb;
-  --bleu-fonce: #1d4ed8;
-  --bleu-nuit: #1e3a8a;
-  --bleu-clair: #eff6ff;
-  --bleu-pale: #dbeafe;
-  --orange: #f97316;
-  --orange-fonce: #ea580c;
-  --orange-clair: #fff7ed;
-  --vert: #16a34a;
-  --rouge: #dc2626;
-  --texte: #0f172a;
-  --texte-doux: #475569;
-  --bord: #e2e8f0;
-  --fond: #f5f8ff;
-  --carte: #ffffff;
-  --rayon: 18px;
-  --rayon-petit: 12px;
-  --ombre: 0 4px 18px rgba(30, 58, 138, 0.08);
-  --ombre-forte: 0 10px 30px rgba(30, 58, 138, 0.16);
-  --police-fr: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  --police-ar: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
-  --police-code: "Consolas", "Fira Code", "Courier New", monospace;
-  --hauteur-menu-bas: 64px;
-}
 
 * { box-sizing: border-box; }
 
@@ -38,80 +12,92 @@ html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 
 body {
   margin: 0;
-  font-family: var(--police-fr);
+  font-family: var(--font-body);
   font-size: 16px;
+  font-weight: 400;
   line-height: 1.6;
-  color: var(--texte);
-  background: var(--fond);
+  color: var(--color-text);
+  background: var(--color-bg);
   /* place pour la barre de menu en bas sur téléphone */
   padding-bottom: calc(var(--hauteur-menu-bas) + env(safe-area-inset-bottom));
 }
 
-/* Arabe : police Cairo et interligne un peu plus grand */
-html[lang="ar"] body { font-family: var(--police-ar); line-height: 1.8; }
+/* Arabe : Noto Sans Arabic partout (titres compris) et interligne un peu plus grand */
+html[lang="ar"] body { font-family: var(--font-arabic); line-height: 1.8; }
+html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3, html[lang="ar"] h4 { font-family: var(--font-arabic); }
 
 img { max-width: 100%; display: block; }
-a { color: var(--bleu); }
-h1, h2, h3, h4 { line-height: 1.25; margin: 0 0 .6em; color: var(--bleu-nuit); }
-h1 { font-size: clamp(1.6rem, 4.5vw, 2.4rem); font-weight: 800; }
-h2 { font-size: clamp(1.25rem, 3.2vw, 1.6rem); font-weight: 800; }
-h3 { font-size: 1.1rem; font-weight: 700; }
+/* Liens : texte noir souligné en teal (le teal seul n'est pas assez contrasté sur le crème) */
+a { color: var(--color-text); text-decoration-color: var(--color-primary); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 3px; }
+h1, h2, h3, h4 { font-family: var(--font-heading); line-height: 1.25; margin: 0 0 .6em; color: var(--color-text); font-weight: 600; }
+/* Teal réservé aux grands titres */
+h1 { font-size: clamp(1.7rem, 4.5vw, 2.4rem); font-weight: 700; color: var(--color-primary); }
+h2 { font-size: clamp(1.25rem, 3.2vw, 1.6rem); font-weight: 700; }
+h3 { font-size: 1.1rem; }
 p { margin: 0 0 1em; }
 
 /* Le code et les éléments techniques restent toujours de gauche à droite */
 code, pre, kbd, .ltr { direction: ltr; unicode-bidi: isolate; }
 
-:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; border-radius: 6px; }
+/* Focus clavier toujours visible : anneau noir doublé de blanc (lisible sur tous les fonds) */
+:focus-visible {
+  outline: 3px solid var(--color-dark); outline-offset: 2px; border-radius: 6px;
+  box-shadow: 0 0 0 5px var(--color-surface);
+}
 
-/* ---------- En-tête ---------- */
+::placeholder { color: var(--color-placeholder); opacity: 1; }
+
+/* ---------- En-tête (teal plat, texte blanc ≥ 16 px) ---------- */
 .entete {
   position: sticky; top: 0; z-index: 50;
-  background: linear-gradient(90deg, var(--bleu-fonce), var(--bleu));
-  color: #fff;
-  box-shadow: 0 2px 12px rgba(29, 78, 216, .25);
+  background: var(--color-primary);
+  color: var(--color-on-action);
 }
 .entete-interieur {
   max-width: 1180px; margin: 0 auto;
   display: flex; align-items: center; gap: 12px;
-  padding: 10px 16px;
+  padding: 8px 16px;
 }
-.logo { display: flex; align-items: center; gap: 8px; color: #fff; text-decoration: none; }
-.logo img { border-radius: 10px; background: #fff; }
-.logo-texte { font-family: var(--police-fr); font-size: 1.35rem; font-weight: 800; letter-spacing: .3px; }
-.logo-texte b { color: #fed7aa; }
+.logo { display: flex; align-items: center; gap: 8px; color: var(--color-on-action); text-decoration: none; min-height: var(--touch-min); }
+.logo img { border-radius: 10px; }
+.logo-texte { font-family: var(--font-heading); font-size: 1.35rem; font-weight: 700; letter-spacing: .2px; }
+.logo-texte b { font-weight: 700; }
 
 .entete-actions { margin-inline-start: auto; display: flex; align-items: center; gap: 8px; }
 .puce-points {
-  background: rgba(255, 255, 255, .16); color: #fff; text-decoration: none;
-  padding: 5px 12px; border-radius: 999px; font-weight: 800; font-size: .9rem; white-space: nowrap;
+  display: inline-flex; align-items: center; min-height: var(--touch-min);
+  background: var(--color-primary-hover); color: var(--color-on-action); text-decoration: none;
+  padding: 0 14px; border-radius: var(--radius-pill); font-weight: 600; font-size: 1rem; white-space: nowrap;
 }
-.puce-points::before { content: "⭐ "; }
+.puce-points::before { content: "⭐ "; white-space: pre; }
+/* Bouton de langue : sable, texte noir */
 .btn-langue {
-  font: inherit; font-weight: 700; cursor: pointer;
-  background: var(--orange); color: #fff; border: 0;
-  padding: 6px 14px; border-radius: 999px; min-height: 36px;
-  transition: transform .15s, background .15s;
+  font: inherit; font-weight: 600; cursor: pointer;
+  background: var(--color-accent); color: var(--color-dark); border: 0;
+  padding: 0 16px; border-radius: var(--radius-pill); min-height: var(--touch-min);
+  transition: transform .15s, box-shadow .15s;
 }
-.btn-langue[lang="ar"] { font-family: var(--police-ar); }
-.btn-langue[lang="fr"] { font-family: var(--police-fr); }
-.btn-langue:hover { background: var(--orange-fonce); transform: translateY(-1px); }
+.btn-langue[lang="ar"] { font-family: var(--font-arabic); }
+.btn-langue[lang="fr"] { font-family: var(--font-body); }
+.btn-langue:hover { transform: translateY(-1px); box-shadow: 0 0 0 3px var(--color-surface); }
 
 /* ---------- Menu : barre fixe en bas (téléphone) ---------- */
 .menu {
   position: fixed; inset-inline: 0; bottom: 0; z-index: 60;
   display: flex; justify-content: space-around;
-  background: #fff; border-top: 1px solid var(--bord);
+  background: var(--color-surface); border-top: 1px solid var(--color-border);
   padding: 4px 2px calc(4px + env(safe-area-inset-bottom));
-  box-shadow: 0 -4px 16px rgba(15, 23, 42, .06);
+  box-shadow: var(--shadow-card);
 }
 .menu a {
   flex: 1; display: flex; flex-direction: column; align-items: center; gap: 1px;
-  color: var(--texte-doux); text-decoration: none; font-size: .68rem; font-weight: 700;
-  padding: 4px 2px; border-radius: 12px; min-height: 52px; justify-content: center;
+  color: var(--color-text-muted); text-decoration: none; font-size: .72rem; font-weight: 600;
+  padding: 4px 2px; border-radius: var(--radius-small); min-height: 52px; justify-content: center;
 }
 .menu svg { width: 24px; height: 24px; fill: currentColor; }
-.menu a.actif { color: var(--bleu); background: var(--bleu-clair); }
-.menu a.actif svg { fill: var(--orange); }
+/* Élément actif : pastille sable, texte et icône noirs */
+.menu a.actif { color: var(--color-dark); background: var(--color-accent); }
 .nav-long { display: none; }
 
 /* ---------- Menu : en haut (tablette / ordinateur) ---------- */
@@ -122,19 +108,18 @@ code, pre, kbd, .ltr { direction: ltr; unicode-bidi: isolate; }
     justify-content: flex-start; gap: 2px; margin-inline-start: 18px;
   }
   .menu a {
-    flex: 0 0 auto; flex-direction: row; gap: 6px; color: #dbeafe;
-    font-size: .95rem; padding: 8px 12px; min-height: 40px;
+    flex: 0 0 auto; flex-direction: row; gap: 6px; color: var(--color-on-action);
+    font-size: 1rem; font-weight: 500; padding: 8px 12px; min-height: var(--touch-min);
   }
   .menu svg { width: 18px; height: 18px; }
-  .menu a:hover { background: rgba(255, 255, 255, .12); color: #fff; }
-  .menu a.actif { background: rgba(255, 255, 255, .2); color: #fff; }
-  .menu a.actif svg { fill: #fed7aa; }
+  .menu a:hover { background: var(--color-primary-hover); }
+  .menu a.actif { background: var(--color-accent); color: var(--color-dark); font-weight: 600; }
   .nav-long { display: inline; }
   .nav-court { display: none; }
 }
 @media (max-width: 380px) {
   .logo-texte { display: none; }
-  .menu a { font-size: .62rem; }
+  .menu a { font-size: .66rem; }
 }
 
 /* ---------- Contenu et pied de page ---------- */
@@ -143,14 +128,15 @@ code, pre, kbd, .ltr { direction: ltr; unicode-bidi: isolate; }
 @keyframes apparition { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
 .pied {
-  text-align: center; color: var(--texte-doux); font-size: .9rem;
-  padding: 24px 16px; border-top: 1px solid var(--bord); background: #fff;
+  text-align: center; color: var(--color-text-muted); font-size: .9rem;
+  padding: 24px 16px; border-top: 1px solid var(--color-border); background: var(--color-surface);
 }
 .pied p { margin: 4px 0; }
-.pied a { font-weight: 700; }
+.pied a { font-weight: 600; }
 
+/* Alerte (stockage indisponible) : bandeau sable, texte noir */
 .alerte-stockage {
-  background: #fef3c7; color: #92400e; text-align: center; padding: 8px 16px; font-size: .9rem;
+  background: var(--color-accent); color: var(--color-dark); text-align: center; padding: 8px 16px; font-size: .95rem; font-weight: 500;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -160,30 +146,30 @@ code, pre, kbd, .ltr { direction: ltr; unicode-bidi: isolate; }
 /* ---------- Bouton « Installer l'application » (PWA) ---------- */
 .btn-installer {
   display: inline-flex; align-items: center; gap: 6px;
-  font: inherit; font-weight: 700; font-size: .9rem; cursor: pointer;
-  background: #fff; color: var(--bleu-fonce); border: 0;
-  padding: 6px 12px; border-radius: 999px; min-height: 36px;
+  font: inherit; font-weight: 600; font-size: 1rem; cursor: pointer;
+  background: var(--color-surface); color: var(--color-dark); border: 0;
+  padding: 0 14px; border-radius: var(--radius-pill); min-height: var(--touch-min);
   white-space: nowrap; flex-shrink: 0;
   animation: invite-install 1.2s ease 2;
   transition: transform .15s;
 }
 .btn-installer[hidden] { display: none; }
 .btn-installer:hover { transform: translateY(-1px); }
-.btn-installer svg { width: 18px; height: 18px; fill: var(--orange); }
+.btn-installer svg { width: 18px; height: 18px; fill: var(--color-primary); }
 @keyframes invite-install { 50% { transform: scale(1.08); } }
 /* Quand la place manque : icône seule (le texte reste lu par les lecteurs d'écran) */
 @media (max-width: 560px), (min-width: 1100px) {
   .btn-installer span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .btn-installer { padding: 6px 9px; }
-  .puce-points { padding: 5px 9px; }
+  .btn-installer { padding: 0 12px; min-width: var(--touch-min); justify-content: center; }
+  .puce-points { padding: 0 10px; }
 }
 
-/* ---------- Bandeau « nouvelle version disponible » ---------- */
+/* ---------- Bandeau « nouvelle version disponible » (panneau sombre) ---------- */
 .bandeau-maj {
   position: fixed; z-index: 95; inset-inline: 12px; bottom: calc(var(--hauteur-menu-bas) + 12px);
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
-  background: var(--bleu-nuit); color: #fff; font-weight: 700;
-  padding: 10px 14px; border-radius: 16px; box-shadow: var(--ombre-forte);
+  background: var(--color-dark); color: var(--color-surface); font-weight: 600;
+  padding: 10px 14px; border-radius: var(--radius-input); box-shadow: var(--shadow-raised);
   max-width: 560px; margin: 0 auto;
 }
 .bandeau-maj[hidden] { display: none; }

@@ -51,13 +51,13 @@ RL.pages.accueil = function (racine) {
     var nbProj = dispo.filter(function (p) { return p.niveau === n.id; }).length;
     var pn = s.progressionNiveau(n.id);
     html +=
-      '<a class="carte carte-lien carte-niveau" href="#/projets/' + n.id + '" style="--c:' + esc(n.couleur) + '">' +
+      '<a class="carte carte-lien carte-niveau" href="#/projets/' + n.id + '" style="--c:' + ui.couleurNiveau(n) + '">' +
       '<div class="carte-niveau-haut"><span class="carte-niveau-emoji">' + esc(n.emoji) + "</span>" +
       '<span class="carte-niveau-num">' + esc(t("niveau")) + " " + n.id + "</span></div>" +
       "<h3>" + esc(RL.tx(n.nom)) + "</h3>" +
       "<p>" + esc(RL.tx(n.description)) + "</p>" +
       '<div class="carte-niveau-bas"><div class="barre-legende"><span>' + nbProj + " " + esc(t("navProjets").toLowerCase()) + "</span><span>" + pn + "%</span></div>" +
-      ui.barre(pn, n.couleur, true) + "</div></a>";
+      ui.barre(pn, ui.couleurNiveau(n), true) + "</div></a>";
   });
   html += "</div></section>";
 
