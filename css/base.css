@@ -110,9 +110,31 @@ code, pre, kbd, .ltr { direction: ltr; unicode-bidi: isolate; }
   padding: 4px 2px; border-radius: 12px; min-height: 52px; justify-content: center;
 }
 .menu svg { width: 24px; height: 24px; fill: currentColor; }
-.menu a.actif { color: var(--bleu); background: var(--bleu-clair); }
-.menu a.actif svg { fill: var(--orange); }
+.menu a.actif, .nav-plus.actif { color: var(--bleu); background: var(--bleu-clair); }
+.menu a.actif svg, .nav-plus.actif svg { fill: var(--orange); }
 .nav-long { display: none; }
+
+/* Téléphone : 5 onglets (Accueil, Python, Projets, Parcours, Plus) ; le reste est dans « Plus » */
+.menu a.nav-pc { display: none; }
+.nav-plus {
+  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  font: inherit; font-size: .68rem; font-weight: 700; color: var(--texte-doux);
+  background: none; border: 0; cursor: pointer; padding: 4px 2px; border-radius: 12px; min-height: 52px;
+}
+.nav-plus[aria-expanded="true"] { color: var(--bleu); background: var(--bleu-clair); }
+.menu-plus {
+  position: fixed; z-index: 70; inset-inline-end: 8px;
+  bottom: calc(var(--hauteur-menu-bas) + env(safe-area-inset-bottom) + 6px);
+  min-width: 220px; background: #fff; border: 1px solid var(--bord);
+  border-radius: 16px; box-shadow: var(--ombre-forte); padding: 6px;
+  display: flex; flex-direction: column;
+}
+.menu-plus[hidden] { display: none; }
+.menu .menu-plus a {
+  flex: 0 0 auto; flex-direction: row; justify-content: flex-start; gap: 10px;
+  font-size: 1rem; min-height: 46px; padding: 8px 14px; color: var(--texte);
+}
+.menu .menu-plus a:hover, .menu .menu-plus a:focus-visible { background: var(--bleu-clair); color: var(--bleu); }
 
 /* ---------- Menu : en haut (tablette / ordinateur) ---------- */
 @media (min-width: 1100px) {
@@ -131,6 +153,9 @@ code, pre, kbd, .ltr { direction: ltr; unicode-bidi: isolate; }
   .menu a.actif svg { fill: #fed7aa; }
   .nav-long { display: inline; }
   .nav-court { display: none; }
+  /* Ordinateur : menu complet, pas de bouton « Plus » */
+  .menu a.nav-pc { display: flex; }
+  .nav-plus, .menu-plus, .menu-plus[hidden] { display: none; }
 }
 @media (max-width: 380px) {
   .logo-texte { display: none; }

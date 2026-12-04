@@ -21,9 +21,14 @@ RL.store = (function () {
       quizParfaits: [], // ids des projets dont un quiz a été parfait, à n'importe quelle tentative
       defis: [],      // ids des projets dont le défi est réussi
       termines: [],   // ids des projets terminés
-      badges: []      // ids des badges déjà obtenus (pour l'animation)
+      badges: [],     // ids des badges déjà obtenus (pour l'animation)
+      // Parcours Python (les parties lues et le quiz d'une leçon utilisent etapes / quiz ci-dessus,
+      // avec l'id de la leçon : « py-print », « py-boucle-for »...)
+      pyExos: [],     // ids des leçons dont l'exercice est réussi
+      pyTermines: []  // ids des leçons terminées
     };
   }
+  var CLE_CODE = "robolab_python_code_v1";   // code écrit par l'élève dans chaque exercice (à part : plus volumineux)
 
   var etat = etatInitial();
 
@@ -73,7 +78,73 @@ RL.store = (function () {
   function projetParId(id) {
     return projets().filter(function (p) { return p.id === id; })[0] || null;
   }
-  function pts() { return window.ROBOLAB_POINTS || { etape: 5, quiz_bonne_reponse: 10, projet_termine: 50, defi: 30 }; }
+  function pts() {
+    var b = window.ROBOLAB_POINTS || { etape: 5, quiz_bonne_reponse: 10, projet_termine: 50, defi: 30 };
+    if (b.exercice_reussi === undefined) b.exercice_reussi = 30;
+    if (b.lecon_terminee === undefined) b.lecon_terminee = 20;
+    return b;
+  }
+
+  /* ---------- Parcours Python ---------- */
+  function lecons() { return window.ROBOLAB_LECONS || []; }
+  function leconParId(id) {
+    return lecons().filter(function (l) { return l.id === id; })[0] || null;
+  }
+  function exoReussi(id) { return etat.pyExos.indexOf(id) !== -1; }
+  function validerExo(id) {
+    if (!exoReussi(id)) { etat.pyExos.push(id); sauver(); return true; }
+    return false;
+  }
+  function leconTerminee(id) { return etat.pyTermines.indexOf(id) !== -1; }
+  function terminerLecon(id) {
+    if (!leconTerminee(id)) { etat.pyTermines.push(id); sauver(); }
+  }
+  /** Une leçon peut être terminée quand toutes ses parties sont lues et son exercice réussi. */
+  function leconPrete(l) {
+    return etapesFaites(l.id).length >= (l.parties || []).length && (!l.exercice || exoReussi(l.id));
+  }
+  /** Progression d'une leçon : parties lues + exercice + quiz répondu + validation. */
+  function progressionLecon(l) {
+    if (leconTerminee(l.id)) return 100;
+    var nP = (l.parties || []).length, nQ = (l.quiz || []).length, nE = l.exercice ? 1 : 0;
+    var total = nP + nQ + nE + 1;
+    var fait = etapesFaites(l.id).length + Object.keys(reponsesQuiz(l.id)).length + (exoReussi(l.id) ? 1 : 0);
+    return Math.min(99, Math.round((fait / total) * 100));
+  }
+  function leconCommencee(l) {
+    return etapesFaites(l.id).length > 0 || Object.keys(reponsesQuiz(l.id)).length > 0 || exoReussi(l.id);
+  }
+  function progressionPyNiveau(n) {
+    var liste = lecons().filter(function (l) { return l.niveau === n; });
+    if (!liste.length) return 0;
+    return Math.round(liste.filter(function (l) { return leconTerminee(l.id); }).length / liste.length * 100);
+  }
+  function progressionPython() {
+    var liste = lecons();
+    if (!liste.length) return 0;
+    return Math.round(liste.filter(function (l) { return leconTerminee(l.id); }).length / liste.length * 100);
+  }
+  /** Exercices réussis grâce à la vérification automatique (badge « Codeur autonome »). */
+  function nbExosAuto() {
+    return lecons().filter(function (l) {
+      return l.exercice && l.exercice.tests && l.exercice.tests.length && exoReussi(l.id);
+    }).length;
+  }
+
+  /* Code de l'élève, gardé pour chaque exercice */
+  function lireCode(id) {
+    try {
+      var tout = JSON.parse(window.localStorage.getItem(CLE_CODE) || "{}");
+      return typeof tout[id] === "string" ? tout[id] : null;
+    } catch (e) { return null; }
+  }
+  function ecrireCode(id, code) {
+    try {
+      var tout = JSON.parse(window.localStorage.getItem(CLE_CODE) || "{}");
+      if (code === null) delete tout[id]; else tout[id] = code;
+      window.localStorage.setItem(CLE_CODE, JSON.stringify(tout));
+    } catch (e) { stockageOk = false; }
+  }
 
   /* ---------- Étapes ---------- */
   function etapesFaites(idProjet) { return etat.etapes[idProjet] || []; }
@@ -143,8 +214,9 @@ RL.store = (function () {
     if (!n) return false;
     return etat.quizParfaits.indexOf(p.id) !== -1 || compter(p, reponsesQuiz(p.id)) === n;
   }
+  /** Quiz parfaits : projets ET leçons Python (badge « Cerveau »). */
   function nbQuizParfaits() {
-    return disponibles().filter(quizParfait).length;
+    return disponibles().filter(quizParfait).length + lecons().filter(quizParfait).length;
   }
 
   /* ---------- Défis et projets ---------- */
@@ -164,6 +236,10 @@ RL.store = (function () {
     disponibles().forEach(function (p) { total += scoreQuiz(p) * b.quiz_bonne_reponse; });
     total += etat.termines.length * b.projet_termine;
     total += etat.defis.length * b.defi;
+    // Parcours Python (les parties lues sont déjà comptées avec les étapes)
+    lecons().forEach(function (l) { total += scoreQuiz(l) * b.quiz_bonne_reponse; });
+    total += etat.pyExos.length * b.exercice_reussi;
+    total += etat.pyTermines.length * b.lecon_terminee;
     return total;
   }
 
@@ -222,6 +298,16 @@ RL.store = (function () {
       case "defis": return etat.defis.length >= r.valeur;
       case "projets": // tous les projets listés (ids) sont terminés
         return (r.valeur || []).length > 0 && r.valeur.every(function (id) { return estTermine(id); });
+      /* Parcours Python */
+      case "py_lecons": return etat.pyTermines.length >= r.valeur;
+      case "py_niveau":
+        var ln = lecons().filter(function (l) { return l.niveau === r.valeur; });
+        return ln.length > 0 && ln.every(function (l) { return leconTerminee(l.id); });
+      case "py_niveau_un":
+        return lecons().some(function (l) { return l.niveau === r.valeur && leconTerminee(l.id); });
+      case "py_liste": // toutes les leçons listées (ids) sont terminées
+        return (r.valeur || []).length > 0 && r.valeur.every(function (id) { return leconTerminee(id); });
+      case "py_exos_auto": return nbExosAuto() >= r.valeur;
       case "tous":
         var d = disponibles();
         return d.length > 0 && d.every(function (p) { return estTermine(p.id); });
@@ -248,7 +334,11 @@ RL.store = (function () {
   /* ---------- Équipe et remise à zéro ---------- */
   function equipe() { return etat.equipe; }
   function definirEquipe(nom) { etat.equipe = String(nom || "").trim().slice(0, 60); sauver(); }
-  function reinitialiser() { etat = etatInitial(); sauver(); }
+  function reinitialiser() {
+    etat = etatInitial();
+    sauver();
+    try { window.localStorage.removeItem(CLE_CODE); } catch (e) { /* stockage bloqué */ }
+  }
 
   charger();
 
@@ -269,6 +359,11 @@ RL.store = (function () {
     dansKit: dansKit, basculerKit: basculerKit, definirKit: definirKit,
     manquants: manquants, realisable: realisable,
     regleRemplie: regleRemplie, badgeObtenu: badgeObtenu, verifierBadges: verifierBadges,
-    equipe: equipe, definirEquipe: definirEquipe, reinitialiser: reinitialiser
+    equipe: equipe, definirEquipe: definirEquipe, reinitialiser: reinitialiser,
+    lecons: lecons, leconParId: leconParId, exoReussi: exoReussi, validerExo: validerExo,
+    leconTerminee: leconTerminee, terminerLecon: terminerLecon, leconPrete: leconPrete,
+    progressionLecon: progressionLecon, leconCommencee: leconCommencee,
+    progressionPyNiveau: progressionPyNiveau, progressionPython: progressionPython,
+    nbExosAuto: nbExosAuto, lireCode: lireCode, ecrireCode: ecrireCode
   };
 })();

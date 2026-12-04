@@ -1,0 +1,161 @@
+/* =====================================================================
+   RoboLab — python.css
+   Parcours Python : cartes des leçons, en-tête de leçon, parties,
+   éditeur de code, console (sortie + saisie pour input()),
+   résultat de la vérification automatique, état de l'exécuteur.
+   Le code, l'éditeur et la console restent de gauche à droite en arabe.
+   ===================================================================== */
+
+/* ---------- Page du parcours ---------- */
+.py-entete .etiquette { margin-bottom: 8px; display: inline-block; }
+.py-progression .progression-chiffres { grid-template-columns: repeat(3, 1fr); }
+.py-actions { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.py-info { margin: 16px 0; }
+.py-niveau-entete { border-top: 6px solid var(--c); margin-bottom: 16px; }
+.py-niveau-entete .section-titre .icone { background: var(--c); }
+.py-niveau-entete .seance-liens { margin-bottom: 12px; }
+.py-niveau-entete .etiquette { font-family: var(--police-code); }
+html[lang="ar"] .py-niveau-entete .etiquette { font-family: var(--police-ar); }
+
+/* ---------- Carte d'une leçon ---------- */
+.carte-lecon { display: flex; flex-direction: column; overflow: hidden; border-top: 6px solid var(--c); }
+.carte-lecon-haut {
+  display: flex; align-items: center; gap: 10px; padding: 14px 18px 0;
+}
+.carte-lecon-emoji {
+  font-size: 1.7rem; width: 52px; height: 52px; border-radius: 14px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: color-mix(in srgb, var(--c) 14%, #fff);
+}
+.carte-lecon-num { font-weight: 800; color: var(--c); font-size: .85rem; text-transform: uppercase; flex: 1; }
+.carte-lecon-corps { padding-top: 10px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.carte-lecon-corps h3 { margin: 4px 0 0; }
+.carte-lecon-corps p { color: var(--texte-doux); margin-bottom: 6px; flex: 1; }
+.carte-lecon-corps .etiquette { align-self: flex-start; }
+.carte-lecon-barre { margin-top: 8px; }
+.carte-lecon.finie { background: #f0fdf4; }
+
+/* ---------- En-tête d'une leçon ---------- */
+.lecon-entete { display: grid; grid-template-columns: 1fr; overflow: hidden; border-top: 6px solid var(--c); }
+.lecon-entete-emoji {
+  display: flex; align-items: center; justify-content: center; font-size: 4rem; min-height: 120px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--c) 22%, #fff), color-mix(in srgb, var(--c) 6%, #fff));
+}
+@media (min-width: 760px) {
+  .lecon-entete { grid-template-columns: 220px 1fr; }
+  .lecon-entete-emoji { font-size: 5rem; }
+}
+
+/* ---------- État de l'exécuteur ---------- */
+.py-etat {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0 0;
+  font-weight: 700; font-size: .92rem; color: var(--texte-doux);
+}
+.py-etat:empty { display: none; }
+.py-point { width: 10px; height: 10px; border-radius: 50%; background: #94a3b8; display: inline-block; }
+.py-etat-chargement .py-point { background: var(--orange); animation: py-clignote 1s infinite; }
+.py-etat-pret .py-point { background: var(--vert); }
+.py-etat-pret { color: #15803d; }
+.py-etat-echec .py-point { background: var(--rouge); }
+.py-etat-echec { color: #b91c1c; }
+@keyframes py-clignote { 50% { opacity: .3; } }
+
+/* ---------- Parties de la leçon ---------- */
+.lecon-parties { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
+.lecon-partie { border: 2px solid transparent; }
+.lecon-partie.faite { border-color: #86efac; background: #f0fdf4; }
+.lecon-partie.faite .etape-num { background: var(--vert); }
+.lecon-partie .code-boite { margin: 12px 0; }
+.lecon-partie .case { margin-top: 12px; }
+.lecon-partie p code, .exercice p code, .etapes-base code, .question code, .correction code, .astuce code, .intro code {
+  font-family: var(--police-code); background: #eef2ff; color: #1e3a8a;
+  padding: 1px 6px; border-radius: 6px; font-size: .92em;
+}
+.code-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.code-actions .btn { font-family: var(--police-fr); }
+html[lang="ar"] .code-actions .btn { font-family: var(--police-ar); }
+
+/* « Ce que ça affiche » / « Sortie attendue » */
+.sortie-exemple { margin: 10px 0; }
+.sortie-titre { display: block; font-weight: 800; font-size: .85rem; color: var(--texte-doux); margin-bottom: 4px; }
+.sortie-exemple pre, .verif-pre {
+  margin: 0; background: #0b1220; color: #a7f3d0; padding: 12px 14px; border-radius: 12px;
+  font-family: var(--police-code); font-size: .9rem; line-height: 1.5; white-space: pre-wrap; word-break: break-word;
+  text-align: left;
+}
+.sortie-attendue pre { background: #f8fafc; color: var(--texte); border: 2px dashed #cbd5e1; }
+.sortie-entrees { margin: 0 0 6px; font-weight: 700; }
+
+/* ---------- Éditeur ---------- */
+.exercice { border: 2px solid var(--bleu-pale); }
+.editeur-boite { border-radius: 14px; overflow: hidden; box-shadow: var(--ombre); margin-top: 14px; }
+.editeur {
+  display: block; width: 100%; margin: 0; border: 0; resize: vertical;
+  background: #1e293b; color: #e2e8f0; caret-color: #fbbf24;
+  font-family: var(--police-code); font-size: 15px; line-height: 1.55; tab-size: 4;
+  padding: 14px 16px; min-height: 180px; text-align: left; direction: ltr;
+  white-space: pre; overflow: auto;
+}
+.editeur:focus-visible { outline: 3px solid var(--orange); outline-offset: -3px; border-radius: 0; }
+.editeur-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0; }
+.editeur-actions .btn-petit { margin-inline-start: auto; }
+.editeur-actions [hidden] { display: none; }
+.petit { font-size: .88rem; }
+#confirmer-depart { margin: 10px 0; }
+
+/* ---------- Console (sortie du programme + saisie) ---------- */
+.console-py { margin: 10px 0; border-radius: 14px; overflow: hidden; box-shadow: var(--ombre); background: #0b1220; }
+.console-py[hidden] { display: none; }
+.console-etat {
+  font-weight: 700; font-size: .85rem; padding: 6px 12px; background: #111827; color: #94a3b8;
+}
+.console-etat:empty { display: none; }
+.console-etat.ok { color: #86efac; }
+.console-etat.erreur { color: #fca5a5; }
+.console-etat.en-cours { color: #fcd34d; }
+.console-sortie {
+  margin: 0; padding: 12px 14px; min-height: 48px; max-height: 340px; overflow: auto;
+  color: #e2e8f0; font-family: var(--police-code); font-size: .92rem; line-height: 1.5;
+  white-space: pre-wrap; word-break: break-word; text-align: left;
+}
+.console-sortie:empty { display: none; }
+.ligne-echo { color: #fbbf24; font-weight: 700; }
+.ligne-erreur { color: #fca5a5; }
+.ligne-aide { color: #93c5fd; font-family: var(--police-fr); }
+html[lang="ar"] .ligne-aide { font-family: var(--police-ar); direction: rtl; unicode-bidi: plaintext; }
+.ligne-info { color: #94a3b8; font-style: italic; font-family: var(--police-fr); }
+html[lang="ar"] .ligne-info { font-family: var(--police-ar); unicode-bidi: plaintext; }
+.console-saisie {
+  display: flex; gap: 8px; align-items: center; padding: 8px 10px; background: #111827; border-top: 1px solid #1f2937;
+}
+.console-saisie[hidden] { display: none; }
+.console-saisie input {
+  flex: 1; min-width: 0; font: inherit; font-family: var(--police-code); font-size: 1rem;
+  padding: 8px 10px; border-radius: 10px; border: 2px solid #fbbf24; background: #0b1220; color: #fff;
+}
+.console-invite { font-size: 1.2rem; }
+
+/* ---------- Résultat de la vérification ---------- */
+.verif { border-radius: var(--rayon-petit); padding: 14px 16px; margin: 10px 0; }
+.verif-ok { background: #dcfce7; border: 2px solid #86efac; }
+.verif-ko { background: var(--orange-clair); border: 2px solid #fed7aa; }
+.verif-titre { margin: 0 0 6px; }
+.verif-test p { margin: 6px 0; }
+.verif-comparaison { display: grid; gap: 10px; grid-template-columns: 1fr; }
+@media (min-width: 700px) { .verif-comparaison { grid-template-columns: 1fr 1fr; } }
+.verif-comparaison .verif-pre { background: #fff; color: var(--texte); border: 1px solid var(--bord); }
+.verif-diff { background: #fecaca; color: #7f1d1d; border-radius: 3px; }
+
+.correction-exo .code-boite { margin: 10px 0; }
+.quiz-code { margin: 6px 0 10px; font-size: .88rem; }
+
+/* ---------- Accueil : encart Python ---------- */
+.accueil-python {
+  display: grid; gap: 14px; align-items: center; grid-template-columns: 1fr;
+  border-top: 6px solid #16a34a; background: linear-gradient(135deg, #f0fdf4, #fff);
+}
+.accueil-python h2 { margin-bottom: .3em; }
+.accueil-python p { margin: 0; color: var(--texte-doux); }
+@media (min-width: 760px) { .accueil-python { grid-template-columns: 1fr auto; } }
+/* Le code d'un bloc <pre> (quiz) ne prend pas le style du code dans le texte */
+.question pre code, .lecon-partie pre code { background: none; color: inherit; padding: 0; font-size: inherit; }

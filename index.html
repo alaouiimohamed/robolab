@@ -54,6 +54,7 @@
   <link rel="stylesheet" href="css/composants.css">
   <link rel="stylesheet" href="css/pages.css">
   <link rel="stylesheet" href="css/fiche.css">
+  <link rel="stylesheet" href="css/python.css">
 </head>
 <body>
   <!-- ======================= En-tête ======================= -->
@@ -70,11 +71,15 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
           <span data-t="navAccueil"></span>
         </a>
-        <a href="#/niveaux" data-nav="niveaux">
+        <a href="#/python" data-nav="python">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.9 2C8 2 8.3 3.7 8.3 3.7V5.5h3.7v.6H6.8S4 5.8 4 10c0 4.1 2.4 4 2.4 4h1.5v-2s-.1-2.4 2.4-2.4h4.1s2.3 0 2.3-2.2V4.5S17.1 2 11.9 2zm-2 1.3a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5zM12.1 22c3.9 0 3.6-1.7 3.6-1.7v-1.8H12v-.6h5.2s2.8.3 2.8-3.9c0-4.1-2.4-4-2.4-4h-1.5v2s.1 2.4-2.4 2.4H9.6s-2.3 0-2.3 2.2v3.9S6.9 22 12.1 22zm2-1.3a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5z"/></svg>
+          <span data-t="navPython"></span>
+        </a>
+        <a href="#/niveaux" data-nav="niveaux" class="nav-pc">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V14h4v6zM10 20V9h4v11zM16 20V4h4v16z"/></svg>
           <span data-t="navNiveaux"></span>
         </a>
-        <a href="#/bases" data-nav="bases">
+        <a href="#/bases" data-nav="bases" class="nav-pc">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM6 19h13v2H6a2 2 0 0 1 0-4" /></svg>
           <span data-t="navBases"></span>
         </a>
@@ -82,7 +87,7 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v3h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3zM9 12a1.5 1.5 0 1 0 0 .01zM15 12a1.5 1.5 0 1 0 0 .01zM9 16h6v1.5H9z"/></svg>
           <span data-t="navProjets"></span>
         </a>
-        <a href="#/materiel" data-nav="materiel">
+        <a href="#/materiel" data-nav="materiel" class="nav-pc">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zM9 9v6h6V9zM2 9h2v2H2zM2 13h2v2H2zM20 9h2v2h-2zM20 13h2v2h-2z"/></svg>
           <span data-t="navMateriel"></span>
         </a>
@@ -91,6 +96,18 @@
           <span class="nav-long" data-t="navParcours"></span>
           <span class="nav-court" data-t="navParcoursCourt"></span>
         </a>
+        <!-- Téléphone seulement : les autres pages sont rangées dans « Plus » -->
+        <button type="button" class="nav-plus" id="btn-plus" aria-expanded="false" aria-controls="menu-plus">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm7 0a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm7 0a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/></svg>
+          <span data-t="navPlus"></span>
+        </button>
+        <div class="menu-plus" id="menu-plus" hidden>
+          <a href="#/niveaux"><span aria-hidden="true">📊</span> <span data-t="navNiveaux"></span></a>
+          <a href="#/bases"><span aria-hidden="true">📚</span> <span data-t="navBases"></span></a>
+          <a href="#/materiel"><span aria-hidden="true">🧰</span> <span data-t="navMateriel"></span></a>
+          <a href="#/programme"><span aria-hidden="true">🗓️</span> <span data-t="programmeTitre"></span></a>
+          <a href="#/credits"><span aria-hidden="true">📷</span> <span data-t="navCredits"></span></a>
+        </div>
       </nav>
 
       <div class="entete-actions">
@@ -131,6 +148,7 @@
   <script src="data/bases.js"></script>
   <script src="data/credits.js"></script>
   <script src="data/programme.js"></script>
+  <script src="data/python.js"></script>
 
   <!-- Prism.js en mode manuel : c'est le routeur qui lance la coloration -->
   <script>window.Prism = window.Prism || {}; window.Prism.manual = true;</script>
@@ -138,6 +156,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-clike.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-cpp.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
 
   <!-- ======================= Application ======================= -->
   <script src="js/i18n.js"></script>
@@ -145,6 +164,8 @@
   <script src="js/ui.js"></script>
   <script src="js/qrcode.js"></script>
   <script src="js/router.js"></script>
+  <script src="js/python-worker.js"></script>
+  <script src="js/python-runner.js"></script>
   <script src="js/pwa.js"></script>
   <script src="js/pages/accueil.js"></script>
   <script src="js/pages/niveaux.js"></script>
@@ -156,6 +177,9 @@
   <script src="js/pages/parcours.js"></script>
   <script src="js/pages/credits.js"></script>
   <script src="js/pages/programme.js"></script>
+  <script src="js/pages/python.js"></script>
+  <script src="js/pages/lecon.js"></script>
+  <script src="js/pages/fiche-lecon.js"></script>
   <script src="js/app.js"></script>
 
   <!-- Enregistrement du service worker (mode hors ligne).

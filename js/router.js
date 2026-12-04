@@ -3,7 +3,9 @@
    Navigation par hash : #/accueil, #/niveaux, #/bases, #/projets,
    #/projets/2 (filtre niveau), #/projet/<id>, #/projet/<id>/fiche
    (et /fiche-prof : fiches imprimables), #/materiel,
-   #/materiel/<id>, #/parcours, #/credits, #/bases/<id>, #/programme.
+   #/materiel/<id>, #/parcours, #/credits, #/bases/<id>, #/programme,
+   #/python (ou #/python/2 : niveau 2 du parcours Python),
+   #/lecon/<id> (et /fiche, /fiche-prof : fiches imprimables d'une leçon).
    Chaque page est une fonction RL.pages.<nom>(racine, parametre).
    ===================================================================== */
 window.RL = window.RL || {};
@@ -14,8 +16,11 @@ RL.router = (function () {
   var MENU = {
     accueil: "accueil", niveaux: "niveaux", bases: "bases",
     projets: "projets", projet: "projets", materiel: "materiel",
-    parcours: "parcours", credits: "credits", programme: "bases"
+    parcours: "parcours", credits: "credits", programme: "programme",
+    python: "python", lecon: "python"
   };
+  /* Sur téléphone, ces pages sont dans le menu « Plus » : c'est lui qui s'allume */
+  var DANS_PLUS = ["niveaux", "bases", "materiel", "programme", "credits"];
   var routeCourante = "";
 
   /** Découpe le hash en { page, param }. */
@@ -39,6 +44,8 @@ RL.router = (function () {
     racine.innerHTML = "";
     racine.classList.remove("apparition");
     document.body.classList.remove("vue-fiche");   // remis par la page « fiche imprimable »
+    if (RL.python) { RL.python.oublierEcouteurs(); RL.python.arreter(); }   // on quitte une leçon : programme arrêté
+    fermerPlus();
     fn(racine, r.param, r.sous);
     // petite animation d'entrée de page
     void racine.offsetWidth;
@@ -51,6 +58,8 @@ RL.router = (function () {
       a.classList.toggle("actif", on);
       if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
+    var plus = document.getElementById("btn-plus");
+    if (plus) plus.classList.toggle("actif", DANS_PLUS.indexOf(actif) !== -1);
 
     var cle = r.page + "/" + (r.param || "") + "/" + (r.sous || "");
     if (garderDefilement) window.scrollTo(0, y);
@@ -65,8 +74,34 @@ RL.router = (function () {
     if (window.Prism) window.Prism.highlightAllUnder(racine);
   }
 
+  /* ---------- Menu « Plus » (téléphone) ---------- */
+  function fermerPlus() {
+    var btn = document.getElementById("btn-plus"), panneau = document.getElementById("menu-plus");
+    if (!btn || !panneau) return;
+    panneau.hidden = true;
+    btn.setAttribute("aria-expanded", "false");
+  }
+  function brancherPlus() {
+    var btn = document.getElementById("btn-plus"), panneau = document.getElementById("menu-plus");
+    if (!btn || !panneau) return;
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var ouvrir = panneau.hidden;
+      panneau.hidden = !ouvrir;
+      btn.setAttribute("aria-expanded", ouvrir ? "true" : "false");
+      if (ouvrir) { var premier = panneau.querySelector("a"); if (premier) premier.focus(); }
+    });
+    document.addEventListener("click", function (e) {
+      if (!panneau.hidden && !panneau.contains(e.target)) fermerPlus();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !panneau.hidden) { fermerPlus(); btn.focus(); }
+    });
+  }
+
   function demarrer() {
     window.addEventListener("hashchange", function () { afficher(false); });
+    brancherPlus();
     afficher(false);
   }
 
