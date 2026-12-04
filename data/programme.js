@@ -1,7 +1,11 @@
-// Programme en 13 séances de 2 h (page « Programme »)
+// Programme en séances de 2 h (page « Programme ») : module 0 (Python, séances P1 à P5), puis 13 séances de robotique
 // Fichier généré : modifiable à la main, garder la même structure.
 window.ROBOLAB_PROGRAMME = {
   "modules": {
+    "0": {
+      "fr": "Module 0 — Coding Python (préalable)",
+      "ar": "الوحدة 0 — البرمجة ببايثون (تمهيدية)"
+    },
     "1": {
       "fr": "Module 1 — Les bases de l'électricité",
       "ar": "الوحدة 1 — أساسيات الكهرباء"
@@ -24,6 +28,202 @@ window.ROBOLAB_PROGRAMME = {
     }
   },
   "seances": [
+    {
+      "num": "P1",
+      "module": 0,
+      "titre": {
+        "fr": "Mes premiers programmes",
+        "ar": "برامجي الأولى"
+      },
+      "objectif": {
+        "fr": "Installer Python et PyCharm, afficher du texte, utiliser des variables et reconnaître les types.",
+        "ar": "تثبيت بايثون وPyCharm، وعرض النصوص، واستعمال المتغيرات والتعرف على الأنواع."
+      },
+      "duree": 120,
+      "materiel": [],
+      "bases": [],
+      "projets": [],
+      "lecons": [
+        "py-installer",
+        "py-print",
+        "py-variables",
+        "py-types"
+      ],
+      "activites": {
+        "fr": [
+          "Installation de Python et PyCharm sur les postes (ou travail directement dans RoboLab).",
+          "Premier programme : print() et commentaires, exercice de la carte d'élève.",
+          "Variables : le score d'un jeu ; types et conversions.",
+          "Quiz de fin de séance en équipe."
+        ],
+        "ar": [
+          "تثبيت بايثون وPyCharm على الحواسيب (أو العمل مباشرة في روبولاب).",
+          "أول برنامج: print() والتعليقات، وتمرين بطاقة التلميذ.",
+          "المتغيرات: نتيجة لعبة؛ الأنواع والتحويلات.",
+          "اختبار نهاية الحصة في فرق."
+        ]
+      }
+    },
+    {
+      "num": "P2",
+      "module": 0,
+      "titre": {
+        "fr": "Calculer et dialoguer",
+        "ar": "الحساب والتحاور"
+      },
+      "objectif": {
+        "fr": "Calculer avec Python, lire les réponses de l'utilisateur et prendre une première décision avec if.",
+        "ar": "الحساب ببايثون، وقراءة أجوبة المستخدم، واتخاذ أول قرار بـ if."
+      },
+      "duree": 120,
+      "materiel": [],
+      "bases": [],
+      "projets": [],
+      "lecons": [
+        "py-operations",
+        "py-input",
+        "py-if",
+        "py-elif"
+      ],
+      "activites": {
+        "fr": [
+          "Opérations, priorités et f-strings : l'aire du terrain de sport.",
+          "input() : la moyenne de deux notes.",
+          "Conditions : pair ou impair, puis le prix du billet selon l'âge.",
+          "Défi : chaque équipe invente un programme qui pose une question et réagit à la réponse."
+        ],
+        "ar": [
+          "العمليات والأولويات وصيغ f-string: مساحة الملعب الرياضي.",
+          "input(): معدّل نقطتين.",
+          "الشروط: زوجي أم فردي، ثم ثمن التذكرة حسب العمر.",
+          "تحدٍّ: تبتكر كل فرقة برنامجا يطرح سؤالا ويتفاعل مع الجواب."
+        ]
+      }
+    },
+    {
+      "num": "P3",
+      "module": 0,
+      "titre": {
+        "fr": "Répéter et organiser",
+        "ar": "التكرار والتنظيم"
+      },
+      "objectif": {
+        "fr": "Utiliser les boucles for et while, les listes, et ranger son code dans des fonctions.",
+        "ar": "استعمال الحلقتين for وwhile، والقوائم، وتنظيم الشفرة في دوال."
+      },
+      "duree": 120,
+      "materiel": [],
+      "bases": [],
+      "projets": [],
+      "lecons": [
+        "py-for",
+        "py-while",
+        "py-listes",
+        "py-fonctions"
+      ],
+      "activites": {
+        "fr": [
+          "Boucle for : la table de multiplication.",
+          "Boucle while : la saisie contrôlée d'une note (et le bouton Arrêter en cas de boucle infinie).",
+          "Listes : la moyenne et la meilleure note d'une classe.",
+          "Fonctions : la mention d'une note avec return."
+        ],
+        "ar": [
+          "الحلقة for: جدول الضرب.",
+          "الحلقة while: التحقق من إدخال نقطة (وزر الإيقاف في حالة حلقة لانهائية).",
+          "القوائم: معدّل القسم وأحسن نقطة.",
+          "الدوال: ميزة النقطة بواسطة return."
+        ]
+      }
+    },
+    {
+      "num": "P4",
+      "module": 0,
+      "titre": {
+        "fr": "Jeux en Python",
+        "ar": "ألعاب ببايثون"
+      },
+      "objectif": {
+        "fr": "Utiliser le hasard et réunir toutes les notions dans trois petits jeux, puis simuler le cerveau d'un robot.",
+        "ar": "استعمال العشوائية وجمع كل المفاهيم في ثلاث ألعاب صغيرة، ثم محاكاة دماغ روبوت."
+      },
+      "duree": 120,
+      "materiel": [],
+      "bases": [],
+      "projets": [],
+      "lecons": [
+        "py-modules",
+        "py-devinette",
+        "py-calculatrice",
+        "py-quiz",
+        "py-robot"
+      ],
+      "activites": {
+        "fr": [
+          "Modules : lancers de dé avec random.",
+          "Projets au choix par équipe : devinette, calculatrice ou quiz, puis échange des jeux entre équipes.",
+          "De Python à la robotique : la fonction decide() d'un robot qui évite les obstacles.",
+          "Présentation : chaque équipe montre son jeu à la classe."
+        ],
+        "ar": [
+          "الوحدات: رمي النرد بواسطة random.",
+          "مشاريع حسب اختيار كل فرقة: التخمين أو الآلة الحاسبة أو الاختبار، ثم تبادل الألعاب بين الفرق.",
+          "من بايثون إلى الروبوتيك: الدالة decide() لروبوت يتفادى العوائق.",
+          "عرض: تقدّم كل فرقة لعبتها أمام القسم."
+        ]
+      }
+    },
+    {
+      "num": "P5",
+      "module": 0,
+      "titre": {
+        "fr": "Python sur la carte ESP32",
+        "ar": "بايثون على بطاقة ESP32"
+      },
+      "objectif": {
+        "fr": "Installer MicroPython avec Thonny, puis piloter une LED, lire un bouton et mesurer une distance.",
+        "ar": "تثبيت MicroPython بواسطة Thonny، ثم التحكم في مصباح، وقراءة زر، وقياس مسافة."
+      },
+      "duree": 120,
+      "materiel": [
+        "esp32",
+        "breadboard",
+        "led",
+        "bouton",
+        "hc-sr04",
+        "buzzer",
+        "resistances",
+        "fils-dupont"
+      ],
+      "bases": [
+        "pull-up"
+      ],
+      "projets": [
+        "led-clignotante",
+        "alarme-proximite"
+      ],
+      "lecons": [
+        "py-mp-thonny",
+        "py-mp-led",
+        "py-mp-bouton",
+        "py-mp-ultrason",
+        "py-mp-alarme"
+      ],
+      "activites": {
+        "fr": [
+          "Installation de Thonny et du firmware MicroPython, premier dialogue avec la carte.",
+          "LED clignotante sur GPIO 23, puis le signal 3 clignotements.",
+          "Bouton avec PULL_UP : allumer la LED, compter les appuis.",
+          "Capteur ultrason avec pont diviseur, puis l'alarme de proximité pour les équipes en avance."
+        ],
+        "ar": [
+          "تثبيت Thonny والبرنامج الثابت MicroPython، وأول حوار مع البطاقة.",
+          "مصباح وامض على GPIO 23، ثم إشارة الومضات الثلاث.",
+          "زر مع PULL_UP: إشعال المصباح، وعدّ الضغطات.",
+          "مستشعر الموجات فوق الصوتية مع مقسّم الجهد، ثم إنذار الاقتراب للفرق المتقدمة."
+        ]
+      }
+    },
     {
       "num": 1,
       "module": 1,

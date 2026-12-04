@@ -163,3 +163,12 @@ html[lang="ar"] .fiche-surtitre { letter-spacing: 0; }
   .fiche-etape { grid-template-columns: 62mm 1fr; }
   .fiche-connexions { font-size: 11pt; }
 }
+
+/* ---------- Fiches des leçons Python ---------- */
+.fiche-partie { margin-bottom: 8pt; padding-bottom: 6pt; border-bottom: .75pt solid #999; }
+.fiche-partie:last-child { border-bottom: 0; }
+.fiche-partie h3 { margin: 0 0 3pt; }
+.fiche-partie p { margin: 0 0 3pt; }
+.fiche-partie .fiche-code { margin: 4pt 0; }
+.fiche-sortie { border-style: dashed; }
+.fiche code { font-family: var(--police-code); font-weight: 700; }

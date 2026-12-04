@@ -34,6 +34,20 @@ RL.pages.accueil = function (racine) {
     '<img src="assets/images/projets/robot-evite-obstacles/couverture.svg" alt="">' +
     "</div></section>";
 
+  /* --- Parcours Python : à faire avant la robotique --- */
+  var lecons = s.lecons();
+  if (lecons.length) {
+    var pyFinies = lecons.filter(function (l) { return s.leconTerminee(l.id); }).length;
+    var pyPct = s.progressionPython();
+    var pyProchaine = lecons.filter(function (l) { return !s.leconTerminee(l.id); })[0];
+    html += '<section class="carte carte-pad accueil-python">' +
+      "<div><h2>" + esc(t("accueilPyTitre")) + "</h2><p>" + esc(t("accueilPyTexte")) + "</p>" +
+      (pyFinies ? '<div class="barre-legende" style="margin-top:10px"><span>' + esc(t("pyProgression")) + '</span><span dir="ltr">' + pyFinies + " / " + lecons.length + "</span></div>" + ui.barre(pyPct, "#16a34a", true) : "") +
+      "</div>" +
+      '<a class="btn btn-vert btn-large" href="' + (pyProchaine ? "#/lecon/" + esc(pyProchaine.id) : "#/python") + '">🐍 ' +
+      esc(pyFinies ? t("continuer") : t("pyCommencerParcours")) + ' <span class="fleche">→</span></a></section>';
+  }
+
   /* --- Progression globale --- */
   html +=
     '<section class="carte carte-pad progression-accueil">' +

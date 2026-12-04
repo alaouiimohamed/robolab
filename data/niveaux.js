@@ -143,6 +143,108 @@ window.ROBOLAB_POINTS = {
 // Badges
 // Fichier généré : modifiable à la main, garder la même structure.
 window.ROBOLAB_BADGES = [
+  // Parcours Python (module préalable)
+  {
+    "id": "premier-programme",
+    "emoji": "🐍",
+    "nom": {
+      "fr": "Premier programme",
+      "ar": "البرنامج الأول"
+    },
+    "condition": {
+      "fr": "Terminer sa première leçon Python.",
+      "ar": "أنهِ أول درس بايثون لك."
+    },
+    "regle": {
+      "type": "py_lecons",
+      "valeur": 1
+    }
+  },
+  {
+    "id": "pythoniste",
+    "emoji": "🧱",
+    "nom": {
+      "fr": "Pythoniste",
+      "ar": "مبرمج بايثون"
+    },
+    "condition": {
+      "fr": "Terminer toutes les leçons du niveau Bases du parcours Python.",
+      "ar": "أنهِ جميع دروس مستوى الأساسيات في مسار بايثون."
+    },
+    "regle": {
+      "type": "py_niveau",
+      "valeur": 1
+    }
+  },
+  {
+    "id": "logicien",
+    "emoji": "🔀",
+    "nom": {
+      "fr": "Logicien",
+      "ar": "المنطقي"
+    },
+    "condition": {
+      "fr": "Terminer toutes les leçons du niveau Logique du parcours Python.",
+      "ar": "أنهِ جميع دروس مستوى المنطق في مسار بايثون."
+    },
+    "regle": {
+      "type": "py_niveau",
+      "valeur": 2
+    }
+  },
+  {
+    "id": "createur-jeux",
+    "emoji": "🎮",
+    "nom": {
+      "fr": "Créateur de jeux",
+      "ar": "صانع الألعاب"
+    },
+    "condition": {
+      "fr": "Terminer les trois projets Python : devinette, calculatrice et quiz.",
+      "ar": "أنهِ مشاريع بايثون الثلاثة: التخمين، والآلة الحاسبة، والاختبار."
+    },
+    "regle": {
+      "type": "py_liste",
+      "valeur": [
+        "py-devinette",
+        "py-calculatrice",
+        "py-quiz"
+      ]
+    }
+  },
+  {
+    "id": "codeur-autonome",
+    "emoji": "⚡",
+    "nom": {
+      "fr": "Codeur autonome",
+      "ar": "مبرمج مستقل"
+    },
+    "condition": {
+      "fr": "Réussir 10 exercices Python vérifiés automatiquement.",
+      "ar": "أنجز بنجاح 10 تمارين بايثون يتم التحقق منها تلقائيا."
+    },
+    "regle": {
+      "type": "py_exos_auto",
+      "valeur": 10
+    }
+  },
+  {
+    "id": "pont-robot",
+    "emoji": "🔌",
+    "nom": {
+      "fr": "Pont vers le robot",
+      "ar": "الجسر نحو الروبوت"
+    },
+    "condition": {
+      "fr": "Terminer une leçon MicroPython sur ESP32.",
+      "ar": "أنهِ درسا من دروس MicroPython على ESP32."
+    },
+    "regle": {
+      "type": "py_niveau_un",
+      "valeur": 4
+    }
+  },
+  // Robotique
   {
     "id": "premier-pas",
     "emoji": "👣",

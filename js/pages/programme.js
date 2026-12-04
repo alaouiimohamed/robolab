@@ -1,9 +1,10 @@
 /* =====================================================================
    RoboLab — page Programme (#/programme)
-   Les 13 séances de ROBOLAB_PROGRAMME, regroupées par module.
-   Chaque séance renvoie vers le matériel, les fiches Bases et les
-   projets RoboLab (les projets pas encore prêts s'affichent « bientôt »).
-   #/programme/<n> fait défiler jusqu'à la séance n.
+   Les séances de ROBOLAB_PROGRAMME, regroupées par module : module 0
+   (parcours Python, séances P1 à P5), puis les 13 séances de robotique.
+   Chaque séance renvoie vers les leçons Python, le matériel, les fiches
+   Bases et les projets RoboLab (les projets pas encore prêts : « bientôt »).
+   #/programme/<n> fait défiler jusqu'à la séance n (ex. #/programme/P2).
    ===================================================================== */
 window.RL = window.RL || {};
 RL.pages = RL.pages || {};
@@ -22,7 +23,7 @@ RL.pages.programme = function (racine, param) {
   // Sommaire : un bouton par séance
   html += '<nav class="sommaire" aria-label="' + esc(t("sommaire")) + '">' +
     prog.seances.map(function (s) {
-      return '<button type="button" class="filtre" data-cible="seance-' + s.num + '">' + s.num + ". " + esc(tx(s.titre)) + "</button>";
+      return '<button type="button" class="filtre" data-cible="seance-' + s.num + '"><bdi dir="ltr">' + s.num + "</bdi>. " + esc(tx(s.titre)) + "</button>";
     }).join("") + "</nav>";
 
   var moduleCourant = null;
@@ -40,12 +41,21 @@ RL.pages.programme = function (racine, param) {
     html += '<h3 class="sous-titre">' + esc(t("seanceActivites")) + "</h3>" +
       '<ol class="etapes-base">' + (tx(s.activites) || []).map(function (a) { return "<li>" + esc(a) + "</li>"; }).join("") + "</ol>";
 
+    // Leçons Python (module 0)
+    var lecons = (s.lecons || []).map(function (id) { return RL.store.leconParId(id); }).filter(Boolean);
+    if (lecons.length) {
+      html += '<h3 class="sous-titre">🐍 ' + esc(t("seanceLecons")) + "</h3>" +
+        '<div class="grille grille-3">' + lecons.map(RL.carteLecon).join("") + "</div>";
+    }
+
     // Matériel
-    html += '<h3 class="sous-titre">🧰 ' + esc(t("seanceMateriel")) + '</h3><div class="seance-liens">' +
-      s.materiel.map(function (id) {
-        var m = ui.materiel(id);
-        return m ? '<a class="etiquette" href="#/materiel/' + esc(id) + '">' + esc(tx(m.nom)) + "</a>" : "";
-      }).join("") + "</div>";
+    if (s.materiel.length) {
+      html += '<h3 class="sous-titre">🧰 ' + esc(t("seanceMateriel")) + '</h3><div class="seance-liens">' +
+        s.materiel.map(function (id) {
+          var m = ui.materiel(id);
+          return m ? '<a class="etiquette" href="#/materiel/' + esc(id) + '">' + esc(tx(m.nom)) + "</a>" : "";
+        }).join("") + "</div>";
+    }
 
     // Fiches Bases
     if (s.bases.length) {

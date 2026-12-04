@@ -40,6 +40,19 @@ RL.pages.parcours = function (racine) {
       return '<div><div class="barre-legende"><span>' + esc(n.emoji) + " " + esc(tx(n.nom)) + "</span><span>" + pn + "%</span></div>" + ui.barre(pn, n.couleur, true) + "</div>";
     }).join("") + "</div></section>";
 
+  /* --- Parcours Python --- */
+  var lecons = s.lecons();
+  if (lecons.length) {
+    var pp = s.progressionPython();
+    html += '<section class="section carte carte-pad"><div class="section-titre"><span class="icone">🐍</span><h2>' + esc(t("pyProgression")) + "</h2></div>" +
+      '<div class="barre-legende"><span><bdi dir="ltr">' + lecons.filter(function (l) { return s.leconTerminee(l.id); }).length + " / " + lecons.length + "</bdi> " + esc(t("pyLeconsTerminees")) +
+      " · <bdi dir=\"ltr\">" + s.etat.pyExos.length + "</bdi> " + esc(t("pyExosReussis")) + "</span><span>" + pp + "%</span></div>" + ui.barre(pp, "#16a34a") +
+      '<div class="niveaux-barres">' + (window.ROBOLAB_PY_NIVEAUX || []).map(function (n) {
+        var pn = s.progressionPyNiveau(n.id);
+        return '<div><div class="barre-legende"><a href="#/python/' + n.id + '">' + esc(n.emoji) + " " + esc(tx(n.nom)) + "</a><span>" + pn + "%</span></div>" + ui.barre(pn, n.couleur, true) + "</div>";
+      }).join("") + "</div></section>";
+  }
+
   /* --- Badges --- */
   html += '<section class="section"><div class="section-titre"><span class="icone">🏆</span><h2>' + esc(t("badgesObtenus")) +
     ' <span class="texte-doux" dir="ltr">(' + s.etat.badges.length + "/" + badges.length + ")</span></h2></div>" +
