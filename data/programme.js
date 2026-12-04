@@ -308,7 +308,8 @@ window.ROBOLAB_PROGRAMME = {
       ],
       "projets": [
         "telemetre-lcd",
-        "quiz-lcd"
+        "quiz-lcd",
+        "jeu-reflexes"
       ],
       "activites": {
         "fr": [

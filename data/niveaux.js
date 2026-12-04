@@ -21,7 +21,8 @@ window.ROBOLAB_NIVEAUX = [
         "setup() et loop()",
         "digitalWrite et delay",
         "Boutons et INPUT_PULLUP",
-        "PWM et analogWrite"
+        "PWM et analogWrite",
+        "Hasard (random) et millis()"
       ],
       "ar": [
         "الدارة الكهربائية",
@@ -29,7 +30,8 @@ window.ROBOLAB_NIVEAUX = [
         "الدالتان setup و loop",
         "التعليمتان digitalWrite و delay",
         "الأزرار و INPUT_PULLUP",
-        "تعديل عرض النبضة PWM و analogWrite"
+        "تعديل عرض النبضة PWM و analogWrite",
+        "العشوائية (random) و millis()"
       ]
     }
   },
@@ -86,14 +88,16 @@ window.ROBOLAB_NIVEAUX = [
         "Fonctions",
         "Robot autonome",
         "Capteurs infrarouges",
-        "Radar à balayage"
+        "Radar à balayage",
+        "Calibration des moteurs"
       ],
       "ar": [
         "محركات التيار المستمر و L298N",
         "الدوال",
         "الروبوت المستقل",
         "مستشعرات الأشعة تحت الحمراء",
-        "رادار المسح"
+        "رادار المسح",
+        "معايرة المحركات"
       ]
     }
   },

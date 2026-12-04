@@ -1849,8 +1849,10 @@ window.ROBOLAB_PROJETS = [
     "id": "melodie-buzzer",
     "niveau": 1,
     "ordre": 7,
-    "statut": "bientot",
+    "statut": "disponible",
     "carte": "arduino-uno",
+    "duree": 45,
+    "difficulte": 1,
     "titre": {
       "fr": "Mélodie au buzzer",
       "ar": "لحن بالطنان"
@@ -1858,6 +1860,10 @@ window.ROBOLAB_PROJETS = [
     "resume": {
       "fr": "Joue une vraie petite mélodie avec un buzzer passif, des tableaux de notes et de durées.",
       "ar": "اعزف لحنا قصيرا حقيقيا بطنان خامل وجدولين للنغمات والمدد."
+    },
+    "objectif": {
+      "fr": "Ranger une mélodie dans deux tableaux (notes et durées) et la jouer avec une boucle, tone() et noTone().",
+      "ar": "حفظ لحن في جدولين (النغمات والمدد) وعزفه بواسطة حلقة والدالتين tone() و noTone()."
     },
     "materiel": [
       {
@@ -1877,23 +1883,276 @@ window.ROBOLAB_PROJETS = [
         "quantite": 2
       }
     ],
+    "connexions": [
+      {
+        "composant": "Buzzer passif",
+        "brocheComposant": "+",
+        "brocheCarte": "D8",
+        "couleur": "#9333ea",
+        "via": null
+      },
+      {
+        "composant": "Buzzer passif",
+        "brocheComposant": "-",
+        "brocheCarte": "GND",
+        "couleur": "#334155",
+        "via": null
+      }
+    ],
+    "etapes": [
+      {
+        "titre": {
+          "fr": "Vérifier le buzzer",
+          "ar": "تحقق من الطنان"
+        },
+        "texte": {
+          "fr": "Il faut un buzzer passif. Branche-le sur 5V et GND : s'il bipe tout seul, il est actif et ne pourra pas jouer de mélodie.",
+          "ar": "يلزم طنان خامل. اربطه بـ 5V و GND: إذا صفر وحده فهو نشيط ولن يستطيع عزف لحن."
+        },
+        "image": "assets/images/projets/melodie-buzzer/etape-1.jpg"
+      },
+      {
+        "titre": {
+          "fr": "Brancher le buzzer",
+          "ar": "اربط الطنان"
+        },
+        "texte": {
+          "fr": "Patte + (la plus longue) sur D8, patte - au GND.",
+          "ar": "الرِّجل + (الأطول) بالمنفذ D8، والرِّجل - بـ GND."
+        },
+        "image": "assets/images/projets/melodie-buzzer/etape-2.jpg"
+      },
+      {
+        "titre": {
+          "fr": "Écouter la mélodie",
+          "ar": "استمع إلى اللحن"
+        },
+        "texte": {
+          "fr": "Téléverse le code : le début de « Frère Jacques » se joue, puis recommence après 2 secondes.",
+          "ar": "ارفع الشفرة: تُعزف بداية الأنشودة الشهيرة « الأخ جاك »، ثم تعود بعد ثانيتين."
+        },
+        "image": "assets/images/projets/melodie-buzzer/etape-3.jpg"
+      },
+      {
+        "titre": {
+          "fr": "Changer le tempo",
+          "ar": "غيّر الإيقاع"
+        },
+        "texte": {
+          "fr": "Modifie TEMPO (200 puis 600) : toute la mélodie va plus vite ou plus lentement.",
+          "ar": "غيّر قيمة TEMPO (200 ثم 600): يصبح اللحن كله أسرع أو أبطأ."
+        },
+        "image": "assets/images/projets/melodie-buzzer/etape-4.jpg"
+      },
+      {
+        "titre": {
+          "fr": "Composer",
+          "ar": "ألّف لحنك"
+        },
+        "texte": {
+          "fr": "Remplace les deux tableaux par ta propre mélodie. Garde le même nombre de cases dans MELODIE et DUREES.",
+          "ar": "عوّض الجدولين بلحنك الخاص. احتفظ بنفس عدد الخانات في MELODIE و DUREES."
+        },
+        "image": "assets/images/projets/melodie-buzzer/etape-5.jpg"
+      }
+    ],
+    "bibliotheques": [],
+    "code": "// Mélodie au buzzer (buzzer PASSIF obligatoire)\nconst int BUZZER = 8;\nconst int TEMPO = 400;   // Durée d'un temps en ms\n\n// Fréquences des notes en hertz\nconst int NOTE_DO = 262;\nconst int NOTE_RE = 294;\nconst int NOTE_MI = 330;\nconst int NOTE_FA = 349;\nconst int NOTE_SOL = 392;\n\n// La mélodie : une note par case, et sa durée en nombre de temps\nconst int MELODIE[] = {NOTE_DO, NOTE_RE, NOTE_MI, NOTE_DO, NOTE_DO, NOTE_RE, NOTE_MI, NOTE_DO,\n                       NOTE_MI, NOTE_FA, NOTE_SOL, NOTE_MI, NOTE_FA, NOTE_SOL};\nconst int DUREES[]  = {1, 1, 1, 1, 1, 1, 1, 1,\n                       1, 1, 2, 1, 1, 2};\nconst int NB = sizeof(MELODIE) / sizeof(MELODIE[0]);   // Nombre de notes\n\nvoid setup() {\n  pinMode(BUZZER, OUTPUT);\n}\n\nvoid loop() {\n  for (int i = 0; i < NB; i++) {\n    int duree = DUREES[i] * TEMPO;\n    tone(BUZZER, MELODIE[i]);\n    delay(duree * 9 / 10);   // La note sonne 90 % du temps...\n    noTone(BUZZER);\n    delay(duree / 10);       // ...puis un court silence sépare les notes\n  }\n  delay(2000);               // Pause avant de recommencer\n}\n",
+    "explications": [
+      {
+        "ligne": "const int MELODIE[] = {...};",
+        "texte": {
+          "fr": "Le tableau MELODIE contient les notes dans l'ordre. Le tableau DUREES dit combien de temps dure chaque note.",
+          "ar": "الجدول MELODIE يحتوي على النغمات بالترتيب. والجدول DUREES يحدد مدة كل نغمة."
+        }
+      },
+      {
+        "ligne": "sizeof(MELODIE) / sizeof(MELODIE[0])",
+        "texte": {
+          "fr": "Calcule automatiquement le nombre de notes : la taille du tableau divisée par la taille d'une case.",
+          "ar": "تحسب عدد النغمات تلقائيا: حجم الجدول مقسوما على حجم خانة واحدة."
+        }
+      },
+      {
+        "ligne": "int duree = DUREES[i] * TEMPO;",
+        "texte": {
+          "fr": "Une note de 2 temps dure deux fois plus longtemps. Changer TEMPO accélère ou ralentit toute la mélodie.",
+          "ar": "النغمة ذات الزمنين تدوم ضعف المدة. تغيير TEMPO يسرّع اللحن كله أو يبطئه."
+        }
+      },
+      {
+        "ligne": "noTone(BUZZER); delay(duree / 10);",
+        "texte": {
+          "fr": "Un petit silence entre deux notes : sans lui, deux Do à la suite ne feraient qu'un seul son long.",
+          "ar": "صمت قصير بين نغمتين: بدونه تصبح نغمتا دو متتاليتان صوتا طويلا واحدا."
+        }
+      }
+    ],
+    "wokwiUrl": "https://wokwi.com/projects/new/arduino-uno",
+    "depannage": [
+      {
+        "probleme": {
+          "fr": "Le buzzer fait toujours la même note.",
+          "ar": "الطنان يصدر دائما نفس النغمة."
+        },
+        "solution": {
+          "fr": "C'est un buzzer actif. Il faut un buzzer passif pour jouer des notes différentes.",
+          "ar": "إنه طنان نشيط. يلزم طنان خامل لعزف نغمات مختلفة."
+        }
+      },
+      {
+        "probleme": {
+          "fr": "La mélodie s'arrête au milieu ou fait une note bizarre.",
+          "ar": "اللحن يتوقف في الوسط أو يصدر نغمة غريبة."
+        },
+        "solution": {
+          "fr": "Les deux tableaux n'ont pas le même nombre de cases : compte-les.",
+          "ar": "الجدولان ليس لهما نفس عدد الخانات: عُدّها."
+        }
+      },
+      {
+        "probleme": {
+          "fr": "Le son est très faible.",
+          "ar": "الصوت ضعيف جدا."
+        },
+        "solution": {
+          "fr": "Retire l'autocollant éventuel sur le buzzer et vérifie que la patte + est bien sur D8.",
+          "ar": "انزع الملصق الموجود فوق الطنان إن وُجد، وتحقق من أن الرِّجل + مربوطة فعلا بـ D8."
+        }
+      }
+    ],
+    "quiz": [
+      {
+        "question": {
+          "fr": "Pourquoi utiliser deux tableaux ?",
+          "ar": "لماذا نستعمل جدولين؟"
+        },
+        "choix": [
+          {
+            "fr": "Un pour les notes, un pour les durées",
+            "ar": "واحد للنغمات وواحد للمدد"
+          },
+          {
+            "fr": "Pour jouer deux sons à la fois",
+            "ar": "لعزف صوتين في نفس الوقت"
+          },
+          {
+            "fr": "C'est obligatoire avec tone()",
+            "ar": "لأنه إجباري مع tone()"
+          }
+        ],
+        "bonne": 0,
+        "explication": {
+          "fr": "La case i de chaque tableau décrit la même note : sa hauteur et sa durée.",
+          "ar": "الخانة i في كل جدول تصف نفس النغمة: درجتها ومدتها."
+        }
+      },
+      {
+        "question": {
+          "fr": "Si TEMPO passe de 400 à 200, la mélodie :",
+          "ar": "إذا تغيرت TEMPO من 400 إلى 200، فإن اللحن:"
+        },
+        "choix": [
+          {
+            "fr": "Va deux fois plus vite",
+            "ar": "يصبح أسرع بمرتين"
+          },
+          {
+            "fr": "Devient plus aiguë",
+            "ar": "يصبح أحدّ"
+          },
+          {
+            "fr": "S'arrête",
+            "ar": "يتوقف"
+          }
+        ],
+        "bonne": 0,
+        "explication": {
+          "fr": "Toutes les durées sont divisées par 2 ; les notes ne changent pas.",
+          "ar": "كل المدد تُقسم على 2؛ والنغمات لا تتغير."
+        }
+      },
+      {
+        "question": {
+          "fr": "À quoi sert le court silence après chaque note ?",
+          "ar": "ما فائدة الصمت القصير بعد كل نغمة؟"
+        },
+        "choix": [
+          {
+            "fr": "À séparer deux notes identiques",
+            "ar": "الفصل بين نغمتين متطابقتين"
+          },
+          {
+            "fr": "À refroidir le buzzer",
+            "ar": "تبريد الطنان"
+          },
+          {
+            "fr": "À économiser la pile",
+            "ar": "توفير البطارية"
+          }
+        ],
+        "bonne": 0,
+        "explication": {
+          "fr": "Sans silence, Do puis Do s'entendrait comme un seul Do plus long.",
+          "ar": "بدون صمت، تُسمع دو ثم دو كنغمة دو واحدة أطول."
+        }
+      },
+      {
+        "question": {
+          "fr": "Quelle note a la fréquence la plus haute ?",
+          "ar": "أي نغمة لها أعلى تردد؟"
+        },
+        "choix": [
+          {
+            "fr": "Do (262 Hz)",
+            "ar": "دو (262 هرتز)"
+          },
+          {
+            "fr": "Mi (330 Hz)",
+            "ar": "مي (330 هرتز)"
+          },
+          {
+            "fr": "Sol (392 Hz)",
+            "ar": "صول (392 هرتز)"
+          }
+        ],
+        "bonne": 2,
+        "explication": {
+          "fr": "Plus la fréquence est haute, plus le son est aigu : Sol est la plus aiguë des trois.",
+          "ar": "كلما ارتفع التردد صار الصوت أحدّ: صول هي الأحدّ بين الثلاث."
+        }
+      }
+    ],
+    "defi": {
+      "fr": "Ajoute un bouton sur D2 (INPUT_PULLUP) : la mélodie ne se joue que quand on appuie dessus. Puis termine la comptine avec la suite des notes.",
+      "ar": "أضف زرا على D2 (INPUT_PULLUP): لا يُعزف اللحن إلا عند الضغط عليه. ثم أكمل الأنشودة ببقية النغمات."
+    },
+    "points": 115,
     "images": {
-      "couverture": "assets/images/projets/melodie-buzzer/couverture.svg"
+      "couverture": "assets/images/projets/melodie-buzzer/couverture.svg",
+      "cablage": "assets/images/projets/melodie-buzzer/cablage.svg",
+      "resultat": "assets/images/projets/melodie-buzzer/resultat.jpg"
     }
   },
   {
     "id": "jeu-reflexes",
     "niveau": 1,
     "ordre": 8,
-    "statut": "bientot",
+    "statut": "disponible",
     "carte": "arduino-uno",
+    "duree": 60,
+    "difficulte": 2,
     "titre": {
       "fr": "Jeu de réflexes",
       "ar": "لعبة ردود الفعل"
     },
     "resume": {
-      "fr": "Une LED s'allume au hasard : le premier qui appuie sur son bouton gagne.",
-      "ar": "يضيء مصباح في لحظة عشوائية: أول من يضغط على زره يفوز."
+      "fr": "Une LED s'allume au hasard : le premier des deux joueurs qui appuie sur son bouton gagne.",
+      "ar": "يضيء مصباح في لحظة عشوائية: أول لاعب من الاثنين يضغط على زره يفوز."
+    },
+    "objectif": {
+      "fr": "Utiliser le hasard (random), mesurer un temps avec millis() et gérer les règles d'un jeu avec des conditions.",
+      "ar": "استعمال العشوائية (random)، وقياس زمن بالدالة millis()، وتطبيق قواعد لعبة بواسطة الشروط."
     },
     "materiel": [
       {
@@ -1905,12 +2164,12 @@ window.ROBOLAB_PROJETS = [
         "quantite": 1
       },
       {
-        "id": "led",
-        "quantite": 3
-      },
-      {
         "id": "bouton",
         "quantite": 2
+      },
+      {
+        "id": "led",
+        "quantite": 3
       },
       {
         "id": "resistances",
@@ -1922,11 +2181,334 @@ window.ROBOLAB_PROJETS = [
       },
       {
         "id": "fils-dupont",
-        "quantite": 10
+        "quantite": 12
       }
     ],
+    "connexions": [
+      {
+        "composant": "Bouton joueur 1",
+        "brocheComposant": "Patte 1",
+        "brocheCarte": "D2",
+        "couleur": "#2563eb",
+        "via": null
+      },
+      {
+        "composant": "Bouton joueur 2",
+        "brocheComposant": "Patte 1",
+        "brocheCarte": "D3",
+        "couleur": "#f97316",
+        "via": null
+      },
+      {
+        "composant": "2 boutons",
+        "brocheComposant": "Patte 2",
+        "brocheCarte": "GND",
+        "couleur": "#334155",
+        "via": null
+      },
+      {
+        "composant": "LED joueur 1",
+        "brocheComposant": "Anode (+)",
+        "brocheCarte": "D9",
+        "couleur": "#16a34a",
+        "via": {
+          "fr": "résistance 220 Ω",
+          "ar": "مقاومة 220 أوم"
+        }
+      },
+      {
+        "composant": "LED joueur 2",
+        "brocheComposant": "Anode (+)",
+        "brocheCarte": "D10",
+        "couleur": "#eab308",
+        "via": {
+          "fr": "résistance 220 Ω",
+          "ar": "مقاومة 220 أوم"
+        }
+      },
+      {
+        "composant": "LED signal",
+        "brocheComposant": "Anode (+)",
+        "brocheCarte": "D11",
+        "couleur": "#2563eb",
+        "via": {
+          "fr": "résistance 220 Ω",
+          "ar": "مقاومة 220 أوم"
+        }
+      },
+      {
+        "composant": "3 LED",
+        "brocheComposant": "Cathodes (-)",
+        "brocheCarte": "GND",
+        "couleur": "#334155",
+        "via": null
+      },
+      {
+        "composant": "Buzzer",
+        "brocheComposant": "+",
+        "brocheCarte": "D8",
+        "couleur": "#9333ea",
+        "via": null
+      },
+      {
+        "composant": "Buzzer",
+        "brocheComposant": "-",
+        "brocheCarte": "GND",
+        "couleur": "#334155",
+        "via": null
+      }
+    ],
+    "etapes": [
+      {
+        "titre": {
+          "fr": "Placer les boutons",
+          "ar": "ضع الزرين"
+        },
+        "texte": {
+          "fr": "Un bouton à chaque bout de la breadboard, un pour chaque joueur. Bouton 1 sur D2, bouton 2 sur D3, l'autre patte au GND.",
+          "ar": "زر في كل طرف من لوحة التجارب، زر لكل لاعب. الزر 1 على D2، والزر 2 على D3، والرِّجل الأخرى بـ GND."
+        },
+        "image": "assets/images/projets/jeu-reflexes/etape-1.jpg"
+      },
+      {
+        "titre": {
+          "fr": "Brancher les 3 LED",
+          "ar": "اربط المصابيح الثلاثة"
+        },
+        "texte": {
+          "fr": "LED du joueur 1 sur D9, LED du joueur 2 sur D10, LED signal au milieu sur D11, chacune avec une résistance de 220 Ω.",
+          "ar": "مصباح اللاعب 1 على D9، ومصباح اللاعب 2 على D10، ومصباح الإشارة في الوسط على D11، كل واحد مع مقاومة 220 أوم."
+        },
+        "image": "assets/images/projets/jeu-reflexes/etape-2.jpg"
+      },
+      {
+        "titre": {
+          "fr": "Brancher le buzzer",
+          "ar": "اربط الطنان"
+        },
+        "texte": {
+          "fr": "Patte + sur D8, patte - au GND. Règle BUZZER_ACTIF selon ton buzzer.",
+          "ar": "الرِّجل + بالمنفذ D8، والرِّجل - بـ GND. اضبط BUZZER_ACTIF حسب نوع طنانك."
+        },
+        "image": "assets/images/projets/jeu-reflexes/etape-3.jpg"
+      },
+      {
+        "titre": {
+          "fr": "Téléverser et ouvrir le moniteur",
+          "ar": "ارفع الشفرة وافتح الشاشة التسلسلية"
+        },
+        "texte": {
+          "fr": "Le moniteur série affiche le gagnant et son temps de réaction en millisecondes.",
+          "ar": "تعرض الشاشة التسلسلية الفائز وزمن رد فعله بالميلي ثانية."
+        },
+        "image": "assets/images/projets/jeu-reflexes/etape-4.jpg"
+      },
+      {
+        "titre": {
+          "fr": "Jouer",
+          "ar": "العبوا"
+        },
+        "texte": {
+          "fr": "Attendez la LED du milieu, puis appuyez le plus vite possible. Attention : appuyer trop tôt fait perdre !",
+          "ar": "انتظروا مصباح الوسط، ثم اضغطوا بأسرع ما يمكن. انتبهوا: الضغط المبكر يؤدي إلى الخسارة!"
+        },
+        "image": "assets/images/projets/jeu-reflexes/etape-5.jpg"
+      },
+      {
+        "titre": {
+          "fr": "Organiser un tournoi",
+          "ar": "نظّموا دوريا"
+        },
+        "texte": {
+          "fr": "Jouez 5 manches et notez les temps : qui a le meilleur réflexe de la classe ?",
+          "ar": "العبوا 5 جولات وسجّلوا الأزمنة: من صاحب أفضل رد فعل في القسم؟"
+        },
+        "image": "assets/images/projets/jeu-reflexes/etape-6.jpg"
+      }
+    ],
+    "bibliotheques": [],
+    "code": "// Jeu de réflexes à 2 joueurs\nconst int BOUTON_J1 = 2;\nconst int BOUTON_J2 = 3;\nconst int LED_J1 = 9;\nconst int LED_J2 = 10;\nconst int LED_SIGNAL = 11;\nconst int BUZZER = 8;\nconst bool BUZZER_ACTIF = true;   // false si ton buzzer est passif\n\nvoid setup() {\n  pinMode(BOUTON_J1, INPUT_PULLUP);\n  pinMode(BOUTON_J2, INPUT_PULLUP);\n  pinMode(LED_J1, OUTPUT);\n  pinMode(LED_J2, OUTPUT);\n  pinMode(LED_SIGNAL, OUTPUT);\n  pinMode(BUZZER, OUTPUT);\n  Serial.begin(9600);\n  randomSeed(analogRead(A0));      // A0 non branchée : un nombre différent à chaque démarrage\n}\n\nvoid bip(int duree) {\n  if (BUZZER_ACTIF) {\n    digitalWrite(BUZZER, HIGH);\n    delay(duree);\n    digitalWrite(BUZZER, LOW);\n  } else {\n    tone(BUZZER, 1000, duree);\n    delay(duree);\n  }\n}\n\n// Le gagnant : bip puis sa LED clignote\nvoid victoire(int led) {\n  bip(300);\n  for (int i = 0; i < 5; i++) {\n    digitalWrite(led, HIGH);\n    delay(150);\n    digitalWrite(led, LOW);\n    delay(150);\n  }\n  delay(2000);                     // Pause avant la manche suivante\n}\n\nvoid loop() {\n  // 1) Attente au hasard entre 2 et 5 secondes\n  unsigned long attente = random(2000, 5000);\n  unsigned long debut = millis();\n  while (millis() - debut < attente) {\n    // Faux départ : appuyer trop tôt donne la victoire à l'autre joueur\n    if (digitalRead(BOUTON_J1) == LOW) {\n      Serial.println(\"Faux depart du joueur 1\");\n      victoire(LED_J2);\n      return;                      // On recommence une manche\n    }\n    if (digitalRead(BOUTON_J2) == LOW) {\n      Serial.println(\"Faux depart du joueur 2\");\n      victoire(LED_J1);\n      return;\n    }\n  }\n\n  // 2) Signal : la LED du milieu s'allume\n  digitalWrite(LED_SIGNAL, HIGH);\n  unsigned long top = millis();\n\n  // 3) Le premier qui appuie gagne\n  int gagnant = 0;\n  while (gagnant == 0) {\n    if (digitalRead(BOUTON_J1) == LOW) gagnant = 1;\n    else if (digitalRead(BOUTON_J2) == LOW) gagnant = 2;\n  }\n  unsigned long temps = millis() - top;\n  digitalWrite(LED_SIGNAL, LOW);\n\n  Serial.print(\"Joueur \");\n  Serial.print(gagnant);\n  Serial.print(\" gagne en \");\n  Serial.print(temps);\n  Serial.println(\" ms\");\n  victoire(gagnant == 1 ? LED_J1 : LED_J2);\n}\n",
+    "explications": [
+      {
+        "ligne": "randomSeed(analogRead(A0));",
+        "texte": {
+          "fr": "Une broche analogique non branchée lit un bruit électrique qui change sans arrêt : on s'en sert comme point de départ du hasard.",
+          "ar": "المنفذ التماثلي غير المربوط يقرأ تشويشا كهربائيا يتغير باستمرار: نستعمله كنقطة انطلاق للعشوائية."
+        }
+      },
+      {
+        "ligne": "random(2000, 5000)",
+        "texte": {
+          "fr": "Donne un nombre au hasard entre 2000 et 4999 : le signal arrive après 2 à 5 secondes, impossible à deviner.",
+          "ar": "تعطي عددا عشوائيا بين 2000 و 4999: تأتي الإشارة بعد 2 إلى 5 ثوان، ولا يمكن توقعها."
+        }
+      },
+      {
+        "ligne": "millis() - debut < attente",
+        "texte": {
+          "fr": "millis() donne le nombre de millisecondes depuis l'allumage. Pendant l'attente, le programme continue de surveiller les boutons (au lieu d'être bloqué par delay).",
+          "ar": "تعطي millis() عدد الميلي ثواني منذ التشغيل. أثناء الانتظار يستمر البرنامج في مراقبة الزرين (بدل أن يتوقف بسبب delay)."
+        }
+      },
+      {
+        "ligne": "unsigned long temps = millis() - top;",
+        "texte": {
+          "fr": "Le temps de réaction = l'heure de l'appui moins l'heure du signal.",
+          "ar": "زمن رد الفعل = لحظة الضغط ناقص لحظة الإشارة."
+        }
+      },
+      {
+        "ligne": "return;",
+        "texte": {
+          "fr": "Quitte loop() tout de suite : une nouvelle manche commence.",
+          "ar": "تخرج من loop() فورا: تبدأ جولة جديدة."
+        }
+      }
+    ],
+    "wokwiUrl": "https://wokwi.com/projects/new/arduino-uno",
+    "depannage": [
+      {
+        "probleme": {
+          "fr": "Un joueur gagne toujours par faux départ.",
+          "ar": "أحد اللاعبين يفوز دائما بسبب الانطلاق المبكر."
+        },
+        "solution": {
+          "fr": "Un bouton est relié en permanence : tourne-le d'un quart de tour pour utiliser deux pattes en diagonale.",
+          "ar": "أحد الزرين مربوط بشكل دائم: أدره ربع دورة لاستعمال رِجلين متقابلتين قطريا."
+        }
+      },
+      {
+        "probleme": {
+          "fr": "Le signal arrive toujours au même moment.",
+          "ar": "الإشارة تأتي دائما في نفس اللحظة."
+        },
+        "solution": {
+          "fr": "Vérifie que rien n'est branché sur A0 : c'est elle qui fournit le hasard.",
+          "ar": "تحقق من أن لا شيء مربوط بـ A0: هو الذي يوفر العشوائية."
+        }
+      },
+      {
+        "probleme": {
+          "fr": "Le buzzer ne sonne pas.",
+          "ar": "الطنان لا يصفر."
+        },
+        "solution": {
+          "fr": "Essaie BUZZER_ACTIF = false (buzzer passif), puis vérifie le sens du buzzer.",
+          "ar": "جرّب BUZZER_ACTIF = false (طنان خامل)، ثم تحقق من اتجاه الطنان."
+        }
+      }
+    ],
+    "quiz": [
+      {
+        "question": {
+          "fr": "Que renvoie millis() ?",
+          "ar": "ماذا تعيد millis()؟"
+        },
+        "choix": [
+          {
+            "fr": "Le temps écoulé depuis l'allumage, en ms",
+            "ar": "الزمن المنقضي منذ التشغيل بالميلي ثانية"
+          },
+          {
+            "fr": "L'heure de la journée",
+            "ar": "ساعة اليوم"
+          },
+          {
+            "fr": "Un nombre au hasard",
+            "ar": "عددا عشوائيا"
+          }
+        ],
+        "bonne": 0,
+        "explication": {
+          "fr": "millis() compte les millisecondes depuis le démarrage de la carte.",
+          "ar": "millis() تعدّ الميلي ثواني منذ تشغيل البطاقة."
+        }
+      },
+      {
+        "question": {
+          "fr": "Pourquoi ne pas utiliser delay() pendant l'attente ?",
+          "ar": "لماذا لا نستعمل delay() أثناء الانتظار؟"
+        },
+        "choix": [
+          {
+            "fr": "Pour pouvoir surveiller les boutons en même temps",
+            "ar": "لنستطيع مراقبة الزرين في نفس الوقت"
+          },
+          {
+            "fr": "Parce que delay() est trop lent",
+            "ar": "لأن delay() بطيئة جدا"
+          },
+          {
+            "fr": "delay() ne marche pas avec les LED",
+            "ar": "لأن delay() لا تعمل مع المصابيح"
+          }
+        ],
+        "bonne": 0,
+        "explication": {
+          "fr": "Pendant un delay(), l'Arduino ne fait rien d'autre : il ne verrait pas un faux départ.",
+          "ar": "أثناء delay() لا يفعل الأردوينو أي شيء آخر: فلن يرى الانطلاق المبكر."
+        }
+      },
+      {
+        "question": {
+          "fr": "Le signal s'allume à 5000 ms, le joueur appuie à 5230 ms. Son temps est :",
+          "ar": "تضيء الإشارة عند 5000 ميلي ثانية، ويضغط اللاعب عند 5230. زمنه هو:"
+        },
+        "choix": [
+          {
+            "fr": "230 ms",
+            "ar": "230 ميلي ثانية"
+          },
+          {
+            "fr": "5230 ms",
+            "ar": "5230 ميلي ثانية"
+          },
+          {
+            "fr": "10230 ms",
+            "ar": "10230 ميلي ثانية"
+          }
+        ],
+        "bonne": 0,
+        "explication": {
+          "fr": "5230 - 5000 = 230 ms.",
+          "ar": "5230 - 5000 = 230 ميلي ثانية."
+        }
+      },
+      {
+        "question": {
+          "fr": "À quoi sert randomSeed() ?",
+          "ar": "ما فائدة randomSeed()؟"
+        },
+        "choix": [
+          {
+            "fr": "À avoir un hasard différent à chaque partie",
+            "ar": "الحصول على عشوائية مختلفة في كل لعبة"
+          },
+          {
+            "fr": "À allumer la LED signal",
+            "ar": "إشعال مصباح الإشارة"
+          },
+          {
+            "fr": "À choisir le gagnant",
+            "ar": "اختيار الفائز"
+          }
+        ],
+        "bonne": 0,
+        "explication": {
+          "fr": "Sans randomSeed, la suite de nombres « au hasard » serait la même à chaque démarrage.",
+          "ar": "بدون randomSeed تكون سلسلة الأعداد « العشوائية » نفسها عند كل تشغيل."
+        }
+      }
+    ],
+    "defi": {
+      "fr": "Garde le record : mémorise le meilleur temps depuis le démarrage et annonce « Nouveau record ! » au moniteur série quand il est battu (avec un double bip).",
+      "ar": "احتفظ بالرقم القياسي: احفظ أفضل زمن منذ التشغيل، وأعلن في الشاشة التسلسلية عن كل رقم قياسي جديد (مع صفير مزدوج)."
+    },
+    "points": 120,
     "images": {
-      "couverture": "assets/images/projets/jeu-reflexes/couverture.svg"
+      "couverture": "assets/images/projets/jeu-reflexes/couverture.svg",
+      "cablage": "assets/images/projets/jeu-reflexes/cablage.svg",
+      "resultat": "assets/images/projets/jeu-reflexes/resultat.jpg"
     }
   },
   {
@@ -3922,8 +4504,10 @@ window.ROBOLAB_PROJETS = [
     "id": "compteur-passages",
     "niveau": 2,
     "ordre": 8,
-    "statut": "bientot",
+    "statut": "disponible",
     "carte": "arduino-uno",
+    "duree": 60,
+    "difficulte": 2,
     "titre": {
       "fr": "Compteur de passages",
       "ar": "عدّاد المرور"
@@ -3931,6 +4515,10 @@ window.ROBOLAB_PROJETS = [
     "resume": {
       "fr": "Le capteur infrarouge compte les objets qui passent devant lui et l'écran affiche le total.",
       "ar": "مستشعر الأشعة تحت الحمراء يعدّ الأشياء التي تمر أمامه، والشاشة تعرض المجموع."
+    },
+    "objectif": {
+      "fr": "Détecter le moment où un objet arrive (et non sa simple présence), compter avec une variable et afficher le résultat sur l'écran LCD.",
+      "ar": "اكتشاف لحظة وصول الشيء (وليس مجرد وجوده)، والعدّ بمتغير، وعرض النتيجة على شاشة LCD."
     },
     "materiel": [
       {
@@ -3950,20 +4538,345 @@ window.ROBOLAB_PROJETS = [
         "quantite": 1
       },
       {
+        "id": "bouton",
+        "quantite": 1
+      },
+      {
         "id": "fils-dupont",
-        "quantite": 8
+        "quantite": 11
       }
     ],
+    "connexions": [
+      {
+        "composant": "Capteur TCRT5000",
+        "brocheComposant": "VCC",
+        "brocheCarte": "5V",
+        "couleur": "#e11d48",
+        "via": null
+      },
+      {
+        "composant": "Capteur TCRT5000",
+        "brocheComposant": "GND",
+        "brocheCarte": "GND",
+        "couleur": "#334155",
+        "via": null
+      },
+      {
+        "composant": "Capteur TCRT5000",
+        "brocheComposant": "AO",
+        "brocheCarte": "A0",
+        "couleur": "#2563eb",
+        "via": null
+      },
+      {
+        "composant": "Bouton remise à zéro",
+        "brocheComposant": "Patte 1",
+        "brocheCarte": "D3",
+        "couleur": "#16a34a",
+        "via": null
+      },
+      {
+        "composant": "Bouton remise à zéro",
+        "brocheComposant": "Patte 2",
+        "brocheCarte": "GND",
+        "couleur": "#334155",
+        "via": null
+      },
+      {
+        "composant": "Écran LCD I2C",
+        "brocheComposant": "VCC",
+        "brocheCarte": "5V",
+        "couleur": "#e11d48",
+        "via": null
+      },
+      {
+        "composant": "Écran LCD I2C",
+        "brocheComposant": "GND",
+        "brocheCarte": "GND",
+        "couleur": "#334155",
+        "via": null
+      },
+      {
+        "composant": "Écran LCD I2C",
+        "brocheComposant": "SDA",
+        "brocheCarte": "A4",
+        "couleur": "#f97316",
+        "via": null
+      },
+      {
+        "composant": "Écran LCD I2C",
+        "brocheComposant": "SCL",
+        "brocheCarte": "A5",
+        "couleur": "#9333ea",
+        "via": null
+      }
+    ],
+    "etapes": [
+      {
+        "titre": {
+          "fr": "Brancher l'écran LCD",
+          "ar": "اربط شاشة LCD"
+        },
+        "texte": {
+          "fr": "VCC au 5V, GND au GND, SDA sur A4 et SCL sur A5 (bibliothèque « LiquidCrystal I2C » installée).",
+          "ar": "VCC بـ 5V، و GND بـ GND، و SDA بالمنفذ A4، و SCL بالمنفذ A5 (مع تثبيت المكتبة « LiquidCrystal I2C »)."
+        },
+        "image": "assets/images/projets/compteur-passages/etape-1.jpg"
+      },
+      {
+        "titre": {
+          "fr": "Brancher le capteur",
+          "ar": "اربط المستشعر"
+        },
+        "texte": {
+          "fr": "VCC au 5V, GND au GND et AO sur A0. Place-le au bord d'un couloir de passage (une boîte, un tapis de carton).",
+          "ar": "VCC بـ 5V، و GND بـ GND، و AO بالمنفذ A0. ضعه على حافة ممر (علبة، أو شريط من الكرتون)."
+        },
+        "image": "assets/images/projets/compteur-passages/etape-2.jpg"
+      },
+      {
+        "titre": {
+          "fr": "Brancher le bouton",
+          "ar": "اربط الزر"
+        },
+        "texte": {
+          "fr": "Une patte sur D3, la patte opposée au GND. Il remettra le compteur à zéro.",
+          "ar": "رِجل على D3، والرِّجل المقابلة بـ GND. سيعيد العدّاد إلى الصفر."
+        },
+        "image": "assets/images/projets/compteur-passages/etape-3.jpg"
+      },
+      {
+        "titre": {
+          "fr": "Calibrer",
+          "ar": "قم بالمعايرة"
+        },
+        "texte": {
+          "fr": "Ouvre le moniteur série : note la valeur AO sans objet, puis avec un objet à 1 cm. Mets le milieu dans SEUIL.",
+          "ar": "افتح الشاشة التسلسلية: سجّل قيمة AO دون أي شيء، ثم مع شيء على بعد 1 سم. ضع القيمة الوسطى في SEUIL."
+        },
+        "image": "assets/images/projets/compteur-passages/etape-4.jpg"
+      },
+      {
+        "titre": {
+          "fr": "Compter",
+          "ar": "عُدّ"
+        },
+        "texte": {
+          "fr": "Fais passer des objets un par un devant le capteur : le nombre augmente d'un à chaque passage, même si l'objet s'arrête.",
+          "ar": "مرّر أشياء واحدا تلو الآخر أمام المستشعر: يزيد العدد بواحد في كل مرور، حتى لو توقف الشيء."
+        },
+        "image": "assets/images/projets/compteur-passages/etape-5.jpg"
+      },
+      {
+        "titre": {
+          "fr": "Remettre à zéro",
+          "ar": "أعد إلى الصفر"
+        },
+        "texte": {
+          "fr": "Appuie sur le bouton : l'écran affiche de nouveau 0.",
+          "ar": "اضغط على الزر: تعرض الشاشة 0 من جديد."
+        },
+        "image": "assets/images/projets/compteur-passages/etape-6.jpg"
+      }
+    ],
+    "bibliotheques": [
+      "LiquidCrystal I2C"
+    ],
+    "code": "// Compteur de passages\n#include <Wire.h>\n#include <LiquidCrystal_I2C.h>\n\nLiquidCrystal_I2C lcd(0x27, 16, 2);   // Essayer 0x3F si rien ne s'affiche\n\nconst int CAPTEUR = A0;     // Sortie AO du TCRT5000\nconst int BOUTON = 3;       // Remise à zéro\nconst int SEUIL = 500;      // À calibrer : objet devant = petite valeur\n\nint compteur = 0;\nbool objetPresent = false;  // Y avait-il un objet au tour précédent ?\n\nvoid afficher() {\n  lcd.setCursor(0, 1);\n  lcd.print(\"                \");      // Efface la ligne (16 espaces)\n  lcd.setCursor(0, 1);\n  lcd.print(compteur);\n  lcd.print(\" passage(s)\");\n}\n\nvoid setup() {\n  pinMode(BOUTON, INPUT_PULLUP);\n  lcd.init();\n  lcd.backlight();\n  lcd.setCursor(0, 0);\n  lcd.print(\"Compteur\");\n  afficher();\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  int valeur = analogRead(CAPTEUR);\n  Serial.println(valeur);            // Utile pour la calibration\n  bool present = (valeur < SEUIL);   // L'objet renvoie la lumière : valeur basse\n\n  // On compte seulement quand un objet ARRIVE\n  if (present && !objetPresent) {\n    compteur++;\n    afficher();\n  }\n  objetPresent = present;\n\n  if (digitalRead(BOUTON) == LOW) {  // Remise à zéro\n    compteur = 0;\n    afficher();\n    delay(300);\n  }\n  delay(20);\n}\n",
+    "explications": [
+      {
+        "ligne": "bool present = (valeur < SEUIL);",
+        "texte": {
+          "fr": "Un objet tout proche renvoie la lumière infrarouge : la valeur AO baisse sous le seuil.",
+          "ar": "الشيء القريب جدا يعكس الأشعة تحت الحمراء: فتنخفض قيمة AO تحت العتبة."
+        }
+      },
+      {
+        "ligne": "if (present && !objetPresent)",
+        "texte": {
+          "fr": "On compte uniquement au moment où l'objet arrive (il n'était pas là au tour précédent). Sinon, un objet immobile serait compté des centaines de fois.",
+          "ar": "نعدّ فقط لحظة وصول الشيء (لم يكن موجودا في الدورة السابقة). وإلا فإن شيئا ثابتا سيُعدّ مئات المرات."
+        }
+      },
+      {
+        "ligne": "compteur++;",
+        "texte": {
+          "fr": "Ajoute 1 à la variable compteur. C'est la même chose que compteur = compteur + 1.",
+          "ar": "تضيف 1 إلى المتغير compteur. وهي نفس compteur = compteur + 1."
+        }
+      },
+      {
+        "ligne": "void afficher()",
+        "texte": {
+          "fr": "Une fonction qui efface la ligne du bas puis écrit le nombre : on l'appelle à chaque changement.",
+          "ar": "دالة تمسح السطر السفلي ثم تكتب العدد: نستدعيها عند كل تغيير."
+        }
+      }
+    ],
+    "wokwiUrl": "https://wokwi.com/projects/new/arduino-uno",
+    "depannage": [
+      {
+        "probleme": {
+          "fr": "Le compteur augmente tout seul.",
+          "ar": "العدّاد يزيد وحده."
+        },
+        "solution": {
+          "fr": "Le seuil est mal réglé ou la lumière de la salle gêne : refais la calibration et protège le capteur de la lumière directe.",
+          "ar": "العتبة غير مضبوطة جيدا أو ضوء القاعة يشوش: أعد المعايرة واحمِ المستشعر من الضوء المباشر."
+        }
+      },
+      {
+        "probleme": {
+          "fr": "Rien n'est compté.",
+          "ar": "لا شيء يُعدّ."
+        },
+        "solution": {
+          "fr": "Certains modules donnent l'inverse : remplace < par > dans la ligne present, ou rapproche l'objet du capteur.",
+          "ar": "بعض الوحدات تعطي العكس: عوّض < بـ > في سطر present، أو قرّب الشيء من المستشعر."
+        }
+      },
+      {
+        "probleme": {
+          "fr": "Un seul passage compte 2 ou 3 fois.",
+          "ar": "مرور واحد يُعدّ مرتين أو ثلاثا."
+        },
+        "solution": {
+          "fr": "Le bord de l'objet fait hésiter la mesure : augmente delay(20) à delay(50).",
+          "ar": "حافة الشيء تجعل القياس مترددا: زد delay(20) إلى delay(50)."
+        }
+      },
+      {
+        "probleme": {
+          "fr": "L'écran reste vide.",
+          "ar": "الشاشة تبقى فارغة."
+        },
+        "solution": {
+          "fr": "Tourne la vis du contraste au dos et essaie l'adresse 0x3F.",
+          "ar": "أدر برغي التباين خلفها وجرّب العنوان 0x3F."
+        }
+      }
+    ],
+    "quiz": [
+      {
+        "question": {
+          "fr": "Pourquoi utiliser la variable objetPresent ?",
+          "ar": "لماذا نستعمل المتغير objetPresent؟"
+        },
+        "choix": [
+          {
+            "fr": "Pour compter une seule fois par passage",
+            "ar": "لنعدّ مرة واحدة فقط في كل مرور"
+          },
+          {
+            "fr": "Pour allumer l'écran",
+            "ar": "لتشغيل الشاشة"
+          },
+          {
+            "fr": "Pour mesurer la vitesse",
+            "ar": "لقياس السرعة"
+          }
+        ],
+        "bonne": 0,
+        "explication": {
+          "fr": "On compare l'état d'avant et l'état actuel, comme pour le bouton marche / arrêt.",
+          "ar": "نقارن الحالة السابقة بالحالة الحالية، كما في مشروع زر التشغيل والإطفاء."
+        }
+      },
+      {
+        "question": {
+          "fr": "Que fait compteur++ ?",
+          "ar": "ماذا تفعل compteur++؟"
+        },
+        "choix": [
+          {
+            "fr": "Ajoute 1",
+            "ar": "تضيف 1"
+          },
+          {
+            "fr": "Remet à 0",
+            "ar": "تعيد إلى 0"
+          },
+          {
+            "fr": "Double la valeur",
+            "ar": "تضاعف القيمة"
+          }
+        ],
+        "bonne": 0,
+        "explication": {
+          "fr": "++ ajoute 1 à une variable.",
+          "ar": "العلامة ++ تضيف 1 إلى المتغير."
+        }
+      },
+      {
+        "question": {
+          "fr": "Sans objet AO = 900, avec objet AO = 100. Quel seuil ?",
+          "ar": "بدون شيء AO = 900، ومع شيء AO = 100. أي عتبة؟"
+        },
+        "choix": [
+          {
+            "fr": "100",
+            "ar": "100"
+          },
+          {
+            "fr": "500",
+            "ar": "500"
+          },
+          {
+            "fr": "900",
+            "ar": "900"
+          }
+        ],
+        "bonne": 1,
+        "explication": {
+          "fr": "(900 + 100) / 2 = 500.",
+          "ar": "(900 + 100) / 2 = 500."
+        }
+      },
+      {
+        "question": {
+          "fr": "Sur quelles broches se branche l'écran I2C ?",
+          "ar": "بأي منافذ تُربط شاشة I2C؟"
+        },
+        "choix": [
+          {
+            "fr": "A4 et A5",
+            "ar": "A4 و A5"
+          },
+          {
+            "fr": "D2 et D3",
+            "ar": "D2 و D3"
+          },
+          {
+            "fr": "A0 et A1",
+            "ar": "A0 و A1"
+          }
+        ],
+        "bonne": 0,
+        "explication": {
+          "fr": "SDA sur A4, SCL sur A5 pour l'Arduino Uno.",
+          "ar": "SDA على A4، و SCL على A5 في أردوينو أونو."
+        }
+      }
+    ],
+    "defi": {
+      "fr": "Ajoute un buzzer qui fait un bip à chaque passage, et un objectif : quand le compteur atteint 10, l'écran affiche « Objectif atteint » et le buzzer joue 3 bips.",
+      "ar": "أضف طنانا يصدر صفيرا عند كل مرور، وهدفا: عندما يصل العدّاد إلى 10، تعرض الشاشة رسالة نجاح (بحروف لاتينية بدون نبر) ويصفر الطنان 3 مرات."
+    },
+    "points": 120,
     "images": {
-      "couverture": "assets/images/projets/compteur-passages/couverture.svg"
+      "couverture": "assets/images/projets/compteur-passages/couverture.svg",
+      "cablage": "assets/images/projets/compteur-passages/cablage.svg",
+      "resultat": "assets/images/projets/compteur-passages/resultat.jpg"
     }
   },
   {
     "id": "theremine",
     "niveau": 2,
     "ordre": 9,
-    "statut": "bientot",
+    "statut": "disponible",
     "carte": "arduino-uno",
+    "duree": 45,
+    "difficulte": 2,
     "titre": {
       "fr": "Thérémine à ultrason",
       "ar": "آلة موسيقية بالموجات فوق الصوتية"
@@ -3971,6 +4884,10 @@ window.ROBOLAB_PROJETS = [
     "resume": {
       "fr": "Fais de la musique sans rien toucher : la note change avec la distance de ta main.",
       "ar": "اعزف الموسيقى دون لمس أي شيء: النغمة تتغير حسب بُعد يدك."
+    },
+    "objectif": {
+      "fr": "Transformer une mesure (la distance) en une autre grandeur (une fréquence) avec map(), et ne jouer que dans une plage choisie.",
+      "ar": "تحويل قياس (المسافة) إلى مقدار آخر (تردد) بالدالة map()، والعزف فقط داخل مجال محدد."
     },
     "materiel": [
       {
@@ -3994,8 +4911,290 @@ window.ROBOLAB_PROJETS = [
         "quantite": 6
       }
     ],
+    "connexions": [
+      {
+        "composant": "HC-SR04",
+        "brocheComposant": "VCC",
+        "brocheCarte": "5V",
+        "couleur": "#e11d48",
+        "via": null
+      },
+      {
+        "composant": "HC-SR04",
+        "brocheComposant": "Trig",
+        "brocheCarte": "D9",
+        "couleur": "#2563eb",
+        "via": null
+      },
+      {
+        "composant": "HC-SR04",
+        "brocheComposant": "Echo",
+        "brocheCarte": "D10",
+        "couleur": "#16a34a",
+        "via": null
+      },
+      {
+        "composant": "HC-SR04",
+        "brocheComposant": "GND",
+        "brocheCarte": "GND",
+        "couleur": "#334155",
+        "via": null
+      },
+      {
+        "composant": "Buzzer passif",
+        "brocheComposant": "+",
+        "brocheCarte": "D8",
+        "couleur": "#9333ea",
+        "via": null
+      },
+      {
+        "composant": "Buzzer passif",
+        "brocheComposant": "-",
+        "brocheCarte": "GND",
+        "couleur": "#334155",
+        "via": null
+      }
+    ],
+    "etapes": [
+      {
+        "titre": {
+          "fr": "Brancher le capteur ultrason",
+          "ar": "اربط المستشعر فوق الصوتي"
+        },
+        "texte": {
+          "fr": "VCC au 5V, GND au GND, Trig sur D9 et Echo sur D10. Tourne le capteur vers le plafond.",
+          "ar": "VCC بـ 5V، و GND بـ GND، و Trig بالمنفذ D9، و Echo بالمنفذ D10. وجّه المستشعر نحو السقف."
+        },
+        "image": "assets/images/projets/theremine/etape-1.jpg"
+      },
+      {
+        "titre": {
+          "fr": "Brancher le buzzer passif",
+          "ar": "اربط الطنان الخامل"
+        },
+        "texte": {
+          "fr": "Patte + sur D8, patte - au GND. Un buzzer actif ne donnerait qu'une seule note.",
+          "ar": "الرِّجل + بالمنفذ D8، والرِّجل - بـ GND. الطنان النشيط لا يعطي إلا نغمة واحدة."
+        },
+        "image": "assets/images/projets/theremine/etape-2.jpg"
+      },
+      {
+        "titre": {
+          "fr": "Téléverser",
+          "ar": "ارفع الشفرة"
+        },
+        "texte": {
+          "fr": "Sans main au-dessus du capteur, le thérémine reste silencieux.",
+          "ar": "دون يد فوق المستشعر، تبقى الآلة صامتة."
+        },
+        "image": "assets/images/projets/theremine/etape-3.jpg"
+      },
+      {
+        "titre": {
+          "fr": "Jouer",
+          "ar": "اعزف"
+        },
+        "texte": {
+          "fr": "Passe ta main entre 5 et 50 cm au-dessus du capteur : proche = aigu, loin = grave.",
+          "ar": "حرّك يدك بين 5 و 50 سم فوق المستشعر: قريبة = صوت حاد، بعيدة = صوت غليظ."
+        },
+        "image": "assets/images/projets/theremine/etape-4.jpg"
+      },
+      {
+        "titre": {
+          "fr": "Régler l'instrument",
+          "ar": "اضبط الآلة"
+        },
+        "texte": {
+          "fr": "Change D_MAX et les fréquences 200 et 1000 dans map() pour trouver le son que tu préfères.",
+          "ar": "غيّر D_MAX والترددين 200 و 1000 في map() لتجد الصوت الذي تفضله."
+        },
+        "image": "assets/images/projets/theremine/etape-5.jpg"
+      }
+    ],
+    "bibliotheques": [],
+    "code": "// Thérémine à ultrason (buzzer PASSIF obligatoire)\nconst int TRIG = 9;\nconst int ECHO = 10;\nconst int BUZZER = 8;\nconst float VITESSE_SON = 0.034;   // cm par microseconde\nconst int D_MIN = 5;               // Plage de jeu en cm\nconst int D_MAX = 50;\n\nvoid setup() {\n  pinMode(TRIG, OUTPUT);\n  pinMode(ECHO, INPUT);\n  pinMode(BUZZER, OUTPUT);\n}\n\n// Distance en cm, ou -1 si aucun écho (rien devant, ou plus de 5 m)\nfloat mesurerDistance() {\n  digitalWrite(TRIG, LOW);\n  delayMicroseconds(2);\n  digitalWrite(TRIG, HIGH);                  // Impulsion de 10 µs\n  delayMicroseconds(10);\n  digitalWrite(TRIG, LOW);\n  long duree = pulseIn(ECHO, HIGH, 30000);   // Attente maximale : 30 ms\n  if (duree == 0) return -1;\n  return duree * VITESSE_SON / 2;            // Aller-retour : on divise par 2\n}\n\nvoid loop() {\n  float d = mesurerDistance();\n\n  if (d < D_MIN || d > D_MAX) {      // Pas de main (ou -1) : silence\n    noTone(BUZZER);\n  } else {\n    // Main proche = son aigu, main loin = son grave\n    int frequence = map((int)d, D_MIN, D_MAX, 1000, 200);\n    tone(BUZZER, frequence);\n  }\n  delay(30);\n}\n",
+    "explications": [
+      {
+        "ligne": "map((int)d, D_MIN, D_MAX, 1000, 200)",
+        "texte": {
+          "fr": "Transforme 5..50 cm en 1000..200 Hz. Les deux derniers nombres sont inversés : plus la main est proche, plus la fréquence est haute.",
+          "ar": "تحوّل 5..50 سم إلى 1000..200 هرتز. العددان الأخيران معكوسان: كلما اقتربت اليد ارتفع التردد."
+        }
+      },
+      {
+        "ligne": "(int)d",
+        "texte": {
+          "fr": "map() travaille avec des nombres entiers : on convertit la distance (float) en int.",
+          "ar": "map() تعمل بأعداد صحيحة: نحوّل المسافة (float) إلى int."
+        }
+      },
+      {
+        "ligne": "if (d < D_MIN || d > D_MAX)",
+        "texte": {
+          "fr": "En dehors de la plage, ou sans écho (-1), on coupe le son pour que l'instrument se taise quand on ne joue pas.",
+          "ar": "خارج المجال، أو بدون صدى (-1)، نوقف الصوت حتى تصمت الآلة عندما لا نعزف."
+        }
+      },
+      {
+        "ligne": "const float VITESSE_SON = 0.034;",
+        "texte": {
+          "fr": "Le type float garde les chiffres après la virgule. Avec int, 0.034 deviendrait 0 et toutes les distances vaudraient 0.",
+          "ar": "النوع float يحتفظ بالأرقام بعد الفاصلة. مع int تصبح 0.034 صفرا، وتصبح كل المسافات 0."
+        }
+      },
+      {
+        "ligne": "pulseIn(ECHO, HIGH, 30000)",
+        "texte": {
+          "fr": "Mesure la durée de l'écho en microsecondes. Le 3e nombre est l'attente maximale (30 ms) : sans lui, le programme pourrait rester bloqué une seconde entière quand rien ne renvoie l'écho.",
+          "ar": "تقيس مدة الصدى بالميكرو ثانية. العدد الثالث هو مدة الانتظار القصوى (30 ميلي ثانية): بدونه قد يبقى البرنامج متوقفا ثانية كاملة عندما لا يرتد أي صدى."
+        }
+      }
+    ],
+    "wokwiUrl": "https://wokwi.com/projects/new/arduino-uno",
+    "depannage": [
+      {
+        "probleme": {
+          "fr": "Toujours la même note, quelle que soit la main.",
+          "ar": "نفس النغمة دائما مهما كانت اليد."
+        },
+        "solution": {
+          "fr": "Le buzzer est actif : il faut un buzzer passif.",
+          "ar": "الطنان نشيط: يلزم طنان خامل."
+        }
+      },
+      {
+        "probleme": {
+          "fr": "Le son grésille ou saute.",
+          "ar": "الصوت يتقطع أو يقفز."
+        },
+        "solution": {
+          "fr": "Garde la main bien à plat au-dessus du capteur, et éloigne les objets voisins (murs, cartables).",
+          "ar": "أبقِ يدك مسطحة فوق المستشعر، وأبعد الأشياء المجاورة (الجدران، المحافظ)."
+        }
+      },
+      {
+        "probleme": {
+          "fr": "Il joue tout seul sans main.",
+          "ar": "يعزف وحده دون يد."
+        },
+        "solution": {
+          "fr": "Le plafond ou un objet est à moins de 50 cm : diminue D_MAX ou change le capteur de place.",
+          "ar": "السقف أو شيء ما على بعد أقل من 50 سم: قلّل D_MAX أو غيّر مكان المستشعر."
+        }
+      }
+    ],
+    "quiz": [
+      {
+        "question": {
+          "fr": "La main est à 5 cm. Quelle fréquence est jouée ?",
+          "ar": "اليد على بعد 5 سم. ما التردد الذي يُعزف؟"
+        },
+        "choix": [
+          {
+            "fr": "200 Hz",
+            "ar": "200 هرتز"
+          },
+          {
+            "fr": "1000 Hz",
+            "ar": "1000 هرتز"
+          },
+          {
+            "fr": "Aucune",
+            "ar": "لا شيء"
+          }
+        ],
+        "bonne": 1,
+        "explication": {
+          "fr": "5 cm est le début de la plage (D_MIN) : map() donne la première valeur, 1000 Hz.",
+          "ar": "5 سم بداية المجال (D_MIN): تعطي map() القيمة الأولى، 1000 هرتز."
+        }
+      },
+      {
+        "question": {
+          "fr": "Pourquoi faut-il un buzzer passif ?",
+          "ar": "لماذا يلزم طنان خامل؟"
+        },
+        "choix": [
+          {
+            "fr": "Pour changer de note avec tone()",
+            "ar": "لتغيير النغمة بالدالة tone()"
+          },
+          {
+            "fr": "Pour qu'il soit plus fort",
+            "ar": "لكي يكون أقوى"
+          },
+          {
+            "fr": "Pour mesurer la distance",
+            "ar": "لقياس المسافة"
+          }
+        ],
+        "bonne": 0,
+        "explication": {
+          "fr": "Le buzzer actif a une note fixe ; seul le passif suit la fréquence demandée.",
+          "ar": "الطنان النشيط له نغمة ثابتة؛ والخامل وحده يتبع التردد المطلوب."
+        }
+      },
+      {
+        "question": {
+          "fr": "Que se passe-t-il quand la mesure vaut -1 ?",
+          "ar": "ماذا يحدث عندما يكون القياس -1؟"
+        },
+        "choix": [
+          {
+            "fr": "Silence",
+            "ar": "صمت"
+          },
+          {
+            "fr": "Note la plus aiguë",
+            "ar": "أحدّ نغمة"
+          },
+          {
+            "fr": "Le programme s'arrête",
+            "ar": "يتوقف البرنامج"
+          }
+        ],
+        "bonne": 0,
+        "explication": {
+          "fr": "-1 est plus petit que D_MIN : on appelle noTone().",
+          "ar": "-1 أصغر من D_MIN: فنستدعي noTone()."
+        }
+      },
+      {
+        "question": {
+          "fr": "Que fait (int)d ?",
+          "ar": "ماذا تفعل (int)d؟"
+        },
+        "choix": [
+          {
+            "fr": "Elle garde la partie entière de d",
+            "ar": "تحتفظ بالجزء الصحيح من d"
+          },
+          {
+            "fr": "Elle double d",
+            "ar": "تضاعف d"
+          },
+          {
+            "fr": "Elle mesure la distance",
+            "ar": "تقيس المسافة"
+          }
+        ],
+        "bonne": 0,
+        "explication": {
+          "fr": "23.7 devient 23 : map() attend des nombres entiers.",
+          "ar": "23.7 تصبح 23: لأن map() تنتظر أعدادا صحيحة."
+        }
+      }
+    ],
+    "defi": {
+      "fr": "Mode « gamme » : au lieu d'un son continu, découpe la plage en 8 zones et joue seulement les 8 notes Do, Ré, Mi, Fa, Sol, La, Si, Do rangées dans un tableau.",
+      "ar": "وضع « السلّم »: بدل صوت متواصل، قسّم المجال إلى 8 مناطق واعزف فقط النغمات الثماني دو، ري، مي، فا، صول، لا، سي، دو المحفوظة في جدول."
+    },
+    "points": 115,
     "images": {
-      "couverture": "assets/images/projets/theremine/couverture.svg"
+      "couverture": "assets/images/projets/theremine/couverture.svg",
+      "cablage": "assets/images/projets/theremine/cablage.svg",
+      "resultat": "assets/images/projets/theremine/resultat.jpg"
     }
   },
   {
@@ -4405,15 +5604,21 @@ window.ROBOLAB_PROJETS = [
     "id": "robot-figures",
     "niveau": 3,
     "ordre": 2,
-    "statut": "bientot",
+    "statut": "disponible",
     "carte": "arduino-uno",
+    "duree": 120,
+    "difficulte": 3,
     "titre": {
       "fr": "Robot qui trace des figures",
       "ar": "روبوت يرسم أشكالا"
     },
     "resume": {
-      "fr": "Premiers pas avec les moteurs : le robot avance, tourne et dessine un carré ou un cercle sur le sol.",
-      "ar": "الخطوات الأولى مع المحركات: الروبوت يتقدم ويدور ويرسم مربعا أو دائرة على الأرض."
+      "fr": "Premiers pas avec les moteurs : le robot avance, tourne et dessine un carré, un cercle ou un 8 sur le sol.",
+      "ar": "الخطوات الأولى مع المحركات: الروبوت يتقدم ويدور ويرسم مربعا أو دائرة أو رقم 8 على الأرض."
+    },
+    "objectif": {
+      "fr": "Piloter deux moteurs avec le L298N, écrire des fonctions de déplacement et calibrer le robot (ligne droite, distance, angle).",
+      "ar": "التحكم في محركين بواسطة L298N، وكتابة دوال للتنقل، ومعايرة الروبوت (الخط المستقيم، المسافة، الزاوية)."
     },
     "materiel": [
       {
@@ -4445,8 +5650,325 @@ window.ROBOLAB_PROJETS = [
         "quantite": 10
       }
     ],
+    "connexions": [
+      {
+        "composant": "L298N",
+        "brocheComposant": "ENA",
+        "brocheCarte": "D5",
+        "couleur": "#9333ea",
+        "via": null
+      },
+      {
+        "composant": "L298N",
+        "brocheComposant": "IN1",
+        "brocheCarte": "D7",
+        "couleur": "#2563eb",
+        "via": null
+      },
+      {
+        "composant": "L298N",
+        "brocheComposant": "IN2",
+        "brocheCarte": "D8",
+        "couleur": "#16a34a",
+        "via": null
+      },
+      {
+        "composant": "L298N",
+        "brocheComposant": "ENB",
+        "brocheCarte": "D6",
+        "couleur": "#9333ea",
+        "via": null
+      },
+      {
+        "composant": "L298N",
+        "brocheComposant": "IN3",
+        "brocheCarte": "D9",
+        "couleur": "#2563eb",
+        "via": null
+      },
+      {
+        "composant": "L298N",
+        "brocheComposant": "IN4",
+        "brocheCarte": "D10",
+        "couleur": "#16a34a",
+        "via": null
+      },
+      {
+        "composant": "L298N",
+        "brocheComposant": "5V",
+        "brocheCarte": "5V",
+        "couleur": "#e11d48",
+        "via": null
+      },
+      {
+        "composant": "L298N",
+        "brocheComposant": "GND",
+        "brocheCarte": "GND",
+        "couleur": "#334155",
+        "via": null
+      }
+    ],
+    "etapes": [
+      {
+        "titre": {
+          "fr": "Monter le châssis",
+          "ar": "ركّب الهيكل"
+        },
+        "texte": {
+          "fr": "Fixe les 2 moteurs, les roues, la roue folle et le support d'accus. Place l'interrupteur sur le fil rouge (+) de la batterie.",
+          "ar": "ثبّت المحركين والعجلتين والعجلة الحرة وحامل البطاريات. ضع القاطع على السلك الأحمر (+) للبطارية."
+        },
+        "image": "assets/images/projets/robot-figures/etape-1.jpg"
+      },
+      {
+        "titre": {
+          "fr": "Câbler le L298N",
+          "ar": "اربط L298N"
+        },
+        "texte": {
+          "fr": "Moteur gauche sur OUT1-OUT2, moteur droit sur OUT3-OUT4. Batterie + sur la borne 12V, batterie - sur GND. Retire les cavaliers ENA et ENB.",
+          "ar": "المحرك الأيسر على OUT1-OUT2، والمحرك الأيمن على OUT3-OUT4. القطب + للبطارية على المربط 12V، والقطب - على GND. انزع الجسرين ENA و ENB."
+        },
+        "image": "assets/images/projets/robot-figures/etape-2.jpg"
+      },
+      {
+        "titre": {
+          "fr": "Relier à l'Arduino",
+          "ar": "اربط بالأردوينو"
+        },
+        "texte": {
+          "fr": "ENA→5, IN1→7, IN2→8, ENB→6, IN3→9, IN4→10. Relie aussi le GND et le 5V du L298N à ceux de l'Arduino (masse commune).",
+          "ar": "اربط ENA بالمنفذ 5، و IN1 بالمنفذ 7، و IN2 بالمنفذ 8، و ENB بالمنفذ 6، و IN3 بالمنفذ 9، و IN4 بالمنفذ 10. اربط أيضا GND و 5V في L298N بنظيريهما في الأردوينو (أرضي مشترك)."
+        },
+        "image": "assets/images/projets/robot-figures/etape-3.jpg"
+      },
+      {
+        "titre": {
+          "fr": "Calibrer la ligne droite",
+          "ar": "عاير الخط المستقيم"
+        },
+        "texte": {
+          "fr": "Mets FIGURE = 1 et regarde le premier côté : si le robot tire à droite, baisse VITESSE_G ; s'il tire à gauche, baisse VITESSE_D.",
+          "ar": "ضع FIGURE = 1 وراقب الضلع الأول: إذا انحرف الروبوت نحو اليمين، خفّض VITESSE_G؛ وإذا انحرف نحو اليسار، خفّض VITESSE_D."
+        },
+        "image": "assets/images/projets/robot-figures/etape-4.jpg"
+      },
+      {
+        "titre": {
+          "fr": "Calibrer la distance et l'angle",
+          "ar": "عاير المسافة والزاوية"
+        },
+        "texte": {
+          "fr": "Mesure la distance parcourue en 1 seconde pour régler TEMPS_10CM, puis ajuste TEMPS_90 jusqu'à obtenir un vrai quart de tour.",
+          "ar": "قِس المسافة المقطوعة في ثانية واحدة لضبط TEMPS_10CM، ثم عدّل TEMPS_90 حتى تحصل على ربع دورة حقيقي."
+        },
+        "image": "assets/images/projets/robot-figures/etape-5.jpg"
+      },
+      {
+        "titre": {
+          "fr": "Tracer les figures",
+          "ar": "ارسم الأشكال"
+        },
+        "texte": {
+          "fr": "Essaie FIGURE = 1 (carré), 2 (cercle) puis 3 (huit). Un feutre fixé à l'arrière peut dessiner sur une grande feuille.",
+          "ar": "جرّب FIGURE = 1 (مربع)، ثم 2 (دائرة)، ثم 3 (رقم 8). يمكن لقلم مثبت في الخلف أن يرسم على ورقة كبيرة."
+        },
+        "image": "assets/images/projets/robot-figures/etape-6.jpg"
+      }
+    ],
+    "bibliotheques": [],
+    "code": "// Robot qui trace des figures\n// Broches du driver L298N\nconst int ENA = 5;   // Vitesse moteur gauche (PWM)\nconst int IN1 = 7;\nconst int IN2 = 8;\nconst int ENB = 6;   // Vitesse moteur droit (PWM)\nconst int IN3 = 9;\nconst int IN4 = 10;\n\n// ---- Réglages à calibrer ----\nconst int VITESSE_G = 160;     // Moteur gauche (0 à 255)\nconst int VITESSE_D = 160;     // Moteur droit : à corriger si le robot dévie\nconst int TEMPS_10CM = 300;    // ms pour avancer de 10 cm\nconst int TEMPS_90 = 350;      // ms pour pivoter de 90°\nconst int FIGURE = 1;          // 1 = carré, 2 = cercle, 3 = huit\n\n// sens : 1 avant, -1 arrière, 0 arrêt\nvoid moteurs(int sensG, int vG, int sensD, int vD) {\n  digitalWrite(IN1, sensG == 1 ? HIGH : LOW);\n  digitalWrite(IN2, sensG == -1 ? HIGH : LOW);\n  analogWrite(ENA, sensG == 0 ? 0 : vG);\n  digitalWrite(IN3, sensD == 1 ? HIGH : LOW);\n  digitalWrite(IN4, sensD == -1 ? HIGH : LOW);\n  analogWrite(ENB, sensD == 0 ? 0 : vD);\n}\n\nvoid arreter() {\n  moteurs(0, 0, 0, 0);\n  delay(300);                  // Laisser le robot s'immobiliser\n}\n\nvoid avancer(int cm) {\n  moteurs(1, VITESSE_G, 1, VITESSE_D);\n  delay((long)TEMPS_10CM * cm / 10);\n  arreter();\n}\n\nvoid pivoterDroite() {         // Quart de tour sur place\n  moteurs(1, VITESSE_G, -1, VITESSE_D);\n  delay(TEMPS_90);\n  arreter();\n}\n\n// Cercle : une roue tourne plus vite que l'autre\nvoid cercle(bool versDroite, int duree) {\n  if (versDroite) moteurs(1, VITESSE_G, 1, VITESSE_D / 2);\n  else            moteurs(1, VITESSE_G / 2, 1, VITESSE_D);\n  delay(duree);\n  arreter();\n}\n\nvoid setup() {\n  pinMode(ENA, OUTPUT); pinMode(IN1, OUTPUT); pinMode(IN2, OUTPUT);\n  pinMode(ENB, OUTPUT); pinMode(IN3, OUTPUT); pinMode(IN4, OUTPUT);\n  delay(3000);                 // 3 secondes pour poser le robot\n\n  if (FIGURE == 1) {           // Carré de 30 cm de côté\n    for (int i = 0; i < 4; i++) {\n      avancer(30);\n      pivoterDroite();\n    }\n  } else if (FIGURE == 2) {    // Un cercle\n    cercle(true, 4000);\n  } else {                     // Un 8 : un cercle de chaque côté\n    cercle(true, 4000);\n    cercle(false, 4000);\n  }\n}\n\nvoid loop() {\n  // Rien : la figure est tracée une seule fois, dans setup()\n}\n",
+    "explications": [
+      {
+        "ligne": "void moteurs(int sensG, int vG, int sensD, int vD)",
+        "texte": {
+          "fr": "Une seule fonction règle les deux moteurs : IN1 à IN4 choisissent le sens, ENA et ENB (PWM) la vitesse.",
+          "ar": "دالة واحدة تضبط المحركين: من IN1 إلى IN4 تختار الاتجاه، و ENA و ENB (PWM) السرعة."
+        }
+      },
+      {
+        "ligne": "const int VITESSE_D = 160;",
+        "texte": {
+          "fr": "Deux moteurs ne tournent jamais exactement à la même vitesse. Régler chaque côté à part corrige l'écart : c'est la compensation.",
+          "ar": "المحركان لا يدوران أبدا بنفس السرعة تماما. ضبط كل جهة على حدة يصحح الفرق: هذا هو التعويض."
+        }
+      },
+      {
+        "ligne": "delay((long)TEMPS_10CM * cm / 10);",
+        "texte": {
+          "fr": "Sans capteur de distance, on avance pendant un temps calculé : 30 cm = 3 fois le temps pour 10 cm.",
+          "ar": "بدون مستشعر للمسافة، نتقدم مدة زمنية محسوبة: 30 سم = 3 أضعاف زمن 10 سم."
+        }
+      },
+      {
+        "ligne": "moteurs(1, VITESSE_G, -1, VITESSE_D);",
+        "texte": {
+          "fr": "Une roue en avant et l'autre en arrière : le robot pivote sur place.",
+          "ar": "عجلة إلى الأمام والأخرى إلى الخلف: الروبوت يدور في مكانه."
+        }
+      },
+      {
+        "ligne": "VITESSE_D / 2",
+        "texte": {
+          "fr": "Quand une roue va deux fois moins vite que l'autre, le robot décrit un cercle.",
+          "ar": "عندما تدور عجلة بنصف سرعة الأخرى، يرسم الروبوت دائرة."
+        }
+      }
+    ],
+    "wokwiUrl": "https://wokwi.com/projects/new/arduino-uno",
+    "depannage": [
+      {
+        "probleme": {
+          "fr": "Une roue tourne à l'envers.",
+          "ar": "إحدى العجلتين تدور في الاتجاه المعاكس."
+        },
+        "solution": {
+          "fr": "Inverse les deux fils de ce moteur sur le bornier du L298N.",
+          "ar": "اعكس سلكي هذا المحرك في مرابط L298N."
+        }
+      },
+      {
+        "probleme": {
+          "fr": "Les moteurs ne tournent pas, l'Arduino est allumé.",
+          "ar": "المحركان لا يدوران، والأردوينو مشتغل."
+        },
+        "solution": {
+          "fr": "Vérifie l'interrupteur et la batterie, que les cavaliers ENA/ENB sont retirés et que les GND sont reliés.",
+          "ar": "تحقق من القاطع والبطارية، ومن نزع الجسرين ENA و ENB، ومن ربط GND ببعضها."
+        }
+      },
+      {
+        "probleme": {
+          "fr": "Le carré ne se referme pas.",
+          "ar": "المربع لا ينغلق."
+        },
+        "solution": {
+          "fr": "Les virages sont trop longs ou trop courts : ajuste TEMPS_90 par pas de 20 ms. Recalibre quand la batterie faiblit.",
+          "ar": "المنعطفات طويلة جدا أو قصيرة جدا: عدّل TEMPS_90 بخطوات من 20 ميلي ثانية. أعد المعايرة عندما تضعف البطارية."
+        }
+      },
+      {
+        "probleme": {
+          "fr": "Une roue ne bouge pas pendant le cercle.",
+          "ar": "إحدى العجلتين لا تتحرك أثناء الدائرة."
+        },
+        "solution": {
+          "fr": "La vitesse divisée par 2 est trop faible pour ce moteur : augmente VITESSE_G et VITESSE_D.",
+          "ar": "السرعة المقسومة على 2 ضعيفة جدا لهذا المحرك: زد VITESSE_G و VITESSE_D."
+        }
+      }
+    ],
+    "quiz": [
+      {
+        "question": {
+          "fr": "Quelles broches du L298N règlent la vitesse ?",
+          "ar": "ما منافذ L298N التي تضبط السرعة؟"
+        },
+        "choix": [
+          {
+            "fr": "IN1 et IN2",
+            "ar": "IN1 و IN2"
+          },
+          {
+            "fr": "ENA et ENB",
+            "ar": "ENA و ENB"
+          },
+          {
+            "fr": "OUT1 et OUT2",
+            "ar": "OUT1 و OUT2"
+          }
+        ],
+        "bonne": 1,
+        "explication": {
+          "fr": "ENA et ENB reçoivent un signal PWM (analogWrite) : de 0 à 255.",
+          "ar": "ENA و ENB تستقبلان إشارة PWM (analogWrite): من 0 إلى 255."
+        }
+      },
+      {
+        "question": {
+          "fr": "Le robot dévie vers la droite. Que faire ?",
+          "ar": "الروبوت ينحرف نحو اليمين. ماذا نفعل؟"
+        },
+        "choix": [
+          {
+            "fr": "Baisser la vitesse du moteur gauche",
+            "ar": "تخفيض سرعة المحرك الأيسر"
+          },
+          {
+            "fr": "Baisser la vitesse du moteur droit",
+            "ar": "تخفيض سرعة المحرك الأيمن"
+          },
+          {
+            "fr": "Changer la batterie",
+            "ar": "تغيير البطارية"
+          }
+        ],
+        "bonne": 0,
+        "explication": {
+          "fr": "Il part à droite car la roue gauche va plus vite : on la ralentit.",
+          "ar": "ينحرف نحو اليمين لأن العجلة اليسرى أسرع: فنبطئها."
+        }
+      },
+      {
+        "question": {
+          "fr": "Comment le robot pivote-t-il sur place ?",
+          "ar": "كيف يدور الروبوت في مكانه؟"
+        },
+        "choix": [
+          {
+            "fr": "Une roue en avant, l'autre en arrière",
+            "ar": "عجلة إلى الأمام والأخرى إلى الخلف"
+          },
+          {
+            "fr": "Les deux roues en avant",
+            "ar": "العجلتان إلى الأمام"
+          },
+          {
+            "fr": "Une seule roue arrêtée",
+            "ar": "عجلة واحدة متوقفة"
+          }
+        ],
+        "bonne": 0,
+        "explication": {
+          "fr": "Les deux roues tournent en sens opposé autour du centre du robot.",
+          "ar": "العجلتان تدوران في اتجاهين متعاكسين حول مركز الروبوت."
+        }
+      },
+      {
+        "question": {
+          "fr": "TEMPS_10CM = 300. Combien de ms pour 30 cm ?",
+          "ar": "TEMPS_10CM = 300. كم ميلي ثانية لـ 30 سم؟"
+        },
+        "choix": [
+          {
+            "fr": "300",
+            "ar": "300"
+          },
+          {
+            "fr": "600",
+            "ar": "600"
+          },
+          {
+            "fr": "900",
+            "ar": "900"
+          }
+        ],
+        "bonne": 2,
+        "explication": {
+          "fr": "30 cm = 3 × 10 cm, donc 3 × 300 = 900 ms.",
+          "ar": "30 سم = 3 × 10 سم، إذن 3 × 300 = 900 ميلي ثانية."
+        }
+      }
+    ],
+    "defi": {
+      "fr": "Chorégraphie : enchaîne un carré, un demi-tour et un 8, puis invente une figure à toi (triangle, étoile…). Ajoute un buzzer qui bipe à chaque virage.",
+      "ar": "رقصة: اجمع مربعا ونصف دورة ورقم 8، ثم ابتكر شكلا خاصا بك (مثلث، نجمة…). أضف طنانا يصفر عند كل منعطف."
+    },
+    "points": 120,
     "images": {
-      "couverture": "assets/images/projets/robot-figures/couverture.svg"
+      "couverture": "assets/images/projets/robot-figures/couverture.svg",
+      "cablage": "assets/images/projets/robot-figures/cablage.svg",
+      "resultat": "assets/images/projets/robot-figures/resultat.jpg"
     }
   },
   {
@@ -5247,15 +6769,21 @@ window.ROBOLAB_PROJETS = [
     "id": "bras-robotise",
     "niveau": 3,
     "ordre": 5,
-    "statut": "bientot",
+    "statut": "disponible",
     "carte": "arduino-uno",
+    "duree": 90,
+    "difficulte": 3,
     "titre": {
-      "fr": "Bras robotisé",
-      "ar": "الذراع الآلية"
+      "fr": "Bras robotisé à pince",
+      "ar": "ذراع روبوتية بملقط"
     },
     "resume": {
-      "fr": "Un petit bras articulé avec 3 servos commandés par potentiomètres.",
-      "ar": "ذراع صغيرة مفصلية بثلاثة محركات سيرفو تُتحكم فيها بمقاييس الجهد."
+      "fr": "Une pince commandée par un potentiomètre, qui mémorise des mouvements et les rejoue toute seule.",
+      "ar": "ملقط يُتحكم فيه بمقياس الجهد، يحفظ الحركات ويعيدها وحده."
+    },
+    "objectif": {
+      "fr": "Commander un servomoteur avec un potentiomètre en limitant ses angles, puis enregistrer des positions dans un tableau pour les rejouer.",
+      "ar": "التحكم في محرك سيرفو بمقياس الجهد مع تحديد زواياه، ثم تسجيل مواضع في جدول لإعادة تنفيذها."
     },
     "materiel": [
       {
@@ -5263,16 +6791,348 @@ window.ROBOLAB_PROJETS = [
         "quantite": 1
       },
       {
+        "id": "breadboard",
+        "quantite": 1
+      },
+      {
         "id": "servo-sg90",
+        "quantite": 1
+      },
+      {
+        "id": "pince-robot",
         "quantite": 1
       },
       {
         "id": "potentiometre",
         "quantite": 1
+      },
+      {
+        "id": "bouton",
+        "quantite": 2
+      },
+      {
+        "id": "fils-dupont",
+        "quantite": 12
       }
     ],
+    "connexions": [
+      {
+        "composant": "Servo SG90 (pince)",
+        "brocheComposant": "Rouge (VCC)",
+        "brocheCarte": "5V",
+        "couleur": "#e11d48",
+        "via": null
+      },
+      {
+        "composant": "Servo SG90 (pince)",
+        "brocheComposant": "Marron (GND)",
+        "brocheCarte": "GND",
+        "couleur": "#334155",
+        "via": null
+      },
+      {
+        "composant": "Servo SG90 (pince)",
+        "brocheComposant": "Orange (signal)",
+        "brocheCarte": "D6",
+        "couleur": "#f97316",
+        "via": null
+      },
+      {
+        "composant": "Potentiomètre",
+        "brocheComposant": "Patte gauche",
+        "brocheCarte": "5V",
+        "couleur": "#e11d48",
+        "via": null
+      },
+      {
+        "composant": "Potentiomètre",
+        "brocheComposant": "Curseur (milieu)",
+        "brocheCarte": "A0",
+        "couleur": "#2563eb",
+        "via": null
+      },
+      {
+        "composant": "Potentiomètre",
+        "brocheComposant": "Patte droite",
+        "brocheCarte": "GND",
+        "couleur": "#334155",
+        "via": null
+      },
+      {
+        "composant": "Bouton mémoire",
+        "brocheComposant": "Patte 1",
+        "brocheCarte": "D2",
+        "couleur": "#16a34a",
+        "via": null
+      },
+      {
+        "composant": "Bouton rejouer",
+        "brocheComposant": "Patte 1",
+        "brocheCarte": "D3",
+        "couleur": "#eab308",
+        "via": null
+      },
+      {
+        "composant": "2 boutons",
+        "brocheComposant": "Patte 2",
+        "brocheCarte": "GND",
+        "couleur": "#334155",
+        "via": null
+      }
+    ],
+    "etapes": [
+      {
+        "titre": {
+          "fr": "Monter la pince",
+          "ar": "ركّب الملقط"
+        },
+        "texte": {
+          "fr": "Avant de fixer la pince, téléverse le code et tourne le potentiomètre à mi-course : le servo se place au milieu. Monte alors la pince sur le servo.",
+          "ar": "قبل تثبيت الملقط، ارفع الشفرة وأدر مقياس الجهد إلى منتصفه: يتموضع السيرفو في الوسط. ثم ركّب الملقط على السيرفو."
+        },
+        "image": "assets/images/projets/bras-robotise/etape-1.jpg"
+      },
+      {
+        "titre": {
+          "fr": "Brancher le servo",
+          "ar": "اربط السيرفو"
+        },
+        "texte": {
+          "fr": "Fil marron au GND, fil rouge au 5V, fil orange sur D6.",
+          "ar": "السلك البني بـ GND، والسلك الأحمر بـ 5V، والسلك البرتقالي بالمنفذ D6."
+        },
+        "image": "assets/images/projets/bras-robotise/etape-2.jpg"
+      },
+      {
+        "titre": {
+          "fr": "Brancher le potentiomètre",
+          "ar": "اربط مقياس الجهد"
+        },
+        "texte": {
+          "fr": "Pattes des bords au 5V et au GND, curseur (milieu) sur A0.",
+          "ar": "الرِّجلان الجانبيتان بـ 5V و GND، والمنزلق (الوسط) بالمنفذ A0."
+        },
+        "image": "assets/images/projets/bras-robotise/etape-3.jpg"
+      },
+      {
+        "titre": {
+          "fr": "Brancher les 2 boutons",
+          "ar": "اربط الزرين"
+        },
+        "texte": {
+          "fr": "Bouton « mémoire » sur D2, bouton « rejouer » sur D3, l'autre patte de chacun au GND.",
+          "ar": "زر « الذاكرة » على D2، وزر « الإعادة » على D3، والرِّجل الأخرى لكل منهما بـ GND."
+        },
+        "image": "assets/images/projets/bras-robotise/etape-4.jpg"
+      },
+      {
+        "titre": {
+          "fr": "Régler les limites",
+          "ar": "اضبط الحدود"
+        },
+        "texte": {
+          "fr": "Tourne doucement : si la pince force en position fermée ou ouverte, change ANGLE_MIN ou ANGLE_MAX. Un servo qui force chauffe et s'abîme.",
+          "ar": "أدر ببطء: إذا ضغط الملقط في وضعية الإغلاق أو الفتح، غيّر ANGLE_MIN أو ANGLE_MAX. السيرفو الذي يضغط يسخن ويتلف."
+        },
+        "image": "assets/images/projets/bras-robotise/etape-5.jpg"
+      },
+      {
+        "titre": {
+          "fr": "Enregistrer et rejouer",
+          "ar": "سجّل وأعد"
+        },
+        "texte": {
+          "fr": "Choisis une position, appuie sur « mémoire » ; recommence plusieurs fois, puis appuie sur « rejouer ». Les deux boutons ensemble effacent la mémoire.",
+          "ar": "اختر وضعية واضغط على « الذاكرة »؛ كرر ذلك عدة مرات، ثم اضغط على « الإعادة ». الضغط على الزرين معا يمحو الذاكرة."
+        },
+        "image": "assets/images/projets/bras-robotise/etape-6.jpg"
+      }
+    ],
+    "bibliotheques": [
+      "Servo"
+    ],
+    "code": "// Bras robotisé à pince\n#include <Servo.h>\n\nconst int PIN_SERVO = 6;\nconst int POT = A0;\nconst int BOUTON_MEMO = 2;      // Enregistrer la position\nconst int BOUTON_REJOUER = 3;   // Rejouer les positions\nconst int ANGLE_MIN = 10;       // Pince fermée : à régler sans forcer\nconst int ANGLE_MAX = 100;      // Pince ouverte\nconst int MAX_POSITIONS = 10;\n\nServo pince;\nint positions[MAX_POSITIONS];   // La mémoire du bras\nint nb = 0;                     // Nombre de positions enregistrées\n\nvoid setup() {\n  pinMode(BOUTON_MEMO, INPUT_PULLUP);\n  pinMode(BOUTON_REJOUER, INPUT_PULLUP);\n  pince.attach(PIN_SERVO);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  // 1) Le potentiomètre commande la pince, entre les deux limites\n  int angle = map(analogRead(POT), 0, 1023, ANGLE_MIN, ANGLE_MAX);\n  pince.write(angle);\n\n  bool memo = (digitalRead(BOUTON_MEMO) == LOW);\n  bool rejouer = (digitalRead(BOUTON_REJOUER) == LOW);\n\n  if (memo && rejouer) {                  // 2) Les deux ensemble : tout effacer\n    nb = 0;\n    Serial.println(\"Memoire effacee\");\n    delay(500);\n  } else if (memo && nb < MAX_POSITIONS) { // 3) Mémoriser la position\n    positions[nb] = angle;\n    nb++;\n    Serial.print(\"Position \");\n    Serial.print(nb);\n    Serial.print(\" : \");\n    Serial.println(angle);\n    delay(300);                           // Un seul enregistrement par appui\n  } else if (rejouer && nb > 0) {         // 4) Rejouer toutes les positions\n    for (int i = 0; i < nb; i++) {\n      pince.write(positions[i]);\n      delay(800);\n    }\n  }\n  delay(20);\n}\n",
+    "explications": [
+      {
+        "ligne": "map(analogRead(POT), 0, 1023, ANGLE_MIN, ANGLE_MAX)",
+        "texte": {
+          "fr": "Le potentiomètre (0 à 1023) devient un angle entre les deux limites : la pince ne peut jamais forcer.",
+          "ar": "مقياس الجهد (من 0 إلى 1023) يتحول إلى زاوية بين الحدين: فلا يمكن للملقط أن يضغط أبدا."
+        }
+      },
+      {
+        "ligne": "int positions[MAX_POSITIONS];",
+        "texte": {
+          "fr": "Un tableau de 10 cases sert de mémoire : chaque case garde un angle.",
+          "ar": "جدول من 10 خانات يُستعمل كذاكرة: كل خانة تحفظ زاوية."
+        }
+      },
+      {
+        "ligne": "positions[nb] = angle; nb++;",
+        "texte": {
+          "fr": "On range l'angle dans la première case libre, puis on avance au rang suivant.",
+          "ar": "نضع الزاوية في أول خانة فارغة، ثم ننتقل إلى الرتبة التالية."
+        }
+      },
+      {
+        "ligne": "if (memo && rejouer)",
+        "texte": {
+          "fr": "On teste d'abord les deux boutons ensemble : sinon l'appui double serait pris pour un simple « mémoire ».",
+          "ar": "نختبر أولا الزرين معا: وإلا اعتُبر الضغط المزدوج ضغطة « ذاكرة » بسيطة."
+        }
+      },
+      {
+        "ligne": "for (int i = 0; i < nb; i++)",
+        "texte": {
+          "fr": "Pour rejouer, on parcourt la mémoire dans l'ordre et on attend 800 ms entre deux positions.",
+          "ar": "للإعادة، نمر على الذاكرة بالترتيب وننتظر 800 ميلي ثانية بين وضعيتين."
+        }
+      }
+    ],
+    "wokwiUrl": "https://wokwi.com/projects/new/arduino-uno",
+    "depannage": [
+      {
+        "probleme": {
+          "fr": "Le servo tremble ou l'Arduino redémarre.",
+          "ar": "السيرفو يرتجف أو الأردوينو يعيد التشغيل."
+        },
+        "solution": {
+          "fr": "La pince force en butée : réduis ANGLE_MAX ou augmente ANGLE_MIN. Branche l'Arduino directement sur l'ordinateur.",
+          "ar": "الملقط يضغط عند نهاية حركته: قلّل ANGLE_MAX أو زد ANGLE_MIN. اربط الأردوينو مباشرة بالحاسوب."
+        }
+      },
+      {
+        "probleme": {
+          "fr": "La pince bouge à l'envers du potentiomètre.",
+          "ar": "الملقط يتحرك عكس مقياس الجهد."
+        },
+        "solution": {
+          "fr": "Inverse ANGLE_MIN et ANGLE_MAX dans map(), ou les fils 5V et GND du potentiomètre.",
+          "ar": "اعكس ANGLE_MIN و ANGLE_MAX في map()، أو سلكي 5V و GND لمقياس الجهد."
+        }
+      },
+      {
+        "probleme": {
+          "fr": "Un appui enregistre plusieurs positions.",
+          "ar": "ضغطة واحدة تسجّل عدة وضعيات."
+        },
+        "solution": {
+          "fr": "Relâche le bouton plus vite, ou augmente delay(300) à delay(500).",
+          "ar": "ارفع إصبعك أسرع، أو زد delay(300) إلى delay(500)."
+        }
+      }
+    ],
+    "quiz": [
+      {
+        "question": {
+          "fr": "Pourquoi limiter l'angle entre ANGLE_MIN et ANGLE_MAX ?",
+          "ar": "لماذا نحدّ الزاوية بين ANGLE_MIN و ANGLE_MAX؟"
+        },
+        "choix": [
+          {
+            "fr": "Pour que la pince ne force pas",
+            "ar": "حتى لا يضغط الملقط"
+          },
+          {
+            "fr": "Pour aller plus vite",
+            "ar": "للحصول على سرعة أكبر"
+          },
+          {
+            "fr": "Pour économiser la mémoire",
+            "ar": "لتوفير الذاكرة"
+          }
+        ],
+        "bonne": 0,
+        "explication": {
+          "fr": "Un servo bloqué en butée consomme beaucoup, chauffe et peut casser ses engrenages.",
+          "ar": "السيرفو المتوقف عند نهاية حركته يستهلك كثيرا ويسخن، وقد تنكسر تروسه."
+        }
+      },
+      {
+        "question": {
+          "fr": "Combien de positions la mémoire peut-elle garder ?",
+          "ar": "كم وضعية يمكن أن تحفظها الذاكرة؟"
+        },
+        "choix": [
+          {
+            "fr": "1",
+            "ar": "1"
+          },
+          {
+            "fr": "10",
+            "ar": "10"
+          },
+          {
+            "fr": "180",
+            "ar": "180"
+          }
+        ],
+        "bonne": 1,
+        "explication": {
+          "fr": "Le tableau positions a MAX_POSITIONS = 10 cases.",
+          "ar": "الجدول positions له MAX_POSITIONS = 10 خانات."
+        }
+      },
+      {
+        "question": {
+          "fr": "Après 3 enregistrements, que vaut nb ?",
+          "ar": "بعد 3 تسجيلات، كم تساوي nb؟"
+        },
+        "choix": [
+          {
+            "fr": "2",
+            "ar": "2"
+          },
+          {
+            "fr": "3",
+            "ar": "3"
+          },
+          {
+            "fr": "10",
+            "ar": "10"
+          }
+        ],
+        "bonne": 1,
+        "explication": {
+          "fr": "nb augmente de 1 à chaque enregistrement : 3. Les angles sont dans les cases 0, 1 et 2.",
+          "ar": "تزيد nb بواحد عند كل تسجيل: 3. والزوايا في الخانات 0 و 1 و 2."
+        }
+      },
+      {
+        "question": {
+          "fr": "Comment effacer la mémoire ?",
+          "ar": "كيف نمحو الذاكرة؟"
+        },
+        "choix": [
+          {
+            "fr": "Appuyer sur les deux boutons ensemble",
+            "ar": "الضغط على الزرين معا"
+          },
+          {
+            "fr": "Tourner le potentiomètre à fond",
+            "ar": "إدارة مقياس الجهد إلى النهاية"
+          },
+          {
+            "fr": "Débrancher le servo",
+            "ar": "فصل السيرفو"
+          }
+        ],
+        "bonne": 0,
+        "explication": {
+          "fr": "Les deux boutons ensemble remettent nb à 0. Débrancher l'Arduino efface aussi tout.",
+          "ar": "الزران معا يعيدان nb إلى 0. وفصل الأردوينو يمحو كل شيء أيضا."
+        }
+      }
+    ],
+    "defi": {
+      "fr": "Avec un deuxième servo, monte la pince sur la base rotative : un bouton choisit quel servo le potentiomètre commande, et la mémoire garde les deux angles à chaque position.",
+      "ar": "بسيرفو ثانٍ، ركّب الملقط على القاعدة الدوارة: زر يختار السيرفو الذي يتحكم فيه مقياس الجهد، والذاكرة تحفظ الزاويتين في كل وضعية."
+    },
+    "points": 120,
     "images": {
-      "couverture": "assets/images/projets/bras-robotise/couverture.svg"
+      "couverture": "assets/images/projets/bras-robotise/couverture.svg",
+      "cablage": "assets/images/projets/bras-robotise/cablage.svg",
+      "resultat": "assets/images/projets/bras-robotise/resultat.jpg"
     }
   },
   {
