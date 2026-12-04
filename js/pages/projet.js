@@ -8,7 +8,7 @@
 window.RL = window.RL || {};
 RL.pages = RL.pages || {};
 
-RL.pages.projet = function (racine, id) {
+RL.pages.projet = function (racine, id, sous) {
   var ui = RL.ui, esc = ui.esc, t = RL.t, s = RL.store, tx = RL.tx;
   var P = window.ROBOLAB_POINTS || {};
   var p = s.projetParId(id);
@@ -19,6 +19,11 @@ RL.pages.projet = function (racine, id) {
   }
 
   var bientot = p.statut !== "disponible";
+  // Fiche imprimable : #/projet/<id>/fiche (élève) ou /fiche-prof (avec les réponses)
+  if (!bientot && (sous === "fiche" || sous === "fiche-prof")) {
+    RL.pages.fiche(racine, p, sous === "fiche-prof");
+    return;
+  }
   var html = '<nav class="fil-ariane"><a href="#/projets">' + esc(t("navProjets")) + '</a> <span class="fleche">›</span> ' + esc(tx(p.titre)) + "</nav>";
 
   /* ================= En-tête du projet ================= */
@@ -35,7 +40,10 @@ RL.pages.projet = function (racine, id) {
       "<span>⏱️ " + esc(t("duree")) + " : " + p.duree + " " + esc(t("min")) + "</span>" +
       "<span>" + esc(t("difficulte")) + " : " + ui.etoiles(p.difficulte) + "</span>" +
       '<span class="points-projet">⭐ ' + p.points + " " + esc(t("pointsAbrev")) + "</span></div>" +
-      '<div class="projet-progression"><div class="barre-legende"><span>' + esc(t("progressionProjet")) + '</span><span id="pct-projet">0%</span></div><div id="barre-projet"></div></div>';
+      '<div class="projet-progression"><div class="barre-legende"><span>' + esc(t("progressionProjet")) + '</span><span id="pct-projet">0%</span></div><div id="barre-projet"></div></div>' +
+      '<div class="projet-fiches">' +
+      '<a class="btn btn-petit btn-contour" href="#/projet/' + esc(p.id) + '/fiche">🖨️ ' + esc(t("imprimerFiche")) + "</a>" +
+      '<a class="btn btn-petit btn-contour" href="#/projet/' + esc(p.id) + '/fiche-prof">📘 ' + esc(t("ficheProf")) + "</a></div>";
   }
   html += "</div></header>";
 

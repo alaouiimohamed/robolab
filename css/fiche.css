@@ -1,0 +1,165 @@
+/* =====================================================================
+   RoboLab — fiche.css
+   Fiche imprimable d'un projet (#/projet/<id>/fiche et /fiche-prof).
+   À l'écran : une feuille A4 avec une barre d'outils.
+   À l'impression : A4, sans menu ni boutons, noir et blanc lisible,
+   texte de 11 pt minimum, sans couper une étape, une question ou un
+   bloc de code en deux. Les tailles sont en pt / mm pour que l'écran
+   ressemble à la feuille imprimée.
+   ===================================================================== */
+
+/* Boutons de la page projet */
+.projet-fiches { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+
+/* ---------- Barre d'outils (écran seulement) ---------- */
+.fiche-outils {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  max-width: 210mm; margin: 0 auto 14px;
+}
+.fiche-astuce { color: var(--texte-doux); font-size: .9rem; }
+
+/* ---------- La feuille ---------- */
+.fiche {
+  max-width: 210mm; margin: 0 auto; padding: 14mm 15mm;
+  background: #fff; color: #000; box-shadow: var(--ombre-forte);
+  font-size: 11pt; line-height: 1.45;
+}
+html[lang="ar"] .fiche { line-height: 1.75; }
+.fiche h1, .fiche h2, .fiche h3 { color: #000; }
+.fiche h1 { font-size: 20pt; margin: 2pt 0 4pt; }
+.fiche h3 { font-size: 12pt; margin: 0 0 3pt; }
+.fiche p { margin: 0 0 5pt; }
+.fiche img { max-width: 100%; }
+
+.fiche-h2 {
+  font-size: 14pt; margin: 12pt 0 6pt; padding-bottom: 2pt;
+  border-bottom: 1.5pt solid #000;
+  break-after: avoid; page-break-after: avoid;
+}
+.fiche-section { margin-bottom: 4pt; }
+/* Bloc qui doit rester entier sur une page */
+.fiche-bloc, .fiche-etape, .fiche-question, .fiche-code-bloc, .fiche-depannage li, .fiche-tableau tr, .fiche-entete {
+  break-inside: avoid; page-break-inside: avoid;
+}
+.fiche-note { font-style: italic; }
+
+/* ---------- En-tête ---------- */
+.fiche-entete {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 12pt;
+  padding-bottom: 8pt; border-bottom: 2.5pt solid #000;
+}
+.fiche-surtitre { font-size: 11pt; font-weight: 700; letter-spacing: .5pt; text-transform: uppercase; }
+html[lang="ar"] .fiche-surtitre { letter-spacing: 0; }
+.fiche-mention-prof { font-weight: 800; border: 1.2pt solid #000; display: inline-block; padding: 1pt 6pt; border-radius: 4pt; }
+.fiche-metas { list-style: none; margin: 4pt 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4pt 16pt; }
+.fiche-qr { margin: 0; width: 42mm; flex: none; text-align: center; font-size: 11pt; line-height: 1.25; }
+.fiche-qr .qr { width: 30mm; height: 30mm; margin: 0 auto 3pt; display: block; }
+.fiche-qr small { font-size: 11pt; display: block; margin-top: 2pt; }
+
+/* ---------- Tableaux ---------- */
+.fiche-tableau { width: 100%; border-collapse: collapse; font-size: 11pt; }
+.fiche-tableau th, .fiche-tableau td {
+  border: .75pt solid #000; padding: 3pt 6pt; text-align: start; vertical-align: middle;
+}
+.fiche-tableau th { background: #e5e7eb; font-weight: 800; }
+.fiche-tableau thead { display: table-header-group; }   /* en-tête répété si le tableau continue */
+.col-case { width: 12mm; text-align: center !important; }
+.col-image { width: 18mm; }
+.col-image img { height: 10mm; width: auto; max-width: 16mm; margin: 0 auto; object-fit: contain; }
+.col-quantite { width: 22mm; font-weight: 800; white-space: nowrap; }
+.col-fil { white-space: nowrap; }
+.fiche-fil {
+  display: inline-block; width: 10pt; height: 10pt; border-radius: 50%;
+  border: .75pt solid #000; vertical-align: -1pt;
+}
+.fiche-broche { font-family: var(--police-code); font-weight: 700; }
+
+/* ---------- Schéma ---------- */
+.fiche-schema { border: .75pt solid #000; padding: 4pt; }
+.fiche-schema img { width: 100%; max-height: 95mm; object-fit: contain; margin: 0 auto; }
+
+/* ---------- Étapes ---------- */
+.fiche-etapes { list-style: none; margin: 0; padding: 0; }
+.fiche-etape {
+  display: grid; grid-template-columns: 62mm 1fr; gap: 8pt; align-items: start;
+  border: .75pt solid #000; padding: 6pt; margin-bottom: 6pt;
+}
+.fiche-etape-image img { width: 100%; max-height: 46mm; object-fit: contain; }
+.fiche-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 18pt; height: 18pt; border: 1.5pt solid #000; border-radius: 50%;
+  font-weight: 800; margin-inline-end: 3pt;
+}
+.fiche-fait { margin-top: 3pt; }
+
+/* ---------- Cases à cocher ---------- */
+.fiche-case {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 12pt; height: 12pt; border: 1.2pt solid #000; border-radius: 2pt;
+  vertical-align: -2pt; font-size: 11pt; line-height: 1; font-weight: 800;
+}
+
+/* ---------- Code ---------- */
+.fiche-code { border: 1pt solid #000; }
+.fiche-code-nom {
+  font-family: var(--police-code); font-weight: 700; font-size: 11pt;
+  background: #e5e7eb; border-bottom: .75pt solid #000; padding: 2pt 8pt;
+}
+.fiche-code-bloc {
+  margin: 0; padding: 3pt 8pt; background: none; color: #000;
+  font-family: var(--police-code); font-size: 11pt; line-height: 1.3;
+  white-space: pre-wrap; word-break: break-word; tab-size: 2;
+}
+.fiche-code-bloc + .fiche-code-bloc { padding-top: 9pt; }   /* la ligne vide entre deux blocs */
+
+/* ---------- Quiz ---------- */
+.fiche-quiz { margin: 0; padding-inline-start: 18pt; }
+.fiche-question { margin-bottom: 8pt; }
+.fiche-question::marker { font-weight: 800; }
+.fiche-choix { list-style: none; margin: 0; padding: 0; }
+.fiche-choix li { margin: 2pt 0; }
+.fiche-choix li.bonne { font-weight: 800; }
+.fiche-lettre { font-weight: 800; }
+.fiche-reponse { margin-top: 3pt; padding-inline-start: 6pt; border-inline-start: 3pt solid #000; }
+
+/* ---------- Défi, dépannage, zone équipe ---------- */
+.fiche-defi { border: 1.2pt solid #000; padding: 0 8pt 6pt; margin-top: 10pt; }
+.fiche-ligne { height: 20pt; border-bottom: .75pt dotted #000; }
+.fiche-depannage { list-style: none; margin: 0; padding: 0; }
+.fiche-depannage li { border-bottom: .75pt solid #999; padding: 3pt 0; }
+.fiche-depannage p { margin: 0 0 2pt; }
+.fiche-equipe {
+  display: grid; grid-template-columns: 2fr 1fr; gap: 8pt 16pt;
+  border: 1.5pt solid #000; padding: 8pt; margin-top: 12pt;
+}
+.fiche-champ { display: flex; align-items: flex-end; gap: 6pt; }
+.fiche-pointilles { flex: 1; border-bottom: .75pt dotted #000; min-height: 16pt; }
+.fiche-champ-large { grid-column: 1 / -1; display: block; }
+
+/* Téléphone : la feuille prend toute la largeur */
+@media (max-width: 640px) {
+  .fiche { padding: 6mm 5mm; }
+  .fiche-entete { flex-direction: column; }
+  .fiche-etape { grid-template-columns: 1fr; }
+  .fiche-connexions { font-size: 10pt; }
+}
+
+/* =====================================================================
+   Impression
+   ===================================================================== */
+@page { size: A4; margin: 14mm 15mm; }
+
+@media print {
+  html, body { background: #fff !important; }
+  body { padding: 0 !important; }
+  .entete, .menu, .pied, .fiche-outils, .toast, .bandeau-maj, .alerte-stockage, .confettis, .modale-badge, .flash-points { display: none !important; }
+  .contenu { max-width: none; margin: 0; padding: 0; min-height: 0; animation: none !important; }
+  .fiche { max-width: none; margin: 0; padding: 0; box-shadow: none; }
+  .fiche a { color: inherit; text-decoration: none; }
+  /* Gris clairs et pastilles de couleur des fils imprimés tels quels */
+  .fiche-tableau th, .fiche-code-nom, .fiche-fil { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  /* La mise en page « téléphone » ne s'applique jamais sur papier */
+  .fiche-entete { flex-direction: row; }
+  .fiche-etape { grid-template-columns: 62mm 1fr; }
+  .fiche-connexions { font-size: 11pt; }
+}

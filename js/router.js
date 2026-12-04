@@ -1,7 +1,8 @@
 /* =====================================================================
    RoboLab — router.js
    Navigation par hash : #/accueil, #/niveaux, #/bases, #/projets,
-   #/projets/2 (filtre niveau), #/projet/<id>, #/materiel,
+   #/projets/2 (filtre niveau), #/projet/<id>, #/projet/<id>/fiche
+   (et /fiche-prof : fiches imprimables), #/materiel,
    #/materiel/<id>, #/parcours, #/credits, #/bases/<id>, #/programme.
    Chaque page est une fonction RL.pages.<nom>(racine, parametre).
    ===================================================================== */
@@ -23,7 +24,7 @@ RL.router = (function () {
     var morceaux = h.split("/").filter(Boolean).map(function (m) {
       try { return decodeURIComponent(m); } catch (e) { return m; }
     });
-    return { page: morceaux[0] || "accueil", param: morceaux[1] || null };
+    return { page: morceaux[0] || "accueil", param: morceaux[1] || null, sous: morceaux[2] || null };
   }
 
   /**
@@ -37,7 +38,8 @@ RL.router = (function () {
     var y = window.scrollY;
     racine.innerHTML = "";
     racine.classList.remove("apparition");
-    fn(racine, r.param);
+    document.body.classList.remove("vue-fiche");   // remis par la page « fiche imprimable »
+    fn(racine, r.param, r.sous);
     // petite animation d'entrée de page
     void racine.offsetWidth;
     racine.classList.add("apparition");
@@ -50,7 +52,7 @@ RL.router = (function () {
       if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
 
-    var cle = r.page + "/" + (r.param || "");
+    var cle = r.page + "/" + (r.param || "") + "/" + (r.sous || "");
     if (garderDefilement) window.scrollTo(0, y);
     else if (cle !== routeCourante) window.scrollTo(0, 0);
     routeCourante = cle;
