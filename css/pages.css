@@ -168,12 +168,14 @@ pre.bloc-code code { font-family: var(--police-code); white-space: pre; }
 .cablage { padding: 12px; background: #fff; }
 .cablage img { width: 100%; max-height: 560px; object-fit: contain; margin: 0 auto; }
 .broche-carte { background: var(--bleu-clair); color: var(--bleu-fonce); }
+.broche-texte { font-family: inherit; letter-spacing: normal; }
 
 .etapes { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
 .etape { display: grid; transition: border-color .2s, background .2s; border: 2px solid transparent; }
-@media (min-width: 700px) { .etape { grid-template-columns: 260px 1fr; } }
-.etape-image { background: var(--bleu-clair); }
-.etape-image img { width: 100%; height: 100%; object-fit: cover; max-height: 220px; }
+@media (min-width: 700px) { .etape { grid-template-columns: 320px 1fr; } }
+.etape-image { background: #f8fafc; display: flex; align-items: center; justify-content: center; }
+/* Photo ou illustration SVG : on montre toujours l'image entière */
+.etape-image img { width: 100%; height: auto; max-height: 280px; object-fit: contain; }
 .etape-titre { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
 .etape-titre h3 { margin: 0; }
 .etape-num {
@@ -299,3 +301,19 @@ pre.bloc-code code { font-family: var(--police-code); white-space: pre; }
 .seance-liens { display: flex; flex-wrap: wrap; gap: 8px; }
 .seance-liens a { text-decoration: none; }
 .seance-liens a:hover { filter: brightness(.95); text-decoration: underline; }
+
+/* ===================== Connexions : cartes sur téléphone ===================== */
+.connexions-cartes { list-style: none; padding: 0; margin: 0; display: none; gap: 10px; }
+.connexion-carte { display: flex; gap: 12px; align-items: stretch; padding: 12px; border-inline-start: 6px solid var(--fil); }
+.connexion-carte > .fil-couleur { display: none; }
+.connexion-corps { display: flex; flex-direction: column; gap: 8px; min-width: 0; flex: 1; }
+.connexion-composant { color: var(--bleu-nuit); }
+.connexion-liaison { display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap; }
+.connexion-champ { display: flex; flex-direction: column; gap: 2px; }
+.connexion-champ small { color: var(--texte-doux); font-weight: 700; font-size: .78rem; }
+.connexion-fleche { font-weight: 800; color: var(--texte-doux); padding-bottom: 4px; }
+.connexion-corps .etiquette { align-self: flex-start; }
+@media (max-width: 640px) {
+  .tableau-conteneur.tableau-connexions { display: none; }
+  .connexions-cartes { display: grid; }
+}

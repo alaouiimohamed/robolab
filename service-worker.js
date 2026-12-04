@@ -14,7 +14,7 @@
    3. Prism.js (CDN) et les polices Cairo et Nunito (Google Fonts).
    ===================================================================== */
 
-var VERSION = "robolab-v4";
+var VERSION = "robolab-v6";
 
 /* Fichiers de l'application (chemins relatifs au dossier du site) */
 var FICHIERS = [
@@ -82,7 +82,10 @@ function imagesDesDonnees() {
     (self.ROBOLAB_PROJETS || []).forEach(function (p) {
       var im = p.images || {};
       ["couverture", "cablage", "resultat"].forEach(function (k) { if (im[k]) liste.push(im[k]); });
-      (p.etapes || []).forEach(function (e) { if (e.image) liste.push(e.image); });
+      (p.etapes || []).forEach(function (e) {
+        if (e.image) liste.push(e.image);
+        if (e.illustration) liste.push(e.illustration);
+      });
     });
   } catch (e) { /* données illisibles : on garde seulement les fichiers de base */ }
   return liste.filter(function (v, i, a) { return a.indexOf(v) === i; });

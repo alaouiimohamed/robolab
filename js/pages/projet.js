@@ -56,11 +56,21 @@ RL.pages.projet = function (racine, id) {
   }).join("") + "</nav>";
 
   /* ================= Objectif + photo du résultat ================= */
+  // Sans photo resultat.jpg, on montre l'illustration de la dernière étape (montage terminé)
+  function imagesResultat() {
+    var et = p.etapes || [], der = et.length ? et[et.length - 1] : null;
+    return der && der.illustration ? [p.images.resultat, der.illustration] : p.images.resultat;
+  }
+  // Noms bilingues des connexions ; repli sur le nom d'origine (utilisé aussi par les SVG)
+  function nomComposant(c) { return c.nom ? tx(c.nom) : c.composant; }
+  // Broche décrite par des mots (patte, curseur…) : police du texte plutôt que police du code
+  function classeBroche(c) { return c.brocheNom && tx(c.brocheNom) !== c.brocheComposant ? " broche-texte" : ""; }
+  function nomBroche(c) { return c.brocheNom ? tx(c.brocheNom) : c.brocheComposant; }
   html += '<section class="section" id="sec-obj"><div class="grille grille-2 objectif-grille">' +
     '<div class="carte carte-pad"><div class="section-titre"><span class="icone">🎯</span><h2>' + esc(t("objectif")) + "</h2></div>" +
     "<p>" + esc(tx(p.objectif)) + "</p></div>" +
     '<figure class="carte resultat"><figcaption>📸 ' + esc(t("resultatAttendu")) + "</figcaption>" +
-    ui.img(p.images.resultat, t("resultatAttendu")) + "</figure>" +
+    ui.img(imagesResultat(), t("resultatAttendu")) + "</figure>" +
     "</div></section>";
 
   /* ================= Matériel ================= */
@@ -70,24 +80,39 @@ RL.pages.projet = function (racine, id) {
   html += '<section class="section" id="sec-cab"><div class="section-titre"><span class="icone">🔌</span><h2>' + esc(t("cablage")) + "</h2></div>" +
     '<div class="carte cablage" dir="ltr">' + ui.img(p.images.cablage, t("cablage")) + "</div>" +
     "<h3 class=\"sous-titre\">" + esc(t("connexions")) + "</h3>" +
-    '<div class="tableau-conteneur" dir="ltr"><table class="tableau"><thead><tr>' +
+    '<div class="tableau-conteneur tableau-connexions"><table class="tableau"><thead><tr>' +
     "<th>" + esc(t("fil")) + "</th><th>" + esc(t("composant")) + "</th><th>" + esc(t("brocheComposant")) + "</th>" +
     "<th>" + esc(t("via")) + "</th><th>" + esc(t("brocheCarte")) + "</th></tr></thead><tbody>" +
     (p.connexions || []).map(function (c) {
       return "<tr>" +
         '<td><span class="fil-couleur" style="background:' + esc(c.couleur) + '"></span></td>' +
-        "<td>" + esc(c.composant) + "</td>" +
-        '<td><span class="broche">' + esc(c.brocheComposant) + "</span></td>" +
-        "<td>" + (c.via ? '<span class="etiquette etiquette-orange">' + esc(tx(c.via)) + "</span>" : '<span class="texte-doux">— ' + esc(t("direct")) + "</span>") + "</td>" +
-        '<td><span class="broche broche-carte">' + esc(c.brocheCarte) + "</span></td></tr>";
-    }).join("") + "</tbody></table></div></section>";
+        "<td dir=\"auto\">" + esc(nomComposant(c)) + "</td>" +
+        '<td><span class="broche' + classeBroche(c) + '" dir="auto">' + esc(nomBroche(c)) + "</span></td>" +
+        "<td>" + (c.via ? '<span class="etiquette etiquette-orange" dir="auto">' + esc(tx(c.via)) + "</span>" : '<span class="texte-doux">— ' + esc(t("direct")) + "</span>") + "</td>" +
+        '<td><span class="broche broche-carte" dir="ltr">' + esc(c.brocheCarte) + "</span></td></tr>";
+    }).join("") + "</tbody></table></div>" +
+    // Version téléphone : une carte par fil (le tableau est masqué en CSS sur petit écran)
+    '<ul class="connexions-cartes">' + (p.connexions || []).map(function (c) {
+      return '<li class="carte connexion-carte" style="--fil:' + esc(c.couleur) + '">' +
+        '<span class="fil-couleur" style="background:' + esc(c.couleur) + '" aria-hidden="true"></span>' +
+        '<div class="connexion-corps">' +
+        '<strong class="connexion-composant">' + esc(nomComposant(c)) + "</strong>" +
+        '<div class="connexion-liaison">' +
+        '<span class="connexion-champ"><small>' + esc(t("brocheComposant")) + '</small><span class="broche' + classeBroche(c) + '" dir="auto">' + esc(nomBroche(c)) + "</span></span>" +
+        '<span class="connexion-fleche" aria-hidden="true">' + (RL.lang === "ar" ? "←" : "→") + "</span>" +
+        '<span class="connexion-champ"><small>' + esc(t("brocheCarte")) + '</small><span class="broche broche-carte" dir="ltr">' + esc(c.brocheCarte) + "</span></span>" +
+        "</div>" +
+        (c.via ? '<span class="etiquette etiquette-orange">' + esc(t("via")) + (RL.lang === "ar" ? " " : " : ") + esc(tx(c.via)) + "</span>" : "") +
+        "</div></li>";
+    }).join("") + "</ul></section>";
 
   /* ================= Étapes ================= */
   html += '<section class="section" id="sec-eta"><div class="section-titre"><span class="icone">📋</span><h2>' + esc(t("etapes")) + "</h2></div>" +
     '<ol class="etapes">' + (p.etapes || []).map(function (e, i) {
       var faite = s.etapeFaite(p.id, i);
       return '<li class="carte etape' + (faite ? " faite" : "") + '" data-etape="' + i + '">' +
-        '<div class="etape-image">' + ui.img(e.image, tx(e.titre)) + "</div>" +
+        // Photo .jpg si elle existe, sinon l'illustration SVG « montage progressif » de l'étape
+        '<div class="etape-image">' + ui.img(e.illustration ? [e.image, e.illustration] : e.image, tx(e.titre)) + "</div>" +
         '<div class="carte-pad etape-texte">' +
         '<div class="etape-titre"><span class="etape-num">' + (i + 1) + "</span><h3>" + esc(tx(e.titre)) + "</h3></div>" +
         "<p>" + esc(tx(e.texte)) + "</p>" +

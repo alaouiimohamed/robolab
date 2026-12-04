@@ -46,7 +46,15 @@ window.ROBOLAB_PROJETS = [
     "connexions": [
       {
         "composant": "LED",
+        "nom": {
+          "fr": "LED",
+          "ar": "المصباح"
+        },
         "brocheComposant": "Anode (+)",
+        "brocheNom": {
+          "fr": "Anode (+)",
+          "ar": "المصعد (+)"
+        },
         "brocheCarte": "D13",
         "couleur": "#f97316",
         "via": {
@@ -56,7 +64,15 @@ window.ROBOLAB_PROJETS = [
       },
       {
         "composant": "LED",
+        "nom": {
+          "fr": "LED",
+          "ar": "المصباح"
+        },
         "brocheComposant": "Cathode (-)",
+        "brocheNom": {
+          "fr": "Cathode (-)",
+          "ar": "المهبط (-)"
+        },
         "brocheCarte": "GND",
         "couleur": "#334155",
         "via": null
@@ -72,7 +88,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Plante la LED dans la breadboard. Repère bien la patte longue (+) et la patte courte (-).",
           "ar": "اغرس المصباح في لوحة التجارب. ميّز جيدا الرِّجل الطويلة (+) والرِّجل القصيرة (-)."
         },
-        "image": "assets/images/projets/led-clignotante/etape-1.jpg"
+        "image": "assets/images/projets/led-clignotante/etape-1.jpg",
+        "illustration": "assets/images/projets/led-clignotante/etape-1.svg"
       },
       {
         "titre": {
@@ -83,7 +100,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Place la résistance de 220 Ω dans la même colonne que la patte longue de la LED.",
           "ar": "ضع المقاومة 220 أوم في نفس العمود الذي توجد فيه الرِّجل الطويلة للمصباح."
         },
-        "image": "assets/images/projets/led-clignotante/etape-2.jpg"
+        "image": "assets/images/projets/led-clignotante/etape-2.jpg",
+        "illustration": "assets/images/projets/led-clignotante/etape-2.svg"
       },
       {
         "titre": {
@@ -94,7 +112,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Relie l'autre extrémité de la résistance à la broche 13 et la patte courte de la LED au GND.",
           "ar": "اربط الطرف الآخر للمقاومة بالمنفذ 13، والرِّجل القصيرة للمصباح بـ GND."
         },
-        "image": "assets/images/projets/led-clignotante/etape-3.jpg"
+        "image": "assets/images/projets/led-clignotante/etape-3.jpg",
+        "illustration": "assets/images/projets/led-clignotante/etape-3.svg"
       },
       {
         "titre": {
@@ -105,7 +124,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Ouvre l'IDE Arduino et copie le code ci-dessous.",
           "ar": "افتح برنامج Arduino IDE وانسخ الشفرة أسفله."
         },
-        "image": "assets/images/projets/led-clignotante/etape-4.jpg"
+        "image": "assets/images/projets/led-clignotante/etape-4.jpg",
+        "illustration": "assets/images/projets/led-clignotante/etape-4.svg"
       },
       {
         "titre": {
@@ -116,7 +136,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Choisis la carte et le port, clique sur → puis observe la LED clignoter.",
           "ar": "اختر البطاقة والمنفذ، اضغط على → ثم لاحظ المصباح وهو يومض."
         },
-        "image": "assets/images/projets/led-clignotante/etape-5.jpg"
+        "image": "assets/images/projets/led-clignotante/etape-5.jpg",
+        "illustration": "assets/images/projets/led-clignotante/etape-5.svg"
       }
     ],
     "bibliotheques": [],
@@ -349,7 +370,15 @@ window.ROBOLAB_PROJETS = [
     "connexions": [
       {
         "composant": "LED rouge",
+        "nom": {
+          "fr": "LED rouge",
+          "ar": "المصباح الأحمر"
+        },
         "brocheComposant": "Anode (+)",
+        "brocheNom": {
+          "fr": "Anode (+)",
+          "ar": "المصعد (+)"
+        },
         "brocheCarte": "D10",
         "couleur": "#e11d48",
         "via": {
@@ -359,7 +388,15 @@ window.ROBOLAB_PROJETS = [
       },
       {
         "composant": "LED orange",
+        "nom": {
+          "fr": "LED orange",
+          "ar": "المصباح البرتقالي"
+        },
         "brocheComposant": "Anode (+)",
+        "brocheNom": {
+          "fr": "Anode (+)",
+          "ar": "المصعد (+)"
+        },
         "brocheCarte": "D9",
         "couleur": "#f97316",
         "via": {
@@ -369,7 +406,15 @@ window.ROBOLAB_PROJETS = [
       },
       {
         "composant": "LED verte",
+        "nom": {
+          "fr": "LED verte",
+          "ar": "المصباح الأخضر"
+        },
         "brocheComposant": "Anode (+)",
+        "brocheNom": {
+          "fr": "Anode (+)",
+          "ar": "المصعد (+)"
+        },
         "brocheCarte": "D8",
         "couleur": "#16a34a",
         "via": {
@@ -379,7 +424,15 @@ window.ROBOLAB_PROJETS = [
       },
       {
         "composant": "3 LED",
+        "nom": {
+          "fr": "3 LED",
+          "ar": "المصابيح الثلاثة"
+        },
         "brocheComposant": "Cathodes (-)",
+        "brocheNom": {
+          "fr": "Cathodes (-)",
+          "ar": "المهابط (-)"
+        },
         "brocheCarte": "GND",
         "couleur": "#334155",
         "via": null
@@ -395,7 +448,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Place la LED rouge en haut, l'orange au milieu et la verte en bas, comme un vrai feu.",
           "ar": "ضع المصباح الأحمر في الأعلى، والبرتقالي في الوسط، والأخضر في الأسفل، مثل إشارة حقيقية."
         },
-        "image": "assets/images/projets/feu-circulation/etape-1.jpg"
+        "image": "assets/images/projets/feu-circulation/etape-1.jpg",
+        "illustration": "assets/images/projets/feu-circulation/etape-1.svg"
       },
       {
         "titre": {
@@ -406,7 +460,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Une résistance de 220 Ω pour chaque LED, côté patte longue.",
           "ar": "مقاومة 220 أوم لكل مصباح، من جهة الرِّجل الطويلة."
         },
-        "image": "assets/images/projets/feu-circulation/etape-2.jpg"
+        "image": "assets/images/projets/feu-circulation/etape-2.jpg",
+        "illustration": "assets/images/projets/feu-circulation/etape-2.svg"
       },
       {
         "titre": {
@@ -417,7 +472,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Relie toutes les pattes courtes à la ligne - de la breadboard, puis cette ligne au GND de l'Arduino.",
           "ar": "اربط جميع الأرجل القصيرة بالخط - في لوحة التجارب، ثم اربط هذا الخط بـ GND في الأردوينو."
         },
-        "image": "assets/images/projets/feu-circulation/etape-3.jpg"
+        "image": "assets/images/projets/feu-circulation/etape-3.jpg",
+        "illustration": "assets/images/projets/feu-circulation/etape-3.svg"
       },
       {
         "titre": {
@@ -428,7 +484,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Rouge sur la broche 10, orange sur la broche 9, verte sur la broche 8.",
           "ar": "الأحمر بالمنفذ 10، البرتقالي بالمنفذ 9، الأخضر بالمنفذ 8."
         },
-        "image": "assets/images/projets/feu-circulation/etape-4.jpg"
+        "image": "assets/images/projets/feu-circulation/etape-4.jpg",
+        "illustration": "assets/images/projets/feu-circulation/etape-4.svg"
       },
       {
         "titre": {
@@ -439,7 +496,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Téléverse le code et vérifie l'ordre des couleurs.",
           "ar": "ارفع الشفرة وتحقق من ترتيب الألوان."
         },
-        "image": "assets/images/projets/feu-circulation/etape-5.jpg"
+        "image": "assets/images/projets/feu-circulation/etape-5.jpg",
+        "illustration": "assets/images/projets/feu-circulation/etape-5.svg"
       }
     ],
     "bibliotheques": [],
@@ -623,7 +681,15 @@ window.ROBOLAB_PROJETS = [
     "connexions": [
       {
         "composant": "LED 1",
+        "nom": {
+          "fr": "LED 1",
+          "ar": "المصباح 1"
+        },
         "brocheComposant": "Anode (+)",
+        "brocheNom": {
+          "fr": "Anode (+)",
+          "ar": "المصعد (+)"
+        },
         "brocheCarte": "D2",
         "couleur": "#2563eb",
         "via": {
@@ -633,7 +699,15 @@ window.ROBOLAB_PROJETS = [
       },
       {
         "composant": "LED 2",
+        "nom": {
+          "fr": "LED 2",
+          "ar": "المصباح 2"
+        },
         "brocheComposant": "Anode (+)",
+        "brocheNom": {
+          "fr": "Anode (+)",
+          "ar": "المصعد (+)"
+        },
         "brocheCarte": "D3",
         "couleur": "#16a34a",
         "via": {
@@ -643,7 +717,15 @@ window.ROBOLAB_PROJETS = [
       },
       {
         "composant": "LED 3",
+        "nom": {
+          "fr": "LED 3",
+          "ar": "المصباح 3"
+        },
         "brocheComposant": "Anode (+)",
+        "brocheNom": {
+          "fr": "Anode (+)",
+          "ar": "المصعد (+)"
+        },
         "brocheCarte": "D4",
         "couleur": "#f97316",
         "via": {
@@ -653,7 +735,15 @@ window.ROBOLAB_PROJETS = [
       },
       {
         "composant": "LED 4",
+        "nom": {
+          "fr": "LED 4",
+          "ar": "المصباح 4"
+        },
         "brocheComposant": "Anode (+)",
+        "brocheNom": {
+          "fr": "Anode (+)",
+          "ar": "المصعد (+)"
+        },
         "brocheCarte": "D5",
         "couleur": "#eab308",
         "via": {
@@ -663,7 +753,15 @@ window.ROBOLAB_PROJETS = [
       },
       {
         "composant": "LED 5",
+        "nom": {
+          "fr": "LED 5",
+          "ar": "المصباح 5"
+        },
         "brocheComposant": "Anode (+)",
+        "brocheNom": {
+          "fr": "Anode (+)",
+          "ar": "المصعد (+)"
+        },
         "brocheCarte": "D6",
         "couleur": "#9333ea",
         "via": {
@@ -673,7 +771,15 @@ window.ROBOLAB_PROJETS = [
       },
       {
         "composant": "5 LED",
+        "nom": {
+          "fr": "5 LED",
+          "ar": "المصابيح الخمسة"
+        },
         "brocheComposant": "Cathodes (-)",
+        "brocheNom": {
+          "fr": "Cathodes (-)",
+          "ar": "المهابط (-)"
+        },
         "brocheCarte": "GND",
         "couleur": "#334155",
         "via": null
@@ -689,7 +795,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Plante les 5 LED côte à côte sur la breadboard, patte longue (+) toujours du même côté.",
           "ar": "اغرس المصابيح الخمسة جنبا إلى جنب في لوحة التجارب، والرِّجل الطويلة (+) دائما في نفس الجهة."
         },
-        "image": "assets/images/projets/chenillard-led/etape-1.jpg"
+        "image": "assets/images/projets/chenillard-led/etape-1.jpg",
+        "illustration": "assets/images/projets/chenillard-led/etape-1.svg"
       },
       {
         "titre": {
@@ -700,7 +807,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Relie chaque patte longue à une broche (D2 à D6) en passant par une résistance de 220 Ω.",
           "ar": "اربط كل رِجل طويلة بمنفذ (من D2 إلى D6) مرورا بمقاومة 220 أوم."
         },
-        "image": "assets/images/projets/chenillard-led/etape-2.jpg"
+        "image": "assets/images/projets/chenillard-led/etape-2.jpg",
+        "illustration": "assets/images/projets/chenillard-led/etape-2.svg"
       },
       {
         "titre": {
@@ -711,7 +819,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Relie toutes les pattes courtes à la ligne - de la breadboard, puis cette ligne au GND de l'Arduino.",
           "ar": "اربط كل الأرجل القصيرة بالخط - في لوحة التجارب، ثم اربط هذا الخط بـ GND في الأردوينو."
         },
-        "image": "assets/images/projets/chenillard-led/etape-3.jpg"
+        "image": "assets/images/projets/chenillard-led/etape-3.jpg",
+        "illustration": "assets/images/projets/chenillard-led/etape-3.svg"
       },
       {
         "titre": {
@@ -722,7 +831,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Copie le code, téléverse-le et regarde la lumière aller puis revenir.",
           "ar": "انسخ الشفرة وارفعها، ثم لاحظ الضوء وهو يذهب ثم يعود."
         },
-        "image": "assets/images/projets/chenillard-led/etape-4.jpg"
+        "image": "assets/images/projets/chenillard-led/etape-4.jpg",
+        "illustration": "assets/images/projets/chenillard-led/etape-4.svg"
       },
       {
         "titre": {
@@ -733,7 +843,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Modifie la valeur de PAUSE (50, puis 300) et observe la différence.",
           "ar": "غيّر قيمة PAUSE (50 ثم 300) ولاحظ الفرق."
         },
-        "image": "assets/images/projets/chenillard-led/etape-5.jpg"
+        "image": "assets/images/projets/chenillard-led/etape-5.jpg",
+        "illustration": "assets/images/projets/chenillard-led/etape-5.svg"
       }
     ],
     "bibliotheques": [],
@@ -931,21 +1042,45 @@ window.ROBOLAB_PROJETS = [
     "connexions": [
       {
         "composant": "Bouton",
+        "nom": {
+          "fr": "Bouton",
+          "ar": "الزر"
+        },
         "brocheComposant": "Patte 1",
+        "brocheNom": {
+          "fr": "Patte 1",
+          "ar": "الرِّجل 1"
+        },
         "brocheCarte": "D2",
         "couleur": "#2563eb",
         "via": null
       },
       {
         "composant": "Bouton",
+        "nom": {
+          "fr": "Bouton",
+          "ar": "الزر"
+        },
         "brocheComposant": "Patte 2",
+        "brocheNom": {
+          "fr": "Patte 2",
+          "ar": "الرِّجل 2"
+        },
         "brocheCarte": "GND",
         "couleur": "#334155",
         "via": null
       },
       {
         "composant": "LED",
+        "nom": {
+          "fr": "LED",
+          "ar": "المصباح"
+        },
         "brocheComposant": "Anode (+)",
+        "brocheNom": {
+          "fr": "Anode (+)",
+          "ar": "المصعد (+)"
+        },
         "brocheCarte": "D8",
         "couleur": "#16a34a",
         "via": {
@@ -955,7 +1090,15 @@ window.ROBOLAB_PROJETS = [
       },
       {
         "composant": "LED",
+        "nom": {
+          "fr": "LED",
+          "ar": "المصباح"
+        },
         "brocheComposant": "Cathode (-)",
+        "brocheNom": {
+          "fr": "Cathode (-)",
+          "ar": "المهبط (-)"
+        },
         "brocheCarte": "GND",
         "couleur": "#334155",
         "via": null
@@ -971,7 +1114,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Pose le bouton à cheval sur la rainure du milieu de la breadboard.",
           "ar": "ضع الزر فوق الشق الأوسط للوحة التجارب، بحيث تكون أرجله على الجانبين."
         },
-        "image": "assets/images/projets/bouton-interrupteur/etape-1.jpg"
+        "image": "assets/images/projets/bouton-interrupteur/etape-1.jpg",
+        "illustration": "assets/images/projets/bouton-interrupteur/etape-1.svg"
       },
       {
         "titre": {
@@ -982,7 +1126,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Relie une patte du bouton à D2 et la patte opposée (en diagonale) au GND. Pas besoin de résistance : on utilise celle de l'Arduino.",
           "ar": "اربط رِجلا من الزر بالمنفذ D2 والرِّجل المقابلة لها (قطريا) بـ GND. لا حاجة إلى مقاومة: نستعمل المقاومة الداخلية للأردوينو."
         },
-        "image": "assets/images/projets/bouton-interrupteur/etape-2.jpg"
+        "image": "assets/images/projets/bouton-interrupteur/etape-2.jpg",
+        "illustration": "assets/images/projets/bouton-interrupteur/etape-2.svg"
       },
       {
         "titre": {
@@ -993,7 +1138,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Patte longue vers D8 à travers une résistance de 220 Ω, patte courte au GND.",
           "ar": "الرِّجل الطويلة نحو D8 عبر مقاومة 220 أوم، والرِّجل القصيرة بـ GND."
         },
-        "image": "assets/images/projets/bouton-interrupteur/etape-3.jpg"
+        "image": "assets/images/projets/bouton-interrupteur/etape-3.jpg",
+        "illustration": "assets/images/projets/bouton-interrupteur/etape-3.svg"
       },
       {
         "titre": {
@@ -1004,7 +1150,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Appuie une fois : la LED s'allume. Appuie encore : elle s'éteint.",
           "ar": "اضغط مرة: يضيء المصباح. اضغط مرة أخرى: ينطفئ."
         },
-        "image": "assets/images/projets/bouton-interrupteur/etape-4.jpg"
+        "image": "assets/images/projets/bouton-interrupteur/etape-4.jpg",
+        "illustration": "assets/images/projets/bouton-interrupteur/etape-4.svg"
       },
       {
         "titre": {
@@ -1015,7 +1162,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Mets delay(50) en commentaire et appuie plusieurs fois : la LED se trompe parfois. C'est le rebond du bouton.",
           "ar": "ضع delay(50) في تعليق واضغط عدة مرات: المصباح يخطئ أحيانا. هذا هو ارتداد الزر."
         },
-        "image": "assets/images/projets/bouton-interrupteur/etape-5.jpg"
+        "image": "assets/images/projets/bouton-interrupteur/etape-5.jpg",
+        "illustration": "assets/images/projets/bouton-interrupteur/etape-5.svg"
       }
     ],
     "bibliotheques": [],
@@ -1245,28 +1393,60 @@ window.ROBOLAB_PROJETS = [
     "connexions": [
       {
         "composant": "Potentiomètre",
+        "nom": {
+          "fr": "Potentiomètre",
+          "ar": "مقياس الجهد"
+        },
         "brocheComposant": "Patte gauche",
+        "brocheNom": {
+          "fr": "Patte gauche",
+          "ar": "الرِّجل اليسرى"
+        },
         "brocheCarte": "5V",
         "couleur": "#e11d48",
         "via": null
       },
       {
         "composant": "Potentiomètre",
+        "nom": {
+          "fr": "Potentiomètre",
+          "ar": "مقياس الجهد"
+        },
         "brocheComposant": "Curseur (milieu)",
+        "brocheNom": {
+          "fr": "Curseur (milieu)",
+          "ar": "المنزلق (الوسط)"
+        },
         "brocheCarte": "A0",
         "couleur": "#2563eb",
         "via": null
       },
       {
         "composant": "Potentiomètre",
+        "nom": {
+          "fr": "Potentiomètre",
+          "ar": "مقياس الجهد"
+        },
         "brocheComposant": "Patte droite",
+        "brocheNom": {
+          "fr": "Patte droite",
+          "ar": "الرِّجل اليمنى"
+        },
         "brocheCarte": "GND",
         "couleur": "#334155",
         "via": null
       },
       {
         "composant": "LED",
+        "nom": {
+          "fr": "LED",
+          "ar": "المصباح"
+        },
         "brocheComposant": "Anode (+)",
+        "brocheNom": {
+          "fr": "Anode (+)",
+          "ar": "المصعد (+)"
+        },
         "brocheCarte": "D9",
         "couleur": "#16a34a",
         "via": {
@@ -1276,7 +1456,15 @@ window.ROBOLAB_PROJETS = [
       },
       {
         "composant": "LED",
+        "nom": {
+          "fr": "LED",
+          "ar": "المصباح"
+        },
         "brocheComposant": "Cathode (-)",
+        "brocheNom": {
+          "fr": "Cathode (-)",
+          "ar": "المهبط (-)"
+        },
         "brocheCarte": "GND",
         "couleur": "#334155",
         "via": null
@@ -1292,7 +1480,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Patte de gauche au 5V, patte de droite au GND et patte du milieu (le curseur) sur A0.",
           "ar": "الرِّجل اليسرى بـ 5V، والرِّجل اليمنى بـ GND، والرِّجل الوسطى (المنزلق) بالمنفذ A0."
         },
-        "image": "assets/images/projets/variateur-potentiometre/etape-1.jpg"
+        "image": "assets/images/projets/variateur-potentiometre/etape-1.jpg",
+        "illustration": "assets/images/projets/variateur-potentiometre/etape-1.svg"
       },
       {
         "titre": {
@@ -1303,7 +1492,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Patte longue sur D9 à travers une résistance de 220 Ω : la broche 9 porte le signe ~, elle sait faire de la PWM.",
           "ar": "الرِّجل الطويلة بالمنفذ D9 عبر مقاومة 220 أوم: المنفذ 9 يحمل العلامة ~، أي أنه يدعم PWM."
         },
-        "image": "assets/images/projets/variateur-potentiometre/etape-2.jpg"
+        "image": "assets/images/projets/variateur-potentiometre/etape-2.jpg",
+        "illustration": "assets/images/projets/variateur-potentiometre/etape-2.svg"
       },
       {
         "titre": {
@@ -1314,7 +1504,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Téléverse le programme et ouvre le moniteur série à 9600 bauds.",
           "ar": "ارفع البرنامج وافتح الشاشة التسلسلية بسرعة 9600."
         },
-        "image": "assets/images/projets/variateur-potentiometre/etape-3.jpg"
+        "image": "assets/images/projets/variateur-potentiometre/etape-3.jpg",
+        "illustration": "assets/images/projets/variateur-potentiometre/etape-3.svg"
       },
       {
         "titre": {
@@ -1325,7 +1516,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Tourne le potentiomètre : la valeur lue va de 0 à 1023 et la luminosité de 0 à 255.",
           "ar": "أدر مقياس الجهد: القيمة المقروءة تتغير من 0 إلى 1023، والإضاءة من 0 إلى 255."
         },
-        "image": "assets/images/projets/variateur-potentiometre/etape-4.jpg"
+        "image": "assets/images/projets/variateur-potentiometre/etape-4.jpg",
+        "illustration": "assets/images/projets/variateur-potentiometre/etape-4.svg"
       },
       {
         "titre": {
@@ -1336,7 +1528,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Déplace la LED sur D8 (et change le code) : elle ne fait plus qu'allumé ou éteint. La PWM ne marche que sur les broches ~.",
           "ar": "انقل المصباح إلى D8 (وغيّر الشفرة): لم يعد إلا مشتعلا أو مطفأ. PWM لا يعمل إلا على المنافذ ~."
         },
-        "image": "assets/images/projets/variateur-potentiometre/etape-5.jpg"
+        "image": "assets/images/projets/variateur-potentiometre/etape-5.jpg",
+        "illustration": "assets/images/projets/variateur-potentiometre/etape-5.svg"
       }
     ],
     "bibliotheques": [],
@@ -1562,49 +1755,105 @@ window.ROBOLAB_PROJETS = [
     "connexions": [
       {
         "composant": "Bouton Do",
+        "nom": {
+          "fr": "Bouton Do",
+          "ar": "زر دو"
+        },
         "brocheComposant": "Patte 1",
+        "brocheNom": {
+          "fr": "Patte 1",
+          "ar": "الرِّجل 1"
+        },
         "brocheCarte": "D2",
         "couleur": "#2563eb",
         "via": null
       },
       {
         "composant": "Bouton Ré",
+        "nom": {
+          "fr": "Bouton Ré",
+          "ar": "زر ري"
+        },
         "brocheComposant": "Patte 1",
+        "brocheNom": {
+          "fr": "Patte 1",
+          "ar": "الرِّجل 1"
+        },
         "brocheCarte": "D3",
         "couleur": "#16a34a",
         "via": null
       },
       {
         "composant": "Bouton Mi",
+        "nom": {
+          "fr": "Bouton Mi",
+          "ar": "زر مي"
+        },
         "brocheComposant": "Patte 1",
+        "brocheNom": {
+          "fr": "Patte 1",
+          "ar": "الرِّجل 1"
+        },
         "brocheCarte": "D4",
         "couleur": "#f97316",
         "via": null
       },
       {
         "composant": "Bouton Fa",
+        "nom": {
+          "fr": "Bouton Fa",
+          "ar": "زر فا"
+        },
         "brocheComposant": "Patte 1",
+        "brocheNom": {
+          "fr": "Patte 1",
+          "ar": "الرِّجل 1"
+        },
         "brocheCarte": "D5",
         "couleur": "#eab308",
         "via": null
       },
       {
         "composant": "4 boutons",
+        "nom": {
+          "fr": "4 boutons",
+          "ar": "الأزرار الأربعة"
+        },
         "brocheComposant": "Patte 2",
+        "brocheNom": {
+          "fr": "Patte 2",
+          "ar": "الرِّجل 2"
+        },
         "brocheCarte": "GND",
         "couleur": "#334155",
         "via": null
       },
       {
         "composant": "Buzzer passif",
+        "nom": {
+          "fr": "Buzzer passif",
+          "ar": "الطنان الخامل"
+        },
         "brocheComposant": "+",
+        "brocheNom": {
+          "fr": "+",
+          "ar": "+"
+        },
         "brocheCarte": "D8",
         "couleur": "#9333ea",
         "via": null
       },
       {
         "composant": "Buzzer passif",
+        "nom": {
+          "fr": "Buzzer passif",
+          "ar": "الطنان الخامل"
+        },
         "brocheComposant": "-",
+        "brocheNom": {
+          "fr": "-",
+          "ar": "-"
+        },
         "brocheCarte": "GND",
         "couleur": "#334155",
         "via": null
@@ -1620,7 +1869,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Il faut un buzzer passif. Test : branche-le sur 5V et GND. S'il bipe tout seul, il est actif et ne jouera qu'une seule note.",
           "ar": "يلزم طنان خامل. اختبار: اربطه بـ 5V و GND. إذا صفر وحده فهو نشيط ولن يعزف إلا نغمة واحدة."
         },
-        "image": "assets/images/projets/piano-boutons/etape-1.jpg"
+        "image": "assets/images/projets/piano-boutons/etape-1.jpg",
+        "illustration": "assets/images/projets/piano-boutons/etape-1.svg"
       },
       {
         "titre": {
@@ -1631,7 +1881,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Pose les boutons à cheval sur la rainure du milieu, bien espacés comme les touches d'un clavier.",
           "ar": "ضع الأزرار فوق الشق الأوسط، متباعدة جيدا مثل مفاتيح لوحة البيانو."
         },
-        "image": "assets/images/projets/piano-boutons/etape-2.jpg"
+        "image": "assets/images/projets/piano-boutons/etape-2.jpg",
+        "illustration": "assets/images/projets/piano-boutons/etape-2.svg"
       },
       {
         "titre": {
@@ -1642,7 +1893,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Une patte de chaque bouton va sur D2, D3, D4 et D5. La patte opposée va sur la ligne - reliée au GND.",
           "ar": "رِجل من كل زر تذهب إلى D2 و D3 و D4 و D5. والرِّجل المقابلة تذهب إلى الخط - المربوط بـ GND."
         },
-        "image": "assets/images/projets/piano-boutons/etape-3.jpg"
+        "image": "assets/images/projets/piano-boutons/etape-3.jpg",
+        "illustration": "assets/images/projets/piano-boutons/etape-3.svg"
       },
       {
         "titre": {
@@ -1653,7 +1905,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Patte + (longue) sur D8, patte - au GND.",
           "ar": "الرِّجل + (الطويلة) بالمنفذ D8، والرِّجل - بـ GND."
         },
-        "image": "assets/images/projets/piano-boutons/etape-4.jpg"
+        "image": "assets/images/projets/piano-boutons/etape-4.jpg",
+        "illustration": "assets/images/projets/piano-boutons/etape-4.svg"
       },
       {
         "titre": {
@@ -1664,7 +1917,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Téléverse le code et joue la gamme Do, Ré, Mi, Fa. Essaie de jouer une comptine.",
           "ar": "ارفع الشفرة واعزف السلم دو، ري، مي، فا. حاول عزف أنشودة قصيرة."
         },
-        "image": "assets/images/projets/piano-boutons/etape-5.jpg"
+        "image": "assets/images/projets/piano-boutons/etape-5.jpg",
+        "illustration": "assets/images/projets/piano-boutons/etape-5.svg"
       }
     ],
     "bibliotheques": [],
@@ -1886,14 +2140,30 @@ window.ROBOLAB_PROJETS = [
     "connexions": [
       {
         "composant": "Buzzer passif",
+        "nom": {
+          "fr": "Buzzer passif",
+          "ar": "الطنان الخامل"
+        },
         "brocheComposant": "+",
+        "brocheNom": {
+          "fr": "+",
+          "ar": "+"
+        },
         "brocheCarte": "D8",
         "couleur": "#9333ea",
         "via": null
       },
       {
         "composant": "Buzzer passif",
+        "nom": {
+          "fr": "Buzzer passif",
+          "ar": "الطنان الخامل"
+        },
         "brocheComposant": "-",
+        "brocheNom": {
+          "fr": "-",
+          "ar": "-"
+        },
         "brocheCarte": "GND",
         "couleur": "#334155",
         "via": null
@@ -1909,7 +2179,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Il faut un buzzer passif. Branche-le sur 5V et GND : s'il bipe tout seul, il est actif et ne pourra pas jouer de mélodie.",
           "ar": "يلزم طنان خامل. اربطه بـ 5V و GND: إذا صفر وحده فهو نشيط ولن يستطيع عزف لحن."
         },
-        "image": "assets/images/projets/melodie-buzzer/etape-1.jpg"
+        "image": "assets/images/projets/melodie-buzzer/etape-1.jpg",
+        "illustration": "assets/images/projets/melodie-buzzer/etape-1.svg"
       },
       {
         "titre": {
@@ -1920,7 +2191,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Patte + (la plus longue) sur D8, patte - au GND.",
           "ar": "الرِّجل + (الأطول) بالمنفذ D8، والرِّجل - بـ GND."
         },
-        "image": "assets/images/projets/melodie-buzzer/etape-2.jpg"
+        "image": "assets/images/projets/melodie-buzzer/etape-2.jpg",
+        "illustration": "assets/images/projets/melodie-buzzer/etape-2.svg"
       },
       {
         "titre": {
@@ -1931,7 +2203,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Téléverse le code : le début de « Frère Jacques » se joue, puis recommence après 2 secondes.",
           "ar": "ارفع الشفرة: تُعزف بداية الأنشودة الشهيرة « الأخ جاك »، ثم تعود بعد ثانيتين."
         },
-        "image": "assets/images/projets/melodie-buzzer/etape-3.jpg"
+        "image": "assets/images/projets/melodie-buzzer/etape-3.jpg",
+        "illustration": "assets/images/projets/melodie-buzzer/etape-3.svg"
       },
       {
         "titre": {
@@ -1942,7 +2215,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Modifie TEMPO (200 puis 600) : toute la mélodie va plus vite ou plus lentement.",
           "ar": "غيّر قيمة TEMPO (200 ثم 600): يصبح اللحن كله أسرع أو أبطأ."
         },
-        "image": "assets/images/projets/melodie-buzzer/etape-4.jpg"
+        "image": "assets/images/projets/melodie-buzzer/etape-4.jpg",
+        "illustration": "assets/images/projets/melodie-buzzer/etape-4.svg"
       },
       {
         "titre": {
@@ -1953,7 +2227,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Remplace les deux tableaux par ta propre mélodie. Garde le même nombre de cases dans MELODIE et DUREES.",
           "ar": "عوّض الجدولين بلحنك الخاص. احتفظ بنفس عدد الخانات في MELODIE و DUREES."
         },
-        "image": "assets/images/projets/melodie-buzzer/etape-5.jpg"
+        "image": "assets/images/projets/melodie-buzzer/etape-5.jpg",
+        "illustration": "assets/images/projets/melodie-buzzer/etape-5.svg"
       }
     ],
     "bibliotheques": [],
@@ -2187,28 +2462,60 @@ window.ROBOLAB_PROJETS = [
     "connexions": [
       {
         "composant": "Bouton joueur 1",
+        "nom": {
+          "fr": "Bouton joueur 1",
+          "ar": "زر اللاعب 1"
+        },
         "brocheComposant": "Patte 1",
+        "brocheNom": {
+          "fr": "Patte 1",
+          "ar": "الرِّجل 1"
+        },
         "brocheCarte": "D2",
         "couleur": "#2563eb",
         "via": null
       },
       {
         "composant": "Bouton joueur 2",
+        "nom": {
+          "fr": "Bouton joueur 2",
+          "ar": "زر اللاعب 2"
+        },
         "brocheComposant": "Patte 1",
+        "brocheNom": {
+          "fr": "Patte 1",
+          "ar": "الرِّجل 1"
+        },
         "brocheCarte": "D3",
         "couleur": "#f97316",
         "via": null
       },
       {
         "composant": "2 boutons",
+        "nom": {
+          "fr": "2 boutons",
+          "ar": "الزران"
+        },
         "brocheComposant": "Patte 2",
+        "brocheNom": {
+          "fr": "Patte 2",
+          "ar": "الرِّجل 2"
+        },
         "brocheCarte": "GND",
         "couleur": "#334155",
         "via": null
       },
       {
         "composant": "LED joueur 1",
+        "nom": {
+          "fr": "LED joueur 1",
+          "ar": "مصباح اللاعب 1"
+        },
         "brocheComposant": "Anode (+)",
+        "brocheNom": {
+          "fr": "Anode (+)",
+          "ar": "المصعد (+)"
+        },
         "brocheCarte": "D9",
         "couleur": "#16a34a",
         "via": {
@@ -2218,7 +2525,15 @@ window.ROBOLAB_PROJETS = [
       },
       {
         "composant": "LED joueur 2",
+        "nom": {
+          "fr": "LED joueur 2",
+          "ar": "مصباح اللاعب 2"
+        },
         "brocheComposant": "Anode (+)",
+        "brocheNom": {
+          "fr": "Anode (+)",
+          "ar": "المصعد (+)"
+        },
         "brocheCarte": "D10",
         "couleur": "#eab308",
         "via": {
@@ -2228,7 +2543,15 @@ window.ROBOLAB_PROJETS = [
       },
       {
         "composant": "LED signal",
+        "nom": {
+          "fr": "LED signal",
+          "ar": "مصباح الإشارة"
+        },
         "brocheComposant": "Anode (+)",
+        "brocheNom": {
+          "fr": "Anode (+)",
+          "ar": "المصعد (+)"
+        },
         "brocheCarte": "D11",
         "couleur": "#2563eb",
         "via": {
@@ -2238,21 +2561,45 @@ window.ROBOLAB_PROJETS = [
       },
       {
         "composant": "3 LED",
+        "nom": {
+          "fr": "3 LED",
+          "ar": "المصابيح الثلاثة"
+        },
         "brocheComposant": "Cathodes (-)",
+        "brocheNom": {
+          "fr": "Cathodes (-)",
+          "ar": "المهابط (-)"
+        },
         "brocheCarte": "GND",
         "couleur": "#334155",
         "via": null
       },
       {
         "composant": "Buzzer",
+        "nom": {
+          "fr": "Buzzer",
+          "ar": "الطنان"
+        },
         "brocheComposant": "+",
+        "brocheNom": {
+          "fr": "+",
+          "ar": "+"
+        },
         "brocheCarte": "D8",
         "couleur": "#9333ea",
         "via": null
       },
       {
         "composant": "Buzzer",
+        "nom": {
+          "fr": "Buzzer",
+          "ar": "الطنان"
+        },
         "brocheComposant": "-",
+        "brocheNom": {
+          "fr": "-",
+          "ar": "-"
+        },
         "brocheCarte": "GND",
         "couleur": "#334155",
         "via": null
@@ -2268,7 +2615,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Un bouton à chaque bout de la breadboard, un pour chaque joueur. Bouton 1 sur D2, bouton 2 sur D3, l'autre patte au GND.",
           "ar": "زر في كل طرف من لوحة التجارب، زر لكل لاعب. الزر 1 على D2، والزر 2 على D3، والرِّجل الأخرى بـ GND."
         },
-        "image": "assets/images/projets/jeu-reflexes/etape-1.jpg"
+        "image": "assets/images/projets/jeu-reflexes/etape-1.jpg",
+        "illustration": "assets/images/projets/jeu-reflexes/etape-1.svg"
       },
       {
         "titre": {
@@ -2279,7 +2627,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "LED du joueur 1 sur D9, LED du joueur 2 sur D10, LED signal au milieu sur D11, chacune avec une résistance de 220 Ω.",
           "ar": "مصباح اللاعب 1 على D9، ومصباح اللاعب 2 على D10، ومصباح الإشارة في الوسط على D11، كل واحد مع مقاومة 220 أوم."
         },
-        "image": "assets/images/projets/jeu-reflexes/etape-2.jpg"
+        "image": "assets/images/projets/jeu-reflexes/etape-2.jpg",
+        "illustration": "assets/images/projets/jeu-reflexes/etape-2.svg"
       },
       {
         "titre": {
@@ -2290,7 +2639,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Patte + sur D8, patte - au GND. Règle BUZZER_ACTIF selon ton buzzer.",
           "ar": "الرِّجل + بالمنفذ D8، والرِّجل - بـ GND. اضبط BUZZER_ACTIF حسب نوع طنانك."
         },
-        "image": "assets/images/projets/jeu-reflexes/etape-3.jpg"
+        "image": "assets/images/projets/jeu-reflexes/etape-3.jpg",
+        "illustration": "assets/images/projets/jeu-reflexes/etape-3.svg"
       },
       {
         "titre": {
@@ -2301,7 +2651,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Le moniteur série affiche le gagnant et son temps de réaction en millisecondes.",
           "ar": "تعرض الشاشة التسلسلية الفائز وزمن رد فعله بالميلي ثانية."
         },
-        "image": "assets/images/projets/jeu-reflexes/etape-4.jpg"
+        "image": "assets/images/projets/jeu-reflexes/etape-4.jpg",
+        "illustration": "assets/images/projets/jeu-reflexes/etape-4.svg"
       },
       {
         "titre": {
@@ -2312,7 +2663,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Attendez la LED du milieu, puis appuyez le plus vite possible. Attention : appuyer trop tôt fait perdre !",
           "ar": "انتظروا مصباح الوسط، ثم اضغطوا بأسرع ما يمكن. انتبهوا: الضغط المبكر يؤدي إلى الخسارة!"
         },
-        "image": "assets/images/projets/jeu-reflexes/etape-5.jpg"
+        "image": "assets/images/projets/jeu-reflexes/etape-5.jpg",
+        "illustration": "assets/images/projets/jeu-reflexes/etape-5.svg"
       },
       {
         "titre": {
@@ -2323,7 +2675,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Jouez 5 manches et notez les temps : qui a le meilleur réflexe de la classe ?",
           "ar": "العبوا 5 جولات وسجّلوا الأزمنة: من صاحب أفضل رد فعل في القسم؟"
         },
-        "image": "assets/images/projets/jeu-reflexes/etape-6.jpg"
+        "image": "assets/images/projets/jeu-reflexes/etape-6.jpg",
+        "illustration": "assets/images/projets/jeu-reflexes/etape-6.svg"
       }
     ],
     "bibliotheques": [],
@@ -2560,35 +2913,75 @@ window.ROBOLAB_PROJETS = [
     "connexions": [
       {
         "composant": "LDR",
+        "nom": {
+          "fr": "LDR",
+          "ar": "المقاومة الضوئية LDR"
+        },
         "brocheComposant": "Patte 1",
+        "brocheNom": {
+          "fr": "Patte 1",
+          "ar": "الرِّجل 1"
+        },
         "brocheCarte": "5V",
         "couleur": "#e11d48",
         "via": null
       },
       {
         "composant": "LDR",
+        "nom": {
+          "fr": "LDR",
+          "ar": "المقاومة الضوئية LDR"
+        },
         "brocheComposant": "Patte 2",
+        "brocheNom": {
+          "fr": "Patte 2",
+          "ar": "الرِّجل 2"
+        },
         "brocheCarte": "A0",
         "couleur": "#eab308",
         "via": null
       },
       {
         "composant": "Résistance 10 kΩ",
+        "nom": {
+          "fr": "Résistance 10 kΩ",
+          "ar": "مقاومة 10 كيلو أوم"
+        },
         "brocheComposant": "Patte 1",
+        "brocheNom": {
+          "fr": "Patte 1",
+          "ar": "الرِّجل 1"
+        },
         "brocheCarte": "A0",
         "couleur": "#eab308",
         "via": null
       },
       {
         "composant": "Résistance 10 kΩ",
+        "nom": {
+          "fr": "Résistance 10 kΩ",
+          "ar": "مقاومة 10 كيلو أوم"
+        },
         "brocheComposant": "Patte 2",
+        "brocheNom": {
+          "fr": "Patte 2",
+          "ar": "الرِّجل 2"
+        },
         "brocheCarte": "GND",
         "couleur": "#334155",
         "via": null
       },
       {
         "composant": "LED",
+        "nom": {
+          "fr": "LED",
+          "ar": "المصباح"
+        },
         "brocheComposant": "Anode (+)",
+        "brocheNom": {
+          "fr": "Anode (+)",
+          "ar": "المصعد (+)"
+        },
         "brocheCarte": "D9",
         "couleur": "#f97316",
         "via": {
@@ -2598,7 +2991,15 @@ window.ROBOLAB_PROJETS = [
       },
       {
         "composant": "LED",
+        "nom": {
+          "fr": "LED",
+          "ar": "المصباح"
+        },
         "brocheComposant": "Cathode (-)",
+        "brocheNom": {
+          "fr": "Cathode (-)",
+          "ar": "المهبط (-)"
+        },
         "brocheCarte": "GND",
         "couleur": "#334155",
         "via": null
@@ -2614,7 +3015,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Relie une patte de la LDR au 5V. Relie l'autre patte à la fois à A0 et à une résistance de 10 kΩ qui va au GND.",
           "ar": "اربط رِجلا من المقاومة الضوئية بـ 5V. واربط الرِّجل الأخرى بالمنفذ A0 وبمقاومة 10 كيلو أوم متصلة بـ GND."
         },
-        "image": "assets/images/projets/lampe-auto-ldr/etape-1.jpg"
+        "image": "assets/images/projets/lampe-auto-ldr/etape-1.jpg",
+        "illustration": "assets/images/projets/lampe-auto-ldr/etape-1.svg"
       },
       {
         "titre": {
@@ -2625,7 +3027,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "LED + résistance 220 Ω sur la broche 9, patte courte au GND.",
           "ar": "مصباح مع مقاومة 220 أوم على المنفذ 9، والرِّجل القصيرة بـ GND."
         },
-        "image": "assets/images/projets/lampe-auto-ldr/etape-2.jpg"
+        "image": "assets/images/projets/lampe-auto-ldr/etape-2.jpg",
+        "illustration": "assets/images/projets/lampe-auto-ldr/etape-2.svg"
       },
       {
         "titre": {
@@ -2636,7 +3039,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Téléverse le code, ouvre le moniteur série (9600 bauds) et note la valeur en pleine lumière puis en cachant la LDR avec la main.",
           "ar": "ارفع الشفرة، افتح الشاشة التسلسلية (9600 baud) وسجّل القيمة في الضوء ثم عند تغطية المقاومة الضوئية باليد."
         },
-        "image": "assets/images/projets/lampe-auto-ldr/etape-3.jpg"
+        "image": "assets/images/projets/lampe-auto-ldr/etape-3.jpg",
+        "illustration": "assets/images/projets/lampe-auto-ldr/etape-3.svg"
       },
       {
         "titre": {
@@ -2647,7 +3051,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Choisis un SEUIL entre les deux valeurs notées et modifie-le dans le code.",
           "ar": "اختر قيمة SEUIL بين القيمتين اللتين سجلتهما وعدّلها في الشفرة."
         },
-        "image": "assets/images/projets/lampe-auto-ldr/etape-4.jpg"
+        "image": "assets/images/projets/lampe-auto-ldr/etape-4.jpg",
+        "illustration": "assets/images/projets/lampe-auto-ldr/etape-4.svg"
       },
       {
         "titre": {
@@ -2658,7 +3063,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Cache la LDR : la LED doit s'allumer. Éclaire-la : la LED s'éteint.",
           "ar": "غطِّ المقاومة الضوئية: يجب أن يضيء المصباح. أضئها: ينطفئ المصباح."
         },
-        "image": "assets/images/projets/lampe-auto-ldr/etape-5.jpg"
+        "image": "assets/images/projets/lampe-auto-ldr/etape-5.jpg",
+        "illustration": "assets/images/projets/lampe-auto-ldr/etape-5.svg"
       }
     ],
     "bibliotheques": [],
@@ -2888,35 +3294,75 @@ window.ROBOLAB_PROJETS = [
     "connexions": [
       {
         "composant": "Capteur TCRT5000",
+        "nom": {
+          "fr": "Capteur TCRT5000",
+          "ar": "مستشعر TCRT5000"
+        },
         "brocheComposant": "VCC",
+        "brocheNom": {
+          "fr": "VCC",
+          "ar": "VCC"
+        },
         "brocheCarte": "5V",
         "couleur": "#e11d48",
         "via": null
       },
       {
         "composant": "Capteur TCRT5000",
+        "nom": {
+          "fr": "Capteur TCRT5000",
+          "ar": "مستشعر TCRT5000"
+        },
         "brocheComposant": "GND",
+        "brocheNom": {
+          "fr": "GND",
+          "ar": "GND"
+        },
         "brocheCarte": "GND",
         "couleur": "#334155",
         "via": null
       },
       {
         "composant": "Capteur TCRT5000",
+        "nom": {
+          "fr": "Capteur TCRT5000",
+          "ar": "مستشعر TCRT5000"
+        },
         "brocheComposant": "DO",
+        "brocheNom": {
+          "fr": "DO",
+          "ar": "DO"
+        },
         "brocheCarte": "D2",
         "couleur": "#9333ea",
         "via": null
       },
       {
         "composant": "Capteur TCRT5000",
+        "nom": {
+          "fr": "Capteur TCRT5000",
+          "ar": "مستشعر TCRT5000"
+        },
         "brocheComposant": "AO",
+        "brocheNom": {
+          "fr": "AO",
+          "ar": "AO"
+        },
         "brocheCarte": "A0",
         "couleur": "#2563eb",
         "via": null
       },
       {
         "composant": "LED verte",
+        "nom": {
+          "fr": "LED verte",
+          "ar": "المصباح الأخضر"
+        },
         "brocheComposant": "Anode (+)",
+        "brocheNom": {
+          "fr": "Anode (+)",
+          "ar": "المصعد (+)"
+        },
         "brocheCarte": "D9",
         "couleur": "#16a34a",
         "via": {
@@ -2926,7 +3372,15 @@ window.ROBOLAB_PROJETS = [
       },
       {
         "composant": "LED rouge",
+        "nom": {
+          "fr": "LED rouge",
+          "ar": "المصباح الأحمر"
+        },
         "brocheComposant": "Anode (+)",
+        "brocheNom": {
+          "fr": "Anode (+)",
+          "ar": "المصعد (+)"
+        },
         "brocheCarte": "D10",
         "couleur": "#f97316",
         "via": {
@@ -2936,7 +3390,15 @@ window.ROBOLAB_PROJETS = [
       },
       {
         "composant": "2 LED",
+        "nom": {
+          "fr": "2 LED",
+          "ar": "المصباحان"
+        },
         "brocheComposant": "Cathodes (-)",
+        "brocheNom": {
+          "fr": "Cathodes (-)",
+          "ar": "المهابط (-)"
+        },
         "brocheCarte": "GND",
         "couleur": "#334155",
         "via": null
@@ -2952,7 +3414,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "VCC au 5V, GND au GND, DO sur D2 et AO sur A0. La LED d'alimentation du module s'allume.",
           "ar": "VCC بـ 5V، و GND بـ GND، و DO بالمنفذ D2، و AO بالمنفذ A0. يضيء مصباح التغذية في الوحدة."
         },
-        "image": "assets/images/projets/detecteur-noir-blanc/etape-1.jpg"
+        "image": "assets/images/projets/detecteur-noir-blanc/etape-1.jpg",
+        "illustration": "assets/images/projets/detecteur-noir-blanc/etape-1.svg"
       },
       {
         "titre": {
@@ -2963,7 +3426,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "LED verte sur D9 et LED rouge sur D10, chacune avec une résistance de 220 Ω. Les pattes courtes vont au GND.",
           "ar": "المصباح الأخضر على D9 والأحمر على D10، كل واحد مع مقاومة 220 أوم. الأرجل القصيرة تذهب إلى GND."
         },
-        "image": "assets/images/projets/detecteur-noir-blanc/etape-2.jpg"
+        "image": "assets/images/projets/detecteur-noir-blanc/etape-2.jpg",
+        "illustration": "assets/images/projets/detecteur-noir-blanc/etape-2.svg"
       },
       {
         "titre": {
@@ -2974,7 +3438,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Téléverse le code, ouvre le moniteur série et tiens le capteur à 5-10 mm d'une feuille blanche puis d'un ruban noir. Note les deux valeurs AO.",
           "ar": "ارفع الشفرة، وافتح الشاشة التسلسلية، وأمسك المستشعر على بعد 5 إلى 10 مم من ورقة بيضاء ثم من شريط أسود. سجّل قيمتي AO."
         },
-        "image": "assets/images/projets/detecteur-noir-blanc/etape-3.jpg"
+        "image": "assets/images/projets/detecteur-noir-blanc/etape-3.jpg",
+        "illustration": "assets/images/projets/detecteur-noir-blanc/etape-3.svg"
       },
       {
         "titre": {
@@ -2985,7 +3450,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Calcule (blanc + noir) / 2 et écris ce nombre dans SEUIL. Téléverse de nouveau.",
           "ar": "احسب (الأبيض + الأسود) / 2 واكتب هذا العدد في SEUIL. ارفع الشفرة من جديد."
         },
-        "image": "assets/images/projets/detecteur-noir-blanc/etape-4.jpg"
+        "image": "assets/images/projets/detecteur-noir-blanc/etape-4.jpg",
+        "illustration": "assets/images/projets/detecteur-noir-blanc/etape-4.svg"
       },
       {
         "titre": {
@@ -2996,7 +3462,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Tourne doucement le potentiomètre bleu du module : la petite LED du module et la valeur DO basculent à un autre endroit. DO est un seuil réglé à la main.",
           "ar": "أدر ببطء مقياس الجهد الأزرق في الوحدة: المصباح الصغير في الوحدة وقيمة DO يتغيران في موضع آخر. DO عتبة نضبطها باليد."
         },
-        "image": "assets/images/projets/detecteur-noir-blanc/etape-5.jpg"
+        "image": "assets/images/projets/detecteur-noir-blanc/etape-5.jpg",
+        "illustration": "assets/images/projets/detecteur-noir-blanc/etape-5.svg"
       }
     ],
     "bibliotheques": [],
@@ -3230,35 +3697,75 @@ window.ROBOLAB_PROJETS = [
     "connexions": [
       {
         "composant": "HC-SR04",
+        "nom": {
+          "fr": "HC-SR04",
+          "ar": "المستشعر HC-SR04"
+        },
         "brocheComposant": "VCC",
+        "brocheNom": {
+          "fr": "VCC",
+          "ar": "VCC"
+        },
         "brocheCarte": "5V",
         "couleur": "#e11d48",
         "via": null
       },
       {
         "composant": "HC-SR04",
+        "nom": {
+          "fr": "HC-SR04",
+          "ar": "المستشعر HC-SR04"
+        },
         "brocheComposant": "Trig",
+        "brocheNom": {
+          "fr": "Trig",
+          "ar": "Trig"
+        },
         "brocheCarte": "D9",
         "couleur": "#2563eb",
         "via": null
       },
       {
         "composant": "HC-SR04",
+        "nom": {
+          "fr": "HC-SR04",
+          "ar": "المستشعر HC-SR04"
+        },
         "brocheComposant": "Echo",
+        "brocheNom": {
+          "fr": "Echo",
+          "ar": "Echo"
+        },
         "brocheCarte": "D10",
         "couleur": "#16a34a",
         "via": null
       },
       {
         "composant": "HC-SR04",
+        "nom": {
+          "fr": "HC-SR04",
+          "ar": "المستشعر HC-SR04"
+        },
         "brocheComposant": "GND",
+        "brocheNom": {
+          "fr": "GND",
+          "ar": "GND"
+        },
         "brocheCarte": "GND",
         "couleur": "#334155",
         "via": null
       },
       {
         "composant": "LED",
+        "nom": {
+          "fr": "LED",
+          "ar": "المصباح"
+        },
         "brocheComposant": "Anode (+)",
+        "brocheNom": {
+          "fr": "Anode (+)",
+          "ar": "المصعد (+)"
+        },
         "brocheCarte": "D8",
         "couleur": "#f97316",
         "via": {
@@ -3268,21 +3775,45 @@ window.ROBOLAB_PROJETS = [
       },
       {
         "composant": "LED",
+        "nom": {
+          "fr": "LED",
+          "ar": "المصباح"
+        },
         "brocheComposant": "Cathode (-)",
+        "brocheNom": {
+          "fr": "Cathode (-)",
+          "ar": "المهبط (-)"
+        },
         "brocheCarte": "GND",
         "couleur": "#334155",
         "via": null
       },
       {
         "composant": "Buzzer",
+        "nom": {
+          "fr": "Buzzer",
+          "ar": "الطنان"
+        },
         "brocheComposant": "+",
+        "brocheNom": {
+          "fr": "+",
+          "ar": "+"
+        },
         "brocheCarte": "D7",
         "couleur": "#9333ea",
         "via": null
       },
       {
         "composant": "Buzzer",
+        "nom": {
+          "fr": "Buzzer",
+          "ar": "الطنان"
+        },
         "brocheComposant": "-",
+        "brocheNom": {
+          "fr": "-",
+          "ar": "-"
+        },
         "brocheCarte": "GND",
         "couleur": "#334155",
         "via": null
@@ -3298,7 +3829,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "VCC au 5V, GND au GND, Trig sur D9 et Echo sur D10.",
           "ar": "VCC بـ 5V، و GND بـ GND، و Trig بالمنفذ D9، و Echo بالمنفذ D10."
         },
-        "image": "assets/images/projets/alarme-proximite/etape-1.jpg"
+        "image": "assets/images/projets/alarme-proximite/etape-1.jpg",
+        "illustration": "assets/images/projets/alarme-proximite/etape-1.svg"
       },
       {
         "titre": {
@@ -3309,7 +3841,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "LED sur D8 avec une résistance de 220 Ω. Buzzer : patte + sur D7, patte - au GND.",
           "ar": "المصباح على D8 مع مقاومة 220 أوم. الطنان: الرِّجل + بالمنفذ D7، والرِّجل - بـ GND."
         },
-        "image": "assets/images/projets/alarme-proximite/etape-2.jpg"
+        "image": "assets/images/projets/alarme-proximite/etape-2.jpg",
+        "illustration": "assets/images/projets/alarme-proximite/etape-2.svg"
       },
       {
         "titre": {
@@ -3320,7 +3853,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Dans le code, laisse BUZZER_ACTIF = true pour un buzzer actif, ou mets false pour un buzzer passif.",
           "ar": "في الشفرة، اترك BUZZER_ACTIF = true لطنان نشيط، أو ضع false لطنان خامل."
         },
-        "image": "assets/images/projets/alarme-proximite/etape-3.jpg"
+        "image": "assets/images/projets/alarme-proximite/etape-3.jpg",
+        "illustration": "assets/images/projets/alarme-proximite/etape-3.svg"
       },
       {
         "titre": {
@@ -3331,7 +3865,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Téléverse et ouvre le moniteur série. Place une boîte à 30 cm et vérifie la distance avec une règle.",
           "ar": "ارفع الشفرة وافتح الشاشة التسلسلية. ضع علبة على بعد 30 سم وتحقق من المسافة بمسطرة."
         },
-        "image": "assets/images/projets/alarme-proximite/etape-4.jpg"
+        "image": "assets/images/projets/alarme-proximite/etape-4.jpg",
+        "illustration": "assets/images/projets/alarme-proximite/etape-4.svg"
       },
       {
         "titre": {
@@ -3342,7 +3877,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Approche lentement ta main : plus de 50 cm calme, 20 à 50 cm la LED clignote, 10 à 20 cm la LED et le buzzer bipent, moins de 10 cm tout reste allumé.",
           "ar": "قرّب يدك ببطء: أكثر من 50 سم هدوء، من 20 إلى 50 سم يومض المصباح، من 10 إلى 20 سم يصفر الطنان مع المصباح، أقل من 10 سم يبقى كل شيء مشتغلا."
         },
-        "image": "assets/images/projets/alarme-proximite/etape-5.jpg"
+        "image": "assets/images/projets/alarme-proximite/etape-5.jpg",
+        "illustration": "assets/images/projets/alarme-proximite/etape-5.svg"
       }
     ],
     "bibliotheques": [],
@@ -3568,42 +4104,90 @@ window.ROBOLAB_PROJETS = [
     "connexions": [
       {
         "composant": "HC-SR04",
+        "nom": {
+          "fr": "HC-SR04",
+          "ar": "المستشعر HC-SR04"
+        },
         "brocheComposant": "VCC",
+        "brocheNom": {
+          "fr": "VCC",
+          "ar": "VCC"
+        },
         "brocheCarte": "5V",
         "couleur": "#e11d48",
         "via": null
       },
       {
         "composant": "HC-SR04",
+        "nom": {
+          "fr": "HC-SR04",
+          "ar": "المستشعر HC-SR04"
+        },
         "brocheComposant": "Trig",
+        "brocheNom": {
+          "fr": "Trig",
+          "ar": "Trig"
+        },
         "brocheCarte": "D9",
         "couleur": "#2563eb",
         "via": null
       },
       {
         "composant": "HC-SR04",
+        "nom": {
+          "fr": "HC-SR04",
+          "ar": "المستشعر HC-SR04"
+        },
         "brocheComposant": "Echo",
+        "brocheNom": {
+          "fr": "Echo",
+          "ar": "Echo"
+        },
         "brocheCarte": "D10",
         "couleur": "#16a34a",
         "via": null
       },
       {
         "composant": "HC-SR04",
+        "nom": {
+          "fr": "HC-SR04",
+          "ar": "المستشعر HC-SR04"
+        },
         "brocheComposant": "GND",
+        "brocheNom": {
+          "fr": "GND",
+          "ar": "GND"
+        },
         "brocheCarte": "GND",
         "couleur": "#334155",
         "via": null
       },
       {
         "composant": "Buzzer",
+        "nom": {
+          "fr": "Buzzer",
+          "ar": "الطنان"
+        },
         "brocheComposant": "+",
+        "brocheNom": {
+          "fr": "+",
+          "ar": "+"
+        },
         "brocheCarte": "D8",
         "couleur": "#f97316",
         "via": null
       },
       {
         "composant": "Buzzer",
+        "nom": {
+          "fr": "Buzzer",
+          "ar": "الطنان"
+        },
         "brocheComposant": "-",
+        "brocheNom": {
+          "fr": "-",
+          "ar": "-"
+        },
         "brocheCarte": "GND",
         "couleur": "#334155",
         "via": null
@@ -3619,7 +4203,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "VCC au 5V, GND au GND, Trig sur la broche 9 et Echo sur la broche 10.",
           "ar": "VCC بـ 5V، و GND بـ GND، و Trig بالمنفذ 9، و Echo بالمنفذ 10."
         },
-        "image": "assets/images/projets/alarme-recul/etape-1.jpg"
+        "image": "assets/images/projets/alarme-recul/etape-1.jpg",
+        "illustration": "assets/images/projets/alarme-recul/etape-1.svg"
       },
       {
         "titre": {
@@ -3630,7 +4215,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "La patte + (la plus longue) sur la broche 8, la patte - au GND.",
           "ar": "الرِّجل + (الأطول) بالمنفذ 8، والرِّجل - بـ GND."
         },
-        "image": "assets/images/projets/alarme-recul/etape-2.jpg"
+        "image": "assets/images/projets/alarme-recul/etape-2.jpg",
+        "illustration": "assets/images/projets/alarme-recul/etape-2.svg"
       },
       {
         "titre": {
@@ -3641,7 +4227,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Téléverse le code et ouvre le moniteur série : approche ta main et vérifie que la distance change.",
           "ar": "ارفع الشفرة وافتح الشاشة التسلسلية: قرّب يدك وتحقق من تغير المسافة."
         },
-        "image": "assets/images/projets/alarme-recul/etape-3.jpg"
+        "image": "assets/images/projets/alarme-recul/etape-3.jpg",
+        "illustration": "assets/images/projets/alarme-recul/etape-3.svg"
       },
       {
         "titre": {
@@ -3652,7 +4239,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Entre 10 et 100 cm, le buzzer bipe de plus en plus vite. Sous 10 cm, il sonne en continu.",
           "ar": "بين 10 و100 سم، يصفر الطنان بسرعة متزايدة. تحت 10 سم، يصفر بشكل متواصل."
         },
-        "image": "assets/images/projets/alarme-recul/etape-4.jpg"
+        "image": "assets/images/projets/alarme-recul/etape-4.jpg",
+        "illustration": "assets/images/projets/alarme-recul/etape-4.svg"
       }
     ],
     "bibliotheques": [],
@@ -3853,56 +4441,120 @@ window.ROBOLAB_PROJETS = [
     "connexions": [
       {
         "composant": "HC-SR04",
+        "nom": {
+          "fr": "HC-SR04",
+          "ar": "المستشعر HC-SR04"
+        },
         "brocheComposant": "VCC",
+        "brocheNom": {
+          "fr": "VCC",
+          "ar": "VCC"
+        },
         "brocheCarte": "5V",
         "couleur": "#e11d48",
         "via": null
       },
       {
         "composant": "HC-SR04",
+        "nom": {
+          "fr": "HC-SR04",
+          "ar": "المستشعر HC-SR04"
+        },
         "brocheComposant": "Trig",
+        "brocheNom": {
+          "fr": "Trig",
+          "ar": "Trig"
+        },
         "brocheCarte": "D9",
         "couleur": "#2563eb",
         "via": null
       },
       {
         "composant": "HC-SR04",
+        "nom": {
+          "fr": "HC-SR04",
+          "ar": "المستشعر HC-SR04"
+        },
         "brocheComposant": "Echo",
+        "brocheNom": {
+          "fr": "Echo",
+          "ar": "Echo"
+        },
         "brocheCarte": "D10",
         "couleur": "#16a34a",
         "via": null
       },
       {
         "composant": "HC-SR04",
+        "nom": {
+          "fr": "HC-SR04",
+          "ar": "المستشعر HC-SR04"
+        },
         "brocheComposant": "GND",
+        "brocheNom": {
+          "fr": "GND",
+          "ar": "GND"
+        },
         "brocheCarte": "GND",
         "couleur": "#334155",
         "via": null
       },
       {
         "composant": "Écran LCD I2C",
+        "nom": {
+          "fr": "Écran LCD I2C",
+          "ar": "شاشة LCD بواجهة I2C"
+        },
         "brocheComposant": "VCC",
+        "brocheNom": {
+          "fr": "VCC",
+          "ar": "VCC"
+        },
         "brocheCarte": "5V",
         "couleur": "#e11d48",
         "via": null
       },
       {
         "composant": "Écran LCD I2C",
+        "nom": {
+          "fr": "Écran LCD I2C",
+          "ar": "شاشة LCD بواجهة I2C"
+        },
         "brocheComposant": "GND",
+        "brocheNom": {
+          "fr": "GND",
+          "ar": "GND"
+        },
         "brocheCarte": "GND",
         "couleur": "#334155",
         "via": null
       },
       {
         "composant": "Écran LCD I2C",
+        "nom": {
+          "fr": "Écran LCD I2C",
+          "ar": "شاشة LCD بواجهة I2C"
+        },
         "brocheComposant": "SDA",
+        "brocheNom": {
+          "fr": "SDA",
+          "ar": "SDA"
+        },
         "brocheCarte": "A4",
         "couleur": "#f97316",
         "via": null
       },
       {
         "composant": "Écran LCD I2C",
+        "nom": {
+          "fr": "Écran LCD I2C",
+          "ar": "شاشة LCD بواجهة I2C"
+        },
         "brocheComposant": "SCL",
+        "brocheNom": {
+          "fr": "SCL",
+          "ar": "SCL"
+        },
         "brocheCarte": "A5",
         "couleur": "#9333ea",
         "via": null
@@ -3918,7 +4570,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Dans l'IDE : Outils → Gérer les bibliothèques, cherche « LiquidCrystal I2C » et installe-la.",
           "ar": "في البرنامج: من قائمة « Outils » اختر « Gérer les bibliothèques »، ابحث عن « LiquidCrystal I2C » ثم ثبّتها."
         },
-        "image": "assets/images/projets/telemetre-lcd/etape-1.jpg"
+        "image": "assets/images/projets/telemetre-lcd/etape-1.jpg",
+        "illustration": "assets/images/projets/telemetre-lcd/etape-1.svg"
       },
       {
         "titre": {
@@ -3929,7 +4582,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "VCC au 5V, GND au GND, SDA sur A4 et SCL sur A5. Utilise la ligne + de la breadboard pour partager le 5V avec le capteur.",
           "ar": "VCC بـ 5V، و GND بـ GND، و SDA بالمنفذ A4، و SCL بالمنفذ A5. استعمل الخط + في لوحة التجارب لتقاسم 5V مع المستشعر."
         },
-        "image": "assets/images/projets/telemetre-lcd/etape-2.jpg"
+        "image": "assets/images/projets/telemetre-lcd/etape-2.jpg",
+        "illustration": "assets/images/projets/telemetre-lcd/etape-2.svg"
       },
       {
         "titre": {
@@ -3940,7 +4594,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "VCC au 5V, GND au GND, Trig sur D9 et Echo sur D10.",
           "ar": "VCC بـ 5V، و GND بـ GND، و Trig بالمنفذ D9، و Echo بالمنفذ D10."
         },
-        "image": "assets/images/projets/telemetre-lcd/etape-3.jpg"
+        "image": "assets/images/projets/telemetre-lcd/etape-3.jpg",
+        "illustration": "assets/images/projets/telemetre-lcd/etape-3.svg"
       },
       {
         "titre": {
@@ -3951,7 +4606,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Téléverse le code. La ligne du haut affiche « Telemetre ».",
           "ar": "ارفع الشفرة. يعرض السطر العلوي الكلمة « Telemetre »."
         },
-        "image": "assets/images/projets/telemetre-lcd/etape-4.jpg"
+        "image": "assets/images/projets/telemetre-lcd/etape-4.jpg",
+        "illustration": "assets/images/projets/telemetre-lcd/etape-4.svg"
       },
       {
         "titre": {
@@ -3962,7 +4618,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Si l'écran est éclairé mais vide, tourne la vis bleue au dos. S'il reste vide, remplace 0x27 par 0x3F dans le code.",
           "ar": "إذا كانت الشاشة مضيئة لكن فارغة، أدر البرغي الأزرق خلفها. إذا بقيت فارغة، عوّض 0x27 بـ 0x3F في الشفرة."
         },
-        "image": "assets/images/projets/telemetre-lcd/etape-5.jpg"
+        "image": "assets/images/projets/telemetre-lcd/etape-5.jpg",
+        "illustration": "assets/images/projets/telemetre-lcd/etape-5.svg"
       },
       {
         "titre": {
@@ -3973,7 +4630,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Mesure la largeur de la table, la distance jusqu'au mur… et compare avec un mètre ruban.",
           "ar": "قِس عرض الطاولة، والمسافة حتى الجدار… وقارن مع شريط القياس."
         },
-        "image": "assets/images/projets/telemetre-lcd/etape-6.jpg"
+        "image": "assets/images/projets/telemetre-lcd/etape-6.jpg",
+        "illustration": "assets/images/projets/telemetre-lcd/etape-6.svg"
       }
     ],
     "bibliotheques": [
@@ -4218,49 +4876,105 @@ window.ROBOLAB_PROJETS = [
     "connexions": [
       {
         "composant": "Servo SG90",
+        "nom": {
+          "fr": "Servo SG90",
+          "ar": "محرك السيرفو SG90"
+        },
         "brocheComposant": "Rouge (VCC)",
+        "brocheNom": {
+          "fr": "Rouge (VCC)",
+          "ar": "الأحمر (VCC)"
+        },
         "brocheCarte": "5V",
         "couleur": "#e11d48",
         "via": null
       },
       {
         "composant": "Servo SG90",
+        "nom": {
+          "fr": "Servo SG90",
+          "ar": "محرك السيرفو SG90"
+        },
         "brocheComposant": "Marron (GND)",
+        "brocheNom": {
+          "fr": "Marron (GND)",
+          "ar": "البني (GND)"
+        },
         "brocheCarte": "GND",
         "couleur": "#334155",
         "via": null
       },
       {
         "composant": "Servo SG90",
+        "nom": {
+          "fr": "Servo SG90",
+          "ar": "محرك السيرفو SG90"
+        },
         "brocheComposant": "Orange (signal)",
+        "brocheNom": {
+          "fr": "Orange (signal)",
+          "ar": "البرتقالي (الإشارة)"
+        },
         "brocheCarte": "D6",
         "couleur": "#f97316",
         "via": null
       },
       {
         "composant": "HC-SR04",
+        "nom": {
+          "fr": "HC-SR04",
+          "ar": "المستشعر HC-SR04"
+        },
         "brocheComposant": "VCC",
+        "brocheNom": {
+          "fr": "VCC",
+          "ar": "VCC"
+        },
         "brocheCarte": "5V",
         "couleur": "#e11d48",
         "via": null
       },
       {
         "composant": "HC-SR04",
+        "nom": {
+          "fr": "HC-SR04",
+          "ar": "المستشعر HC-SR04"
+        },
         "brocheComposant": "Trig",
+        "brocheNom": {
+          "fr": "Trig",
+          "ar": "Trig"
+        },
         "brocheCarte": "D9",
         "couleur": "#2563eb",
         "via": null
       },
       {
         "composant": "HC-SR04",
+        "nom": {
+          "fr": "HC-SR04",
+          "ar": "المستشعر HC-SR04"
+        },
         "brocheComposant": "Echo",
+        "brocheNom": {
+          "fr": "Echo",
+          "ar": "Echo"
+        },
         "brocheCarte": "D10",
         "couleur": "#16a34a",
         "via": null
       },
       {
         "composant": "HC-SR04",
+        "nom": {
+          "fr": "HC-SR04",
+          "ar": "المستشعر HC-SR04"
+        },
         "brocheComposant": "GND",
+        "brocheNom": {
+          "fr": "GND",
+          "ar": "GND"
+        },
         "brocheCarte": "GND",
         "couleur": "#334155",
         "via": null
@@ -4276,7 +4990,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Colle un bâtonnet (ou une paille) sur le bras du servo : ce sera la barrière.",
           "ar": "الصق عودا (أو مصاصة) على ذراع السيرفو: سيكون هو الحاجز."
         },
-        "image": "assets/images/projets/barriere-servo/etape-1.jpg"
+        "image": "assets/images/projets/barriere-servo/etape-1.jpg",
+        "illustration": "assets/images/projets/barriere-servo/etape-1.svg"
       },
       {
         "titre": {
@@ -4287,7 +5002,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Fil marron au GND, fil rouge au 5V, fil orange sur la broche 6.",
           "ar": "السلك البني بـ GND، والأحمر بـ 5V، والبرتقالي بالمنفذ 6."
         },
-        "image": "assets/images/projets/barriere-servo/etape-2.jpg"
+        "image": "assets/images/projets/barriere-servo/etape-2.jpg",
+        "illustration": "assets/images/projets/barriere-servo/etape-2.svg"
       },
       {
         "titre": {
@@ -4298,7 +5014,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Comme dans le radar de recul : Trig sur 9, Echo sur 10. Utilise la ligne + de la breadboard pour partager le 5V.",
           "ar": "كما في رادار الرجوع: Trig بالمنفذ 9 و Echo بالمنفذ 10. استعمل الخط + في لوحة التجارب لتقاسم 5V."
         },
-        "image": "assets/images/projets/barriere-servo/etape-3.jpg"
+        "image": "assets/images/projets/barriere-servo/etape-3.jpg",
+        "illustration": "assets/images/projets/barriere-servo/etape-3.svg"
       },
       {
         "titre": {
@@ -4309,7 +5026,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "La bibliothèque Servo est déjà installée avec l'IDE Arduino. Téléverse le code.",
           "ar": "مكتبة Servo مثبتة مسبقا مع برنامج Arduino IDE. ارفع الشفرة."
         },
-        "image": "assets/images/projets/barriere-servo/etape-4.jpg"
+        "image": "assets/images/projets/barriere-servo/etape-4.jpg",
+        "illustration": "assets/images/projets/barriere-servo/etape-4.svg"
       },
       {
         "titre": {
@@ -4320,7 +5038,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Approche une petite voiture ou ta main à moins de 15 cm : la barrière se lève 3 secondes puis redescend.",
           "ar": "قرّب سيارة صغيرة أو يدك لأقل من 15 سم: يرتفع الحاجز 3 ثوان ثم ينزل."
         },
-        "image": "assets/images/projets/barriere-servo/etape-5.jpg"
+        "image": "assets/images/projets/barriere-servo/etape-5.jpg",
+        "illustration": "assets/images/projets/barriere-servo/etape-5.svg"
       }
     ],
     "bibliotheques": [
@@ -4549,63 +5268,135 @@ window.ROBOLAB_PROJETS = [
     "connexions": [
       {
         "composant": "Capteur TCRT5000",
+        "nom": {
+          "fr": "Capteur TCRT5000",
+          "ar": "مستشعر TCRT5000"
+        },
         "brocheComposant": "VCC",
+        "brocheNom": {
+          "fr": "VCC",
+          "ar": "VCC"
+        },
         "brocheCarte": "5V",
         "couleur": "#e11d48",
         "via": null
       },
       {
         "composant": "Capteur TCRT5000",
+        "nom": {
+          "fr": "Capteur TCRT5000",
+          "ar": "مستشعر TCRT5000"
+        },
         "brocheComposant": "GND",
+        "brocheNom": {
+          "fr": "GND",
+          "ar": "GND"
+        },
         "brocheCarte": "GND",
         "couleur": "#334155",
         "via": null
       },
       {
         "composant": "Capteur TCRT5000",
+        "nom": {
+          "fr": "Capteur TCRT5000",
+          "ar": "مستشعر TCRT5000"
+        },
         "brocheComposant": "AO",
+        "brocheNom": {
+          "fr": "AO",
+          "ar": "AO"
+        },
         "brocheCarte": "A0",
         "couleur": "#2563eb",
         "via": null
       },
       {
         "composant": "Bouton remise à zéro",
+        "nom": {
+          "fr": "Bouton remise à zéro",
+          "ar": "زر الإرجاع إلى الصفر"
+        },
         "brocheComposant": "Patte 1",
+        "brocheNom": {
+          "fr": "Patte 1",
+          "ar": "الرِّجل 1"
+        },
         "brocheCarte": "D3",
         "couleur": "#16a34a",
         "via": null
       },
       {
         "composant": "Bouton remise à zéro",
+        "nom": {
+          "fr": "Bouton remise à zéro",
+          "ar": "زر الإرجاع إلى الصفر"
+        },
         "brocheComposant": "Patte 2",
+        "brocheNom": {
+          "fr": "Patte 2",
+          "ar": "الرِّجل 2"
+        },
         "brocheCarte": "GND",
         "couleur": "#334155",
         "via": null
       },
       {
         "composant": "Écran LCD I2C",
+        "nom": {
+          "fr": "Écran LCD I2C",
+          "ar": "شاشة LCD بواجهة I2C"
+        },
         "brocheComposant": "VCC",
+        "brocheNom": {
+          "fr": "VCC",
+          "ar": "VCC"
+        },
         "brocheCarte": "5V",
         "couleur": "#e11d48",
         "via": null
       },
       {
         "composant": "Écran LCD I2C",
+        "nom": {
+          "fr": "Écran LCD I2C",
+          "ar": "شاشة LCD بواجهة I2C"
+        },
         "brocheComposant": "GND",
+        "brocheNom": {
+          "fr": "GND",
+          "ar": "GND"
+        },
         "brocheCarte": "GND",
         "couleur": "#334155",
         "via": null
       },
       {
         "composant": "Écran LCD I2C",
+        "nom": {
+          "fr": "Écran LCD I2C",
+          "ar": "شاشة LCD بواجهة I2C"
+        },
         "brocheComposant": "SDA",
+        "brocheNom": {
+          "fr": "SDA",
+          "ar": "SDA"
+        },
         "brocheCarte": "A4",
         "couleur": "#f97316",
         "via": null
       },
       {
         "composant": "Écran LCD I2C",
+        "nom": {
+          "fr": "Écran LCD I2C",
+          "ar": "شاشة LCD بواجهة I2C"
+        },
         "brocheComposant": "SCL",
+        "brocheNom": {
+          "fr": "SCL",
+          "ar": "SCL"
+        },
         "brocheCarte": "A5",
         "couleur": "#9333ea",
         "via": null
@@ -4621,7 +5412,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "VCC au 5V, GND au GND, SDA sur A4 et SCL sur A5 (bibliothèque « LiquidCrystal I2C » installée).",
           "ar": "VCC بـ 5V، و GND بـ GND، و SDA بالمنفذ A4، و SCL بالمنفذ A5 (مع تثبيت المكتبة « LiquidCrystal I2C »)."
         },
-        "image": "assets/images/projets/compteur-passages/etape-1.jpg"
+        "image": "assets/images/projets/compteur-passages/etape-1.jpg",
+        "illustration": "assets/images/projets/compteur-passages/etape-1.svg"
       },
       {
         "titre": {
@@ -4632,7 +5424,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "VCC au 5V, GND au GND et AO sur A0. Place-le au bord d'un couloir de passage (une boîte, un tapis de carton).",
           "ar": "VCC بـ 5V، و GND بـ GND، و AO بالمنفذ A0. ضعه على حافة ممر (علبة، أو شريط من الكرتون)."
         },
-        "image": "assets/images/projets/compteur-passages/etape-2.jpg"
+        "image": "assets/images/projets/compteur-passages/etape-2.jpg",
+        "illustration": "assets/images/projets/compteur-passages/etape-2.svg"
       },
       {
         "titre": {
@@ -4643,7 +5436,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Une patte sur D3, la patte opposée au GND. Il remettra le compteur à zéro.",
           "ar": "رِجل على D3، والرِّجل المقابلة بـ GND. سيعيد العدّاد إلى الصفر."
         },
-        "image": "assets/images/projets/compteur-passages/etape-3.jpg"
+        "image": "assets/images/projets/compteur-passages/etape-3.jpg",
+        "illustration": "assets/images/projets/compteur-passages/etape-3.svg"
       },
       {
         "titre": {
@@ -4654,7 +5448,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Ouvre le moniteur série : note la valeur AO sans objet, puis avec un objet à 1 cm. Mets le milieu dans SEUIL.",
           "ar": "افتح الشاشة التسلسلية: سجّل قيمة AO دون أي شيء، ثم مع شيء على بعد 1 سم. ضع القيمة الوسطى في SEUIL."
         },
-        "image": "assets/images/projets/compteur-passages/etape-4.jpg"
+        "image": "assets/images/projets/compteur-passages/etape-4.jpg",
+        "illustration": "assets/images/projets/compteur-passages/etape-4.svg"
       },
       {
         "titre": {
@@ -4665,7 +5460,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Fais passer des objets un par un devant le capteur : le nombre augmente d'un à chaque passage, même si l'objet s'arrête.",
           "ar": "مرّر أشياء واحدا تلو الآخر أمام المستشعر: يزيد العدد بواحد في كل مرور، حتى لو توقف الشيء."
         },
-        "image": "assets/images/projets/compteur-passages/etape-5.jpg"
+        "image": "assets/images/projets/compteur-passages/etape-5.jpg",
+        "illustration": "assets/images/projets/compteur-passages/etape-5.svg"
       },
       {
         "titre": {
@@ -4676,7 +5472,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Appuie sur le bouton : l'écran affiche de nouveau 0.",
           "ar": "اضغط على الزر: تعرض الشاشة 0 من جديد."
         },
-        "image": "assets/images/projets/compteur-passages/etape-6.jpg"
+        "image": "assets/images/projets/compteur-passages/etape-6.jpg",
+        "illustration": "assets/images/projets/compteur-passages/etape-6.svg"
       }
     ],
     "bibliotheques": [
@@ -4914,42 +5711,90 @@ window.ROBOLAB_PROJETS = [
     "connexions": [
       {
         "composant": "HC-SR04",
+        "nom": {
+          "fr": "HC-SR04",
+          "ar": "المستشعر HC-SR04"
+        },
         "brocheComposant": "VCC",
+        "brocheNom": {
+          "fr": "VCC",
+          "ar": "VCC"
+        },
         "brocheCarte": "5V",
         "couleur": "#e11d48",
         "via": null
       },
       {
         "composant": "HC-SR04",
+        "nom": {
+          "fr": "HC-SR04",
+          "ar": "المستشعر HC-SR04"
+        },
         "brocheComposant": "Trig",
+        "brocheNom": {
+          "fr": "Trig",
+          "ar": "Trig"
+        },
         "brocheCarte": "D9",
         "couleur": "#2563eb",
         "via": null
       },
       {
         "composant": "HC-SR04",
+        "nom": {
+          "fr": "HC-SR04",
+          "ar": "المستشعر HC-SR04"
+        },
         "brocheComposant": "Echo",
+        "brocheNom": {
+          "fr": "Echo",
+          "ar": "Echo"
+        },
         "brocheCarte": "D10",
         "couleur": "#16a34a",
         "via": null
       },
       {
         "composant": "HC-SR04",
+        "nom": {
+          "fr": "HC-SR04",
+          "ar": "المستشعر HC-SR04"
+        },
         "brocheComposant": "GND",
+        "brocheNom": {
+          "fr": "GND",
+          "ar": "GND"
+        },
         "brocheCarte": "GND",
         "couleur": "#334155",
         "via": null
       },
       {
         "composant": "Buzzer passif",
+        "nom": {
+          "fr": "Buzzer passif",
+          "ar": "الطنان الخامل"
+        },
         "brocheComposant": "+",
+        "brocheNom": {
+          "fr": "+",
+          "ar": "+"
+        },
         "brocheCarte": "D8",
         "couleur": "#9333ea",
         "via": null
       },
       {
         "composant": "Buzzer passif",
+        "nom": {
+          "fr": "Buzzer passif",
+          "ar": "الطنان الخامل"
+        },
         "brocheComposant": "-",
+        "brocheNom": {
+          "fr": "-",
+          "ar": "-"
+        },
         "brocheCarte": "GND",
         "couleur": "#334155",
         "via": null
@@ -4965,7 +5810,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "VCC au 5V, GND au GND, Trig sur D9 et Echo sur D10. Tourne le capteur vers le plafond.",
           "ar": "VCC بـ 5V، و GND بـ GND، و Trig بالمنفذ D9، و Echo بالمنفذ D10. وجّه المستشعر نحو السقف."
         },
-        "image": "assets/images/projets/theremine/etape-1.jpg"
+        "image": "assets/images/projets/theremine/etape-1.jpg",
+        "illustration": "assets/images/projets/theremine/etape-1.svg"
       },
       {
         "titre": {
@@ -4976,7 +5822,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Patte + sur D8, patte - au GND. Un buzzer actif ne donnerait qu'une seule note.",
           "ar": "الرِّجل + بالمنفذ D8، والرِّجل - بـ GND. الطنان النشيط لا يعطي إلا نغمة واحدة."
         },
-        "image": "assets/images/projets/theremine/etape-2.jpg"
+        "image": "assets/images/projets/theremine/etape-2.jpg",
+        "illustration": "assets/images/projets/theremine/etape-2.svg"
       },
       {
         "titre": {
@@ -4987,7 +5834,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Sans main au-dessus du capteur, le thérémine reste silencieux.",
           "ar": "دون يد فوق المستشعر، تبقى الآلة صامتة."
         },
-        "image": "assets/images/projets/theremine/etape-3.jpg"
+        "image": "assets/images/projets/theremine/etape-3.jpg",
+        "illustration": "assets/images/projets/theremine/etape-3.svg"
       },
       {
         "titre": {
@@ -4998,7 +5846,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Passe ta main entre 5 et 50 cm au-dessus du capteur : proche = aigu, loin = grave.",
           "ar": "حرّك يدك بين 5 و 50 سم فوق المستشعر: قريبة = صوت حاد، بعيدة = صوت غليظ."
         },
-        "image": "assets/images/projets/theremine/etape-4.jpg"
+        "image": "assets/images/projets/theremine/etape-4.jpg",
+        "illustration": "assets/images/projets/theremine/etape-4.svg"
       },
       {
         "titre": {
@@ -5009,7 +5858,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Change D_MAX et les fréquences 200 et 1000 dans map() pour trouver le son que tu préfères.",
           "ar": "غيّر D_MAX والترددين 200 و 1000 في map() لتجد الصوت الذي تفضله."
         },
-        "image": "assets/images/projets/theremine/etape-5.jpg"
+        "image": "assets/images/projets/theremine/etape-5.jpg",
+        "illustration": "assets/images/projets/theremine/etape-5.svg"
       }
     ],
     "bibliotheques": [],
@@ -5250,56 +6100,120 @@ window.ROBOLAB_PROJETS = [
     "connexions": [
       {
         "composant": "Servo SG90",
+        "nom": {
+          "fr": "Servo SG90",
+          "ar": "محرك السيرفو SG90"
+        },
         "brocheComposant": "Rouge (VCC)",
+        "brocheNom": {
+          "fr": "Rouge (VCC)",
+          "ar": "الأحمر (VCC)"
+        },
         "brocheCarte": "5V",
         "couleur": "#e11d48",
         "via": null
       },
       {
         "composant": "Servo SG90",
+        "nom": {
+          "fr": "Servo SG90",
+          "ar": "محرك السيرفو SG90"
+        },
         "brocheComposant": "Marron (GND)",
+        "brocheNom": {
+          "fr": "Marron (GND)",
+          "ar": "البني (GND)"
+        },
         "brocheCarte": "GND",
         "couleur": "#334155",
         "via": null
       },
       {
         "composant": "Servo SG90",
+        "nom": {
+          "fr": "Servo SG90",
+          "ar": "محرك السيرفو SG90"
+        },
         "brocheComposant": "Orange (signal)",
+        "brocheNom": {
+          "fr": "Orange (signal)",
+          "ar": "البرتقالي (الإشارة)"
+        },
         "brocheCarte": "D6",
         "couleur": "#f97316",
         "via": null
       },
       {
         "composant": "HC-SR04",
+        "nom": {
+          "fr": "HC-SR04",
+          "ar": "المستشعر HC-SR04"
+        },
         "brocheComposant": "VCC",
+        "brocheNom": {
+          "fr": "VCC",
+          "ar": "VCC"
+        },
         "brocheCarte": "5V",
         "couleur": "#e11d48",
         "via": null
       },
       {
         "composant": "HC-SR04",
+        "nom": {
+          "fr": "HC-SR04",
+          "ar": "المستشعر HC-SR04"
+        },
         "brocheComposant": "Trig",
+        "brocheNom": {
+          "fr": "Trig",
+          "ar": "Trig"
+        },
         "brocheCarte": "D9",
         "couleur": "#2563eb",
         "via": null
       },
       {
         "composant": "HC-SR04",
+        "nom": {
+          "fr": "HC-SR04",
+          "ar": "المستشعر HC-SR04"
+        },
         "brocheComposant": "Echo",
+        "brocheNom": {
+          "fr": "Echo",
+          "ar": "Echo"
+        },
         "brocheCarte": "D10",
         "couleur": "#16a34a",
         "via": null
       },
       {
         "composant": "HC-SR04",
+        "nom": {
+          "fr": "HC-SR04",
+          "ar": "المستشعر HC-SR04"
+        },
         "brocheComposant": "GND",
+        "brocheNom": {
+          "fr": "GND",
+          "ar": "GND"
+        },
         "brocheCarte": "GND",
         "couleur": "#334155",
         "via": null
       },
       {
         "composant": "LED verte",
+        "nom": {
+          "fr": "LED verte",
+          "ar": "المصباح الأخضر"
+        },
         "brocheComposant": "Anode (+)",
+        "brocheNom": {
+          "fr": "Anode (+)",
+          "ar": "المصعد (+)"
+        },
         "brocheCarte": "D3",
         "couleur": "#16a34a",
         "via": {
@@ -5309,7 +6223,15 @@ window.ROBOLAB_PROJETS = [
       },
       {
         "composant": "LED jaune",
+        "nom": {
+          "fr": "LED jaune",
+          "ar": "المصباح الأصفر"
+        },
         "brocheComposant": "Anode (+)",
+        "brocheNom": {
+          "fr": "Anode (+)",
+          "ar": "المصعد (+)"
+        },
         "brocheCarte": "D4",
         "couleur": "#eab308",
         "via": {
@@ -5319,7 +6241,15 @@ window.ROBOLAB_PROJETS = [
       },
       {
         "composant": "LED rouge",
+        "nom": {
+          "fr": "LED rouge",
+          "ar": "المصباح الأحمر"
+        },
         "brocheComposant": "Anode (+)",
+        "brocheNom": {
+          "fr": "Anode (+)",
+          "ar": "المصعد (+)"
+        },
         "brocheCarte": "D5",
         "couleur": "#9333ea",
         "via": {
@@ -5329,7 +6259,15 @@ window.ROBOLAB_PROJETS = [
       },
       {
         "composant": "3 LED",
+        "nom": {
+          "fr": "3 LED",
+          "ar": "المصابيح الثلاثة"
+        },
         "brocheComposant": "Cathodes (-)",
+        "brocheNom": {
+          "fr": "Cathodes (-)",
+          "ar": "المهابط (-)"
+        },
         "brocheCarte": "GND",
         "couleur": "#334155",
         "via": null
@@ -5345,7 +6283,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Colle ou attache le HC-SR04 sur le palonnier du servo (ruban adhésif double face ou élastique). Le servo doit pouvoir tourner librement.",
           "ar": "ألصق أو اربط HC-SR04 فوق ذراع السيرفو (شريط لاصق مزدوج الوجه أو مطاط). يجب أن يستطيع السيرفو الدوران بحرية."
         },
-        "image": "assets/images/projets/radar-ultrason/etape-1.jpg"
+        "image": "assets/images/projets/radar-ultrason/etape-1.jpg",
+        "illustration": "assets/images/projets/radar-ultrason/etape-1.svg"
       },
       {
         "titre": {
@@ -5356,7 +6295,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Fil marron au GND, fil rouge au 5V et fil orange sur D6.",
           "ar": "السلك البني بـ GND، والسلك الأحمر بـ 5V، والسلك البرتقالي بالمنفذ D6."
         },
-        "image": "assets/images/projets/radar-ultrason/etape-2.jpg"
+        "image": "assets/images/projets/radar-ultrason/etape-2.jpg",
+        "illustration": "assets/images/projets/radar-ultrason/etape-2.svg"
       },
       {
         "titre": {
@@ -5367,7 +6307,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "VCC au 5V, GND au GND, Trig sur D9 et Echo sur D10. Laisse les fils assez longs pour suivre la rotation.",
           "ar": "VCC بـ 5V، و GND بـ GND، و Trig بالمنفذ D9، و Echo بالمنفذ D10. اترك الأسلاك طويلة بما يكفي لتتبع الدوران."
         },
-        "image": "assets/images/projets/radar-ultrason/etape-3.jpg"
+        "image": "assets/images/projets/radar-ultrason/etape-3.jpg",
+        "illustration": "assets/images/projets/radar-ultrason/etape-3.svg"
       },
       {
         "titre": {
@@ -5378,7 +6319,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Verte sur D3, jaune sur D4, rouge sur D5, chacune avec une résistance de 220 Ω. Pattes courtes au GND.",
           "ar": "الأخضر على D3، والأصفر على D4، والأحمر على D5، كل واحد مع مقاومة 220 أوم. الأرجل القصيرة بـ GND."
         },
-        "image": "assets/images/projets/radar-ultrason/etape-4.jpg"
+        "image": "assets/images/projets/radar-ultrason/etape-4.jpg",
+        "illustration": "assets/images/projets/radar-ultrason/etape-4.svg"
       },
       {
         "titre": {
@@ -5389,7 +6331,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Téléverse le code : le servo tourne de 0 à 180° et revient. Les LED indiquent si un obstacle est loin, proche ou très proche.",
           "ar": "ارفع الشفرة: يدور السيرفو من 0 إلى 180 درجة ثم يعود. المصابيح تبين هل العائق بعيد أو قريب أو قريب جدا."
         },
-        "image": "assets/images/projets/radar-ultrason/etape-5.jpg"
+        "image": "assets/images/projets/radar-ultrason/etape-5.jpg",
+        "illustration": "assets/images/projets/radar-ultrason/etape-5.svg"
       },
       {
         "titre": {
@@ -5400,7 +6343,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Ferme le moniteur série et ouvre le traceur série : tu vois l'angle et la distance évoluer. Place des objets autour et repère-les.",
           "ar": "أغلق الشاشة التسلسلية وافتح الراسم التسلسلي: سترى الزاوية والمسافة تتغيران. ضع أشياء حوله وحدد مواضعها."
         },
-        "image": "assets/images/projets/radar-ultrason/etape-6.jpg"
+        "image": "assets/images/projets/radar-ultrason/etape-6.jpg",
+        "illustration": "assets/images/projets/radar-ultrason/etape-6.svg"
       }
     ],
     "bibliotheques": [
@@ -5653,56 +6597,120 @@ window.ROBOLAB_PROJETS = [
     "connexions": [
       {
         "composant": "L298N",
+        "nom": {
+          "fr": "L298N",
+          "ar": "وحدة L298N"
+        },
         "brocheComposant": "ENA",
+        "brocheNom": {
+          "fr": "ENA",
+          "ar": "ENA"
+        },
         "brocheCarte": "D5",
         "couleur": "#9333ea",
         "via": null
       },
       {
         "composant": "L298N",
+        "nom": {
+          "fr": "L298N",
+          "ar": "وحدة L298N"
+        },
         "brocheComposant": "IN1",
+        "brocheNom": {
+          "fr": "IN1",
+          "ar": "IN1"
+        },
         "brocheCarte": "D7",
         "couleur": "#2563eb",
         "via": null
       },
       {
         "composant": "L298N",
+        "nom": {
+          "fr": "L298N",
+          "ar": "وحدة L298N"
+        },
         "brocheComposant": "IN2",
+        "brocheNom": {
+          "fr": "IN2",
+          "ar": "IN2"
+        },
         "brocheCarte": "D8",
         "couleur": "#16a34a",
         "via": null
       },
       {
         "composant": "L298N",
+        "nom": {
+          "fr": "L298N",
+          "ar": "وحدة L298N"
+        },
         "brocheComposant": "ENB",
+        "brocheNom": {
+          "fr": "ENB",
+          "ar": "ENB"
+        },
         "brocheCarte": "D6",
         "couleur": "#9333ea",
         "via": null
       },
       {
         "composant": "L298N",
+        "nom": {
+          "fr": "L298N",
+          "ar": "وحدة L298N"
+        },
         "brocheComposant": "IN3",
+        "brocheNom": {
+          "fr": "IN3",
+          "ar": "IN3"
+        },
         "brocheCarte": "D9",
         "couleur": "#2563eb",
         "via": null
       },
       {
         "composant": "L298N",
+        "nom": {
+          "fr": "L298N",
+          "ar": "وحدة L298N"
+        },
         "brocheComposant": "IN4",
+        "brocheNom": {
+          "fr": "IN4",
+          "ar": "IN4"
+        },
         "brocheCarte": "D10",
         "couleur": "#16a34a",
         "via": null
       },
       {
         "composant": "L298N",
+        "nom": {
+          "fr": "L298N",
+          "ar": "وحدة L298N"
+        },
         "brocheComposant": "5V",
+        "brocheNom": {
+          "fr": "5V",
+          "ar": "5V"
+        },
         "brocheCarte": "5V",
         "couleur": "#e11d48",
         "via": null
       },
       {
         "composant": "L298N",
+        "nom": {
+          "fr": "L298N",
+          "ar": "وحدة L298N"
+        },
         "brocheComposant": "GND",
+        "brocheNom": {
+          "fr": "GND",
+          "ar": "GND"
+        },
         "brocheCarte": "GND",
         "couleur": "#334155",
         "via": null
@@ -5718,7 +6726,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Fixe les 2 moteurs, les roues, la roue folle et le support d'accus. Place l'interrupteur sur le fil rouge (+) de la batterie.",
           "ar": "ثبّت المحركين والعجلتين والعجلة الحرة وحامل البطاريات. ضع القاطع على السلك الأحمر (+) للبطارية."
         },
-        "image": "assets/images/projets/robot-figures/etape-1.jpg"
+        "image": "assets/images/projets/robot-figures/etape-1.jpg",
+        "illustration": "assets/images/projets/robot-figures/etape-1.svg"
       },
       {
         "titre": {
@@ -5729,7 +6738,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Moteur gauche sur OUT1-OUT2, moteur droit sur OUT3-OUT4. Batterie + sur la borne 12V, batterie - sur GND. Retire les cavaliers ENA et ENB.",
           "ar": "المحرك الأيسر على OUT1-OUT2، والمحرك الأيمن على OUT3-OUT4. القطب + للبطارية على المربط 12V، والقطب - على GND. انزع الجسرين ENA و ENB."
         },
-        "image": "assets/images/projets/robot-figures/etape-2.jpg"
+        "image": "assets/images/projets/robot-figures/etape-2.jpg",
+        "illustration": "assets/images/projets/robot-figures/etape-2.svg"
       },
       {
         "titre": {
@@ -5740,7 +6750,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "ENA→5, IN1→7, IN2→8, ENB→6, IN3→9, IN4→10. Relie aussi le GND et le 5V du L298N à ceux de l'Arduino (masse commune).",
           "ar": "اربط ENA بالمنفذ 5، و IN1 بالمنفذ 7، و IN2 بالمنفذ 8، و ENB بالمنفذ 6، و IN3 بالمنفذ 9، و IN4 بالمنفذ 10. اربط أيضا GND و 5V في L298N بنظيريهما في الأردوينو (أرضي مشترك)."
         },
-        "image": "assets/images/projets/robot-figures/etape-3.jpg"
+        "image": "assets/images/projets/robot-figures/etape-3.jpg",
+        "illustration": "assets/images/projets/robot-figures/etape-3.svg"
       },
       {
         "titre": {
@@ -5751,7 +6762,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Mets FIGURE = 1 et regarde le premier côté : si le robot tire à droite, baisse VITESSE_G ; s'il tire à gauche, baisse VITESSE_D.",
           "ar": "ضع FIGURE = 1 وراقب الضلع الأول: إذا انحرف الروبوت نحو اليمين، خفّض VITESSE_G؛ وإذا انحرف نحو اليسار، خفّض VITESSE_D."
         },
-        "image": "assets/images/projets/robot-figures/etape-4.jpg"
+        "image": "assets/images/projets/robot-figures/etape-4.jpg",
+        "illustration": "assets/images/projets/robot-figures/etape-4.svg"
       },
       {
         "titre": {
@@ -5762,7 +6774,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Mesure la distance parcourue en 1 seconde pour régler TEMPS_10CM, puis ajuste TEMPS_90 jusqu'à obtenir un vrai quart de tour.",
           "ar": "قِس المسافة المقطوعة في ثانية واحدة لضبط TEMPS_10CM، ثم عدّل TEMPS_90 حتى تحصل على ربع دورة حقيقي."
         },
-        "image": "assets/images/projets/robot-figures/etape-5.jpg"
+        "image": "assets/images/projets/robot-figures/etape-5.jpg",
+        "illustration": "assets/images/projets/robot-figures/etape-5.svg"
       },
       {
         "titre": {
@@ -5773,7 +6786,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Essaie FIGURE = 1 (carré), 2 (cercle) puis 3 (huit). Un feutre fixé à l'arrière peut dessiner sur une grande feuille.",
           "ar": "جرّب FIGURE = 1 (مربع)، ثم 2 (دائرة)، ثم 3 (رقم 8). يمكن لقلم مثبت في الخلف أن يرسم على ورقة كبيرة."
         },
-        "image": "assets/images/projets/robot-figures/etape-6.jpg"
+        "image": "assets/images/projets/robot-figures/etape-6.jpg",
+        "illustration": "assets/images/projets/robot-figures/etape-6.svg"
       }
     ],
     "bibliotheques": [],
@@ -6024,84 +7038,180 @@ window.ROBOLAB_PROJETS = [
     "connexions": [
       {
         "composant": "L298N",
+        "nom": {
+          "fr": "L298N",
+          "ar": "وحدة L298N"
+        },
         "brocheComposant": "ENA",
+        "brocheNom": {
+          "fr": "ENA",
+          "ar": "ENA"
+        },
         "brocheCarte": "D5",
         "couleur": "#9333ea",
         "via": null
       },
       {
         "composant": "L298N",
+        "nom": {
+          "fr": "L298N",
+          "ar": "وحدة L298N"
+        },
         "brocheComposant": "IN1",
+        "brocheNom": {
+          "fr": "IN1",
+          "ar": "IN1"
+        },
         "brocheCarte": "D7",
         "couleur": "#2563eb",
         "via": null
       },
       {
         "composant": "L298N",
+        "nom": {
+          "fr": "L298N",
+          "ar": "وحدة L298N"
+        },
         "brocheComposant": "IN2",
+        "brocheNom": {
+          "fr": "IN2",
+          "ar": "IN2"
+        },
         "brocheCarte": "D8",
         "couleur": "#16a34a",
         "via": null
       },
       {
         "composant": "L298N",
+        "nom": {
+          "fr": "L298N",
+          "ar": "وحدة L298N"
+        },
         "brocheComposant": "ENB",
+        "brocheNom": {
+          "fr": "ENB",
+          "ar": "ENB"
+        },
         "brocheCarte": "D6",
         "couleur": "#9333ea",
         "via": null
       },
       {
         "composant": "L298N",
+        "nom": {
+          "fr": "L298N",
+          "ar": "وحدة L298N"
+        },
         "brocheComposant": "IN3",
+        "brocheNom": {
+          "fr": "IN3",
+          "ar": "IN3"
+        },
         "brocheCarte": "D9",
         "couleur": "#2563eb",
         "via": null
       },
       {
         "composant": "L298N",
+        "nom": {
+          "fr": "L298N",
+          "ar": "وحدة L298N"
+        },
         "brocheComposant": "IN4",
+        "brocheNom": {
+          "fr": "IN4",
+          "ar": "IN4"
+        },
         "brocheCarte": "D10",
         "couleur": "#16a34a",
         "via": null
       },
       {
         "composant": "L298N",
+        "nom": {
+          "fr": "L298N",
+          "ar": "وحدة L298N"
+        },
         "brocheComposant": "5V",
+        "brocheNom": {
+          "fr": "5V",
+          "ar": "5V"
+        },
         "brocheCarte": "5V",
         "couleur": "#e11d48",
         "via": null
       },
       {
         "composant": "L298N",
+        "nom": {
+          "fr": "L298N",
+          "ar": "وحدة L298N"
+        },
         "brocheComposant": "GND",
+        "brocheNom": {
+          "fr": "GND",
+          "ar": "GND"
+        },
         "brocheCarte": "GND",
         "couleur": "#334155",
         "via": null
       },
       {
         "composant": "HC-SR04",
+        "nom": {
+          "fr": "HC-SR04",
+          "ar": "المستشعر HC-SR04"
+        },
         "brocheComposant": "VCC",
+        "brocheNom": {
+          "fr": "VCC",
+          "ar": "VCC"
+        },
         "brocheCarte": "5V",
         "couleur": "#e11d48",
         "via": null
       },
       {
         "composant": "HC-SR04",
+        "nom": {
+          "fr": "HC-SR04",
+          "ar": "المستشعر HC-SR04"
+        },
         "brocheComposant": "Trig",
+        "brocheNom": {
+          "fr": "Trig",
+          "ar": "Trig"
+        },
         "brocheCarte": "D11",
         "couleur": "#eab308",
         "via": null
       },
       {
         "composant": "HC-SR04",
+        "nom": {
+          "fr": "HC-SR04",
+          "ar": "المستشعر HC-SR04"
+        },
         "brocheComposant": "Echo",
+        "brocheNom": {
+          "fr": "Echo",
+          "ar": "Echo"
+        },
         "brocheCarte": "D12",
         "couleur": "#f97316",
         "via": null
       },
       {
         "composant": "HC-SR04",
+        "nom": {
+          "fr": "HC-SR04",
+          "ar": "المستشعر HC-SR04"
+        },
         "brocheComposant": "GND",
+        "brocheNom": {
+          "fr": "GND",
+          "ar": "GND"
+        },
         "brocheCarte": "GND",
         "couleur": "#334155",
         "via": null
@@ -6117,7 +7227,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Fixe les 2 moteurs, les roues, la roue folle et le support de piles sur le plateau.",
           "ar": "ثبّت المحركين والعجلتين والعجلة الحرة وحامل البطاريات على اللوحة."
         },
-        "image": "assets/images/projets/robot-evite-obstacles/etape-1.jpg"
+        "image": "assets/images/projets/robot-evite-obstacles/etape-1.jpg",
+        "illustration": "assets/images/projets/robot-evite-obstacles/etape-1.svg"
       },
       {
         "titre": {
@@ -6128,7 +7239,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Moteur gauche sur OUT1-OUT2, moteur droit sur OUT3-OUT4. Batterie + sur la borne 12V, batterie - sur GND. Retire les cavaliers ENA et ENB.",
           "ar": "المحرك الأيسر بـ OUT1-OUT2، والمحرك الأيمن بـ OUT3-OUT4. موجب البطارية بالمربط 12V، وسالبها بـ GND. انزع القنطرتين ENA و ENB."
         },
-        "image": "assets/images/projets/robot-evite-obstacles/etape-2.jpg"
+        "image": "assets/images/projets/robot-evite-obstacles/etape-2.jpg",
+        "illustration": "assets/images/projets/robot-evite-obstacles/etape-2.svg"
       },
       {
         "titre": {
@@ -6139,7 +7251,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "ENA→5, IN1→7, IN2→8, ENB→6, IN3→9, IN4→10. Relie le GND du L298N au GND de l'Arduino et le 5V du L298N au 5V de l'Arduino.",
           "ar": "اربط ENA بالمنفذ 5، و IN1 بالمنفذ 7، و IN2 بالمنفذ 8، و ENB بالمنفذ 6، و IN3 بالمنفذ 9، و IN4 بالمنفذ 10. ثم اربط GND الخاص بـ L298N بـ GND الأردوينو، و5V الخاص بـ L298N بـ 5V الأردوينو."
         },
-        "image": "assets/images/projets/robot-evite-obstacles/etape-3.jpg"
+        "image": "assets/images/projets/robot-evite-obstacles/etape-3.jpg",
+        "illustration": "assets/images/projets/robot-evite-obstacles/etape-3.svg"
       },
       {
         "titre": {
@@ -6150,7 +7263,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Fixe le HC-SR04 à l'avant du robot. Trig→11, Echo→12, VCC→5V, GND→GND.",
           "ar": "ثبّت HC-SR04 في مقدمة الروبوت. اربط Trig بالمنفذ 11، و Echo بالمنفذ 12، و VCC بـ 5V، و GND بـ GND."
         },
-        "image": "assets/images/projets/robot-evite-obstacles/etape-4.jpg"
+        "image": "assets/images/projets/robot-evite-obstacles/etape-4.jpg",
+        "illustration": "assets/images/projets/robot-evite-obstacles/etape-4.svg"
       },
       {
         "titre": {
@@ -6161,7 +7275,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Téléverse le code avec le robot posé sur une boîte, roues dans le vide, et vérifie le sens des roues.",
           "ar": "ارفع الشفرة والروبوت موضوع فوق علبة والعجلات في الهواء، وتحقق من اتجاه دوران العجلات."
         },
-        "image": "assets/images/projets/robot-evite-obstacles/etape-5.jpg"
+        "image": "assets/images/projets/robot-evite-obstacles/etape-5.jpg",
+        "illustration": "assets/images/projets/robot-evite-obstacles/etape-5.svg"
       },
       {
         "titre": {
@@ -6172,7 +7287,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Pose-le au sol et place des obstacles (cartables, boîtes). Ajuste VITESSE et DISTANCE_MIN.",
           "ar": "ضعه على الأرض وضع عوائق (محافظ، علب). اضبط VITESSE و DISTANCE_MIN."
         },
-        "image": "assets/images/projets/robot-evite-obstacles/etape-6.jpg"
+        "image": "assets/images/projets/robot-evite-obstacles/etape-6.jpg",
+        "illustration": "assets/images/projets/robot-evite-obstacles/etape-6.svg"
       }
     ],
     "bibliotheques": [],
@@ -6416,98 +7532,210 @@ window.ROBOLAB_PROJETS = [
     "connexions": [
       {
         "composant": "L298N",
+        "nom": {
+          "fr": "L298N",
+          "ar": "وحدة L298N"
+        },
         "brocheComposant": "ENA",
+        "brocheNom": {
+          "fr": "ENA",
+          "ar": "ENA"
+        },
         "brocheCarte": "D5",
         "couleur": "#9333ea",
         "via": null
       },
       {
         "composant": "L298N",
+        "nom": {
+          "fr": "L298N",
+          "ar": "وحدة L298N"
+        },
         "brocheComposant": "IN1",
+        "brocheNom": {
+          "fr": "IN1",
+          "ar": "IN1"
+        },
         "brocheCarte": "D7",
         "couleur": "#2563eb",
         "via": null
       },
       {
         "composant": "L298N",
+        "nom": {
+          "fr": "L298N",
+          "ar": "وحدة L298N"
+        },
         "brocheComposant": "IN2",
+        "brocheNom": {
+          "fr": "IN2",
+          "ar": "IN2"
+        },
         "brocheCarte": "D8",
         "couleur": "#16a34a",
         "via": null
       },
       {
         "composant": "L298N",
+        "nom": {
+          "fr": "L298N",
+          "ar": "وحدة L298N"
+        },
         "brocheComposant": "ENB",
+        "brocheNom": {
+          "fr": "ENB",
+          "ar": "ENB"
+        },
         "brocheCarte": "D6",
         "couleur": "#9333ea",
         "via": null
       },
       {
         "composant": "L298N",
+        "nom": {
+          "fr": "L298N",
+          "ar": "وحدة L298N"
+        },
         "brocheComposant": "IN3",
+        "brocheNom": {
+          "fr": "IN3",
+          "ar": "IN3"
+        },
         "brocheCarte": "D9",
         "couleur": "#2563eb",
         "via": null
       },
       {
         "composant": "L298N",
+        "nom": {
+          "fr": "L298N",
+          "ar": "وحدة L298N"
+        },
         "brocheComposant": "IN4",
+        "brocheNom": {
+          "fr": "IN4",
+          "ar": "IN4"
+        },
         "brocheCarte": "D10",
         "couleur": "#16a34a",
         "via": null
       },
       {
         "composant": "L298N",
+        "nom": {
+          "fr": "L298N",
+          "ar": "وحدة L298N"
+        },
         "brocheComposant": "5V",
+        "brocheNom": {
+          "fr": "5V",
+          "ar": "5V"
+        },
         "brocheCarte": "5V",
         "couleur": "#e11d48",
         "via": null
       },
       {
         "composant": "L298N",
+        "nom": {
+          "fr": "L298N",
+          "ar": "وحدة L298N"
+        },
         "brocheComposant": "GND",
+        "brocheNom": {
+          "fr": "GND",
+          "ar": "GND"
+        },
         "brocheCarte": "GND",
         "couleur": "#334155",
         "via": null
       },
       {
         "composant": "IR gauche",
+        "nom": {
+          "fr": "IR gauche",
+          "ar": "مستشعر الخط الأيسر"
+        },
         "brocheComposant": "VCC",
+        "brocheNom": {
+          "fr": "VCC",
+          "ar": "VCC"
+        },
         "brocheCarte": "5V",
         "couleur": "#e11d48",
         "via": null
       },
       {
         "composant": "IR gauche",
+        "nom": {
+          "fr": "IR gauche",
+          "ar": "مستشعر الخط الأيسر"
+        },
         "brocheComposant": "OUT",
+        "brocheNom": {
+          "fr": "OUT",
+          "ar": "OUT"
+        },
         "brocheCarte": "D2",
         "couleur": "#eab308",
         "via": null
       },
       {
         "composant": "IR gauche",
+        "nom": {
+          "fr": "IR gauche",
+          "ar": "مستشعر الخط الأيسر"
+        },
         "brocheComposant": "GND",
+        "brocheNom": {
+          "fr": "GND",
+          "ar": "GND"
+        },
         "brocheCarte": "GND",
         "couleur": "#334155",
         "via": null
       },
       {
         "composant": "IR droit",
+        "nom": {
+          "fr": "IR droit",
+          "ar": "مستشعر الخط الأيمن"
+        },
         "brocheComposant": "VCC",
+        "brocheNom": {
+          "fr": "VCC",
+          "ar": "VCC"
+        },
         "brocheCarte": "5V",
         "couleur": "#e11d48",
         "via": null
       },
       {
         "composant": "IR droit",
+        "nom": {
+          "fr": "IR droit",
+          "ar": "مستشعر الخط الأيمن"
+        },
         "brocheComposant": "OUT",
+        "brocheNom": {
+          "fr": "OUT",
+          "ar": "OUT"
+        },
         "brocheCarte": "D3",
         "couleur": "#f97316",
         "via": null
       },
       {
         "composant": "IR droit",
+        "nom": {
+          "fr": "IR droit",
+          "ar": "مستشعر الخط الأيمن"
+        },
         "brocheComposant": "GND",
+        "brocheNom": {
+          "fr": "GND",
+          "ar": "GND"
+        },
         "brocheCarte": "GND",
         "couleur": "#334155",
         "via": null
@@ -6523,7 +7751,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Fixe les 2 moteurs, les roues, la roue folle et le support de piles sur le plateau.",
           "ar": "ثبّت المحركين والعجلتين والعجلة الحرة وحامل البطاريات على اللوحة."
         },
-        "image": "assets/images/projets/robot-suiveur-ligne/etape-1.jpg"
+        "image": "assets/images/projets/robot-suiveur-ligne/etape-1.jpg",
+        "illustration": "assets/images/projets/robot-suiveur-ligne/etape-1.svg"
       },
       {
         "titre": {
@@ -6534,7 +7763,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Moteur gauche sur OUT1-OUT2, moteur droit sur OUT3-OUT4. Batterie + sur la borne 12V, batterie - sur GND. Retire les cavaliers ENA et ENB.",
           "ar": "المحرك الأيسر بـ OUT1-OUT2، والمحرك الأيمن بـ OUT3-OUT4. موجب البطارية بالمربط 12V، وسالبها بـ GND. انزع القنطرتين ENA و ENB."
         },
-        "image": "assets/images/projets/robot-suiveur-ligne/etape-2.jpg"
+        "image": "assets/images/projets/robot-suiveur-ligne/etape-2.jpg",
+        "illustration": "assets/images/projets/robot-suiveur-ligne/etape-2.svg"
       },
       {
         "titre": {
@@ -6545,7 +7775,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "ENA→5, IN1→7, IN2→8, ENB→6, IN3→9, IN4→10. Relie le GND du L298N au GND de l'Arduino et le 5V du L298N au 5V de l'Arduino.",
           "ar": "اربط ENA بالمنفذ 5، و IN1 بالمنفذ 7، و IN2 بالمنفذ 8، و ENB بالمنفذ 6، و IN3 بالمنفذ 9، و IN4 بالمنفذ 10. ثم اربط GND الخاص بـ L298N بـ GND الأردوينو، و5V الخاص بـ L298N بـ 5V الأردوينو."
         },
-        "image": "assets/images/projets/robot-suiveur-ligne/etape-3.jpg"
+        "image": "assets/images/projets/robot-suiveur-ligne/etape-3.jpg",
+        "illustration": "assets/images/projets/robot-suiveur-ligne/etape-3.svg"
       },
       {
         "titre": {
@@ -6556,7 +7787,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Fixe les 2 capteurs sous l'avant du robot, à 1 cm du sol, écartés un peu plus que la largeur de la ligne. Gauche→2, droit→3.",
           "ar": "ثبّت المستشعرين تحت مقدمة الروبوت، على بعد 1 سم من الأرض، ومتباعدين أكثر قليلا من عرض الخط. الأيسر بالمنفذ 2، والأيمن بالمنفذ 3."
         },
-        "image": "assets/images/projets/robot-suiveur-ligne/etape-4.jpg"
+        "image": "assets/images/projets/robot-suiveur-ligne/etape-4.jpg",
+        "illustration": "assets/images/projets/robot-suiveur-ligne/etape-4.svg"
       },
       {
         "titre": {
@@ -6567,7 +7799,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Colle du ruban adhésif noir (2 cm de large) sur un sol ou un carton blanc, avec des virages doux.",
           "ar": "الصق شريطا لاصقا أسود (عرضه 2 سم) على أرضية أو كرتون أبيض، مع منعطفات خفيفة."
         },
-        "image": "assets/images/projets/robot-suiveur-ligne/etape-5.jpg"
+        "image": "assets/images/projets/robot-suiveur-ligne/etape-5.jpg",
+        "illustration": "assets/images/projets/robot-suiveur-ligne/etape-5.svg"
       },
       {
         "titre": {
@@ -6578,7 +7811,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Tourne la vis bleue de chaque capteur : sa petite LED doit s'éteindre sur le noir et s'allumer sur le blanc.",
           "ar": "أدر البرغي الأزرق لكل مستشعر: يجب أن ينطفئ مصباحه الصغير فوق الأسود ويضيء فوق الأبيض."
         },
-        "image": "assets/images/projets/robot-suiveur-ligne/etape-6.jpg"
+        "image": "assets/images/projets/robot-suiveur-ligne/etape-6.jpg",
+        "illustration": "assets/images/projets/robot-suiveur-ligne/etape-6.svg"
       },
       {
         "titre": {
@@ -6589,7 +7823,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Pose le robot sur la ligne, entre les deux capteurs, et ajuste VITESSE si besoin.",
           "ar": "ضع الروبوت فوق الخط، بين المستشعرين، واضبط VITESSE عند الحاجة."
         },
-        "image": "assets/images/projets/robot-suiveur-ligne/etape-7.jpg"
+        "image": "assets/images/projets/robot-suiveur-ligne/etape-7.jpg",
+        "illustration": "assets/images/projets/robot-suiveur-ligne/etape-7.svg"
       }
     ],
     "bibliotheques": [],
@@ -6818,63 +8053,135 @@ window.ROBOLAB_PROJETS = [
     "connexions": [
       {
         "composant": "Servo SG90 (pince)",
+        "nom": {
+          "fr": "Servo SG90 (pince)",
+          "ar": "سيرفو الملقط SG90"
+        },
         "brocheComposant": "Rouge (VCC)",
+        "brocheNom": {
+          "fr": "Rouge (VCC)",
+          "ar": "الأحمر (VCC)"
+        },
         "brocheCarte": "5V",
         "couleur": "#e11d48",
         "via": null
       },
       {
         "composant": "Servo SG90 (pince)",
+        "nom": {
+          "fr": "Servo SG90 (pince)",
+          "ar": "سيرفو الملقط SG90"
+        },
         "brocheComposant": "Marron (GND)",
+        "brocheNom": {
+          "fr": "Marron (GND)",
+          "ar": "البني (GND)"
+        },
         "brocheCarte": "GND",
         "couleur": "#334155",
         "via": null
       },
       {
         "composant": "Servo SG90 (pince)",
+        "nom": {
+          "fr": "Servo SG90 (pince)",
+          "ar": "سيرفو الملقط SG90"
+        },
         "brocheComposant": "Orange (signal)",
+        "brocheNom": {
+          "fr": "Orange (signal)",
+          "ar": "البرتقالي (الإشارة)"
+        },
         "brocheCarte": "D6",
         "couleur": "#f97316",
         "via": null
       },
       {
         "composant": "Potentiomètre",
+        "nom": {
+          "fr": "Potentiomètre",
+          "ar": "مقياس الجهد"
+        },
         "brocheComposant": "Patte gauche",
+        "brocheNom": {
+          "fr": "Patte gauche",
+          "ar": "الرِّجل اليسرى"
+        },
         "brocheCarte": "5V",
         "couleur": "#e11d48",
         "via": null
       },
       {
         "composant": "Potentiomètre",
+        "nom": {
+          "fr": "Potentiomètre",
+          "ar": "مقياس الجهد"
+        },
         "brocheComposant": "Curseur (milieu)",
+        "brocheNom": {
+          "fr": "Curseur (milieu)",
+          "ar": "المنزلق (الوسط)"
+        },
         "brocheCarte": "A0",
         "couleur": "#2563eb",
         "via": null
       },
       {
         "composant": "Potentiomètre",
+        "nom": {
+          "fr": "Potentiomètre",
+          "ar": "مقياس الجهد"
+        },
         "brocheComposant": "Patte droite",
+        "brocheNom": {
+          "fr": "Patte droite",
+          "ar": "الرِّجل اليمنى"
+        },
         "brocheCarte": "GND",
         "couleur": "#334155",
         "via": null
       },
       {
         "composant": "Bouton mémoire",
+        "nom": {
+          "fr": "Bouton mémoire",
+          "ar": "زر الذاكرة"
+        },
         "brocheComposant": "Patte 1",
+        "brocheNom": {
+          "fr": "Patte 1",
+          "ar": "الرِّجل 1"
+        },
         "brocheCarte": "D2",
         "couleur": "#16a34a",
         "via": null
       },
       {
         "composant": "Bouton rejouer",
+        "nom": {
+          "fr": "Bouton rejouer",
+          "ar": "زر الإعادة"
+        },
         "brocheComposant": "Patte 1",
+        "brocheNom": {
+          "fr": "Patte 1",
+          "ar": "الرِّجل 1"
+        },
         "brocheCarte": "D3",
         "couleur": "#eab308",
         "via": null
       },
       {
         "composant": "2 boutons",
+        "nom": {
+          "fr": "2 boutons",
+          "ar": "الزران"
+        },
         "brocheComposant": "Patte 2",
+        "brocheNom": {
+          "fr": "Patte 2",
+          "ar": "الرِّجل 2"
+        },
         "brocheCarte": "GND",
         "couleur": "#334155",
         "via": null
@@ -6890,7 +8197,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Avant de fixer la pince, téléverse le code et tourne le potentiomètre à mi-course : le servo se place au milieu. Monte alors la pince sur le servo.",
           "ar": "قبل تثبيت الملقط، ارفع الشفرة وأدر مقياس الجهد إلى منتصفه: يتموضع السيرفو في الوسط. ثم ركّب الملقط على السيرفو."
         },
-        "image": "assets/images/projets/bras-robotise/etape-1.jpg"
+        "image": "assets/images/projets/bras-robotise/etape-1.jpg",
+        "illustration": "assets/images/projets/bras-robotise/etape-1.svg"
       },
       {
         "titre": {
@@ -6901,7 +8209,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Fil marron au GND, fil rouge au 5V, fil orange sur D6.",
           "ar": "السلك البني بـ GND، والسلك الأحمر بـ 5V، والسلك البرتقالي بالمنفذ D6."
         },
-        "image": "assets/images/projets/bras-robotise/etape-2.jpg"
+        "image": "assets/images/projets/bras-robotise/etape-2.jpg",
+        "illustration": "assets/images/projets/bras-robotise/etape-2.svg"
       },
       {
         "titre": {
@@ -6912,7 +8221,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Pattes des bords au 5V et au GND, curseur (milieu) sur A0.",
           "ar": "الرِّجلان الجانبيتان بـ 5V و GND، والمنزلق (الوسط) بالمنفذ A0."
         },
-        "image": "assets/images/projets/bras-robotise/etape-3.jpg"
+        "image": "assets/images/projets/bras-robotise/etape-3.jpg",
+        "illustration": "assets/images/projets/bras-robotise/etape-3.svg"
       },
       {
         "titre": {
@@ -6923,7 +8233,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Bouton « mémoire » sur D2, bouton « rejouer » sur D3, l'autre patte de chacun au GND.",
           "ar": "زر « الذاكرة » على D2، وزر « الإعادة » على D3، والرِّجل الأخرى لكل منهما بـ GND."
         },
-        "image": "assets/images/projets/bras-robotise/etape-4.jpg"
+        "image": "assets/images/projets/bras-robotise/etape-4.jpg",
+        "illustration": "assets/images/projets/bras-robotise/etape-4.svg"
       },
       {
         "titre": {
@@ -6934,7 +8245,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Tourne doucement : si la pince force en position fermée ou ouverte, change ANGLE_MIN ou ANGLE_MAX. Un servo qui force chauffe et s'abîme.",
           "ar": "أدر ببطء: إذا ضغط الملقط في وضعية الإغلاق أو الفتح، غيّر ANGLE_MIN أو ANGLE_MAX. السيرفو الذي يضغط يسخن ويتلف."
         },
-        "image": "assets/images/projets/bras-robotise/etape-5.jpg"
+        "image": "assets/images/projets/bras-robotise/etape-5.jpg",
+        "illustration": "assets/images/projets/bras-robotise/etape-5.svg"
       },
       {
         "titre": {
@@ -6945,7 +8257,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Choisis une position, appuie sur « mémoire » ; recommence plusieurs fois, puis appuie sur « rejouer ». Les deux boutons ensemble effacent la mémoire.",
           "ar": "اختر وضعية واضغط على « الذاكرة »؛ كرر ذلك عدة مرات، ثم اضغط على « الإعادة ». الضغط على الزرين معا يمحو الذاكرة."
         },
-        "image": "assets/images/projets/bras-robotise/etape-6.jpg"
+        "image": "assets/images/projets/bras-robotise/etape-6.jpg",
+        "illustration": "assets/images/projets/bras-robotise/etape-6.svg"
       }
     ],
     "bibliotheques": [
@@ -7276,42 +8589,90 @@ window.ROBOLAB_PROJETS = [
     "connexions": [
       {
         "composant": "L298N",
+        "nom": {
+          "fr": "L298N",
+          "ar": "وحدة L298N"
+        },
         "brocheComposant": "IN1",
+        "brocheNom": {
+          "fr": "IN1",
+          "ar": "IN1"
+        },
         "brocheCarte": "GPIO 27",
         "couleur": "#2563eb",
         "via": null
       },
       {
         "composant": "L298N",
+        "nom": {
+          "fr": "L298N",
+          "ar": "وحدة L298N"
+        },
         "brocheComposant": "IN2",
+        "brocheNom": {
+          "fr": "IN2",
+          "ar": "IN2"
+        },
         "brocheCarte": "GPIO 26",
         "couleur": "#16a34a",
         "via": null
       },
       {
         "composant": "L298N",
+        "nom": {
+          "fr": "L298N",
+          "ar": "وحدة L298N"
+        },
         "brocheComposant": "IN3",
+        "brocheNom": {
+          "fr": "IN3",
+          "ar": "IN3"
+        },
         "brocheCarte": "GPIO 25",
         "couleur": "#2563eb",
         "via": null
       },
       {
         "composant": "L298N",
+        "nom": {
+          "fr": "L298N",
+          "ar": "وحدة L298N"
+        },
         "brocheComposant": "IN4",
+        "brocheNom": {
+          "fr": "IN4",
+          "ar": "IN4"
+        },
         "brocheCarte": "GPIO 33",
         "couleur": "#16a34a",
         "via": null
       },
       {
         "composant": "L298N",
+        "nom": {
+          "fr": "L298N",
+          "ar": "وحدة L298N"
+        },
         "brocheComposant": "5V",
+        "brocheNom": {
+          "fr": "5V",
+          "ar": "5V"
+        },
         "brocheCarte": "VIN",
         "couleur": "#e11d48",
         "via": null
       },
       {
         "composant": "L298N",
+        "nom": {
+          "fr": "L298N",
+          "ar": "وحدة L298N"
+        },
         "brocheComposant": "GND",
+        "brocheNom": {
+          "fr": "GND",
+          "ar": "GND"
+        },
         "brocheCarte": "GND",
         "couleur": "#334155",
         "via": null
@@ -7327,7 +8688,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Ajoute les cartes ESP32 (voir la page Bases), puis choisis « ESP32 Dev Module » dans Outils → Carte.",
           "ar": "أضف بطاقات ESP32 (انظر صفحة الأساسيات)، ثم اختر « ESP32 Dev Module » من Outils ← Carte."
         },
-        "image": "assets/images/projets/robot-bluetooth-esp32/etape-1.jpg"
+        "image": "assets/images/projets/robot-bluetooth-esp32/etape-1.jpg",
+        "illustration": "assets/images/projets/robot-bluetooth-esp32/etape-1.svg"
       },
       {
         "titre": {
@@ -7338,7 +8700,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Fixe les 2 moteurs, les roues, la roue folle et le support de piles sur le plateau.",
           "ar": "ثبّت المحركين والعجلتين والعجلة الحرة وحامل البطاريات على اللوحة."
         },
-        "image": "assets/images/projets/robot-bluetooth-esp32/etape-2.jpg"
+        "image": "assets/images/projets/robot-bluetooth-esp32/etape-2.jpg",
+        "illustration": "assets/images/projets/robot-bluetooth-esp32/etape-2.svg"
       },
       {
         "titre": {
@@ -7349,7 +8712,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Moteurs sur OUT1-OUT2 et OUT3-OUT4, batterie sur 12V et GND. Laisse les cavaliers ENA et ENB en place (pleine vitesse).",
           "ar": "المحركان بـ OUT1-OUT2 و OUT3-OUT4، والبطارية بـ 12V و GND. اترك القنطرتين ENA و ENB في مكانهما (السرعة القصوى)."
         },
-        "image": "assets/images/projets/robot-bluetooth-esp32/etape-3.jpg"
+        "image": "assets/images/projets/robot-bluetooth-esp32/etape-3.jpg",
+        "illustration": "assets/images/projets/robot-bluetooth-esp32/etape-3.svg"
       },
       {
         "titre": {
@@ -7360,7 +8724,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "IN1→27, IN2→26, IN3→25, IN4→33. 5V du L298N sur VIN de l'ESP32, GND sur GND.",
           "ar": "اربط IN1 بالمنفذ 27، و IN2 بالمنفذ 26، و IN3 بالمنفذ 25، و IN4 بالمنفذ 33. واربط منفذ 5V في L298N بـ VIN في ESP32، و GND بـ GND."
         },
-        "image": "assets/images/projets/robot-bluetooth-esp32/etape-4.jpg"
+        "image": "assets/images/projets/robot-bluetooth-esp32/etape-4.jpg",
+        "illustration": "assets/images/projets/robot-bluetooth-esp32/etape-4.svg"
       },
       {
         "titre": {
@@ -7371,7 +8736,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Sur un téléphone Android, installe « Serial Bluetooth Terminal ». Crée 5 boutons : F (avancer), B (reculer), L (gauche), R (droite), S (stop).",
           "ar": "على هاتف أندرويد، ثبّت تطبيق « Serial Bluetooth Terminal ». أنشئ 5 أزرار: F (تقدم)، B (تراجع)، L (يسار)، R (يمين)، S (توقف)."
         },
-        "image": "assets/images/projets/robot-bluetooth-esp32/etape-5.jpg"
+        "image": "assets/images/projets/robot-bluetooth-esp32/etape-5.jpg",
+        "illustration": "assets/images/projets/robot-bluetooth-esp32/etape-5.svg"
       },
       {
         "titre": {
@@ -7382,7 +8748,8 @@ window.ROBOLAB_PROJETS = [
           "fr": "Active le Bluetooth, associe « RoboLab-Equipe1 », connecte-toi dans l'application et appuie sur les boutons.",
           "ar": "شغّل البلوتوث، اقرن الجهاز « RoboLab-Equipe1 »، اتصل من التطبيق واضغط على الأزرار."
         },
-        "image": "assets/images/projets/robot-bluetooth-esp32/etape-6.jpg"
+        "image": "assets/images/projets/robot-bluetooth-esp32/etape-6.jpg",
+        "illustration": "assets/images/projets/robot-bluetooth-esp32/etape-6.svg"
       }
     ],
     "bibliotheques": [

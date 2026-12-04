@@ -32,8 +32,12 @@ Le code Arduino, les noms de broches et les schémas restent en LTR.
   - `id`, `niveau`, `ordre`, `carte` (`arduino-uno` ou `esp32`), `duree` (minutes), `difficulte` (1 à 5), `points`
   - `titre`, `resume`, `objectif`, `defi` (bilingues)
   - `materiel` : `[{id, quantite}]` (ids du catalogue)
-  - `connexions` : `[{composant, brocheComposant, brocheCarte, couleur, via}]` → tableau des connexions (`via` bilingue ou null)
-  - `etapes` : `[{titre, texte, image}]` (`image` = photo .jpg optionnelle)
+  - `connexions` : `[{composant, nom, brocheComposant, brocheNom, brocheCarte, couleur, via}]` → tableau des connexions (PC) et cartes (téléphone)
+    - `nom` et `brocheNom` : textes bilingues `{fr, ar}` affichés à l'écran ; les vrais noms de broches (VCC, GND, Trig, Echo, SDA…) restent en caractères latins dans les deux langues
+    - `composant` et `brocheComposant` : noms français d'origine, utilisés par les générateurs d'illustrations SVG (ne pas les traduire)
+    - `via` : bilingue ou null
+  - `etapes` : `[{titre, texte, image, illustration}]` : `image` = photo .jpg optionnelle ;
+    `illustration` = dessin .svg « montage progressif » affiché tant que la photo n'existe pas
   - `code` : code Arduino complet ; `bibliotheques` : liste
   - `explications` : `[{ligne, texte}]` → explication du code
   - `wokwiUrl` : lien du simulateur
@@ -58,6 +62,6 @@ Le code Arduino, les noms de broches et les schémas restent en LTR.
 
 ## Images
 - `assets/images/materiel/<id>.svg` : illustrations des composants (fournies)
-- `assets/images/projets/<id>/couverture.svg` et `cablage.svg` (fournies)
+- `assets/images/projets/<id>/couverture.svg`, `cablage.svg` et `etape-<n>.svg` (fournies)
 - `assets/images/placeholder.svg` : à afficher quand une photo .jpg manque (`onerror`)
 - `assets/images/LISEZ-MOI.md` : liste des photos réelles à prendre (optionnelles)
