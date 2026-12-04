@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "author": "RoboLab",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {
+        "env": "micropython-20231227-v1.22.0"
+      }
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultrason",
+      "top": -40,
+      "left": 300,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    ["ultrason:VCC", "esp:5V", "#e11d48", []],
+    ["ultrason:TRIG", "esp:5", "#2563eb", []],
+    ["ultrason:ECHO", "esp:18", "#16a34a", []],
+    ["ultrason:GND", "esp:GND.3", "#334155", []]
+  ],
+  "dependencies": {}
+}

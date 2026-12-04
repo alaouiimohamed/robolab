@@ -3468,5 +3468,1409 @@ window.ROBOLAB_LECONS = [
         }
       }
     ]
+  },
+  {
+    "id": "py-mp-thonny",
+    "niveau": 4,
+    "ordre": 1,
+    "emoji": "🛠️",
+    "type": "carte",
+    "duree": 45,
+    "titre": {
+      "fr": "Installer MicroPython avec Thonny",
+      "ar": "تثبيت MicroPython بواسطة Thonny"
+    },
+    "resume": {
+      "fr": "Mettre Python sur la carte ESP32 : installer Thonny, flasher le firmware MicroPython et parler à la carte.",
+      "ar": "وضع بايثون على بطاقة ESP32: تثبيت Thonny، وتحميل البرنامج الثابت MicroPython، والتحاور مع البطاقة."
+    },
+    "materiel": [
+      {
+        "id": "esp32",
+        "quantite": 1
+      }
+    ],
+    "parties": [
+      {
+        "titre": {
+          "fr": "MicroPython, c'est quoi ?",
+          "ar": "ما هو MicroPython؟"
+        },
+        "texte": {
+          "fr": [
+            "**MicroPython** est une version de Python faite pour les petites cartes électroniques comme l'**ESP32**. On écrit exactement le même Python que dans les leçons précédentes, avec en plus des modules pour l'électronique : `machine` (les broches) et `time` (les pauses).",
+            "Au lieu de l'IDE Arduino, on utilise **Thonny**, un éditeur Python simple qui sait envoyer le code à la carte. Une seule fois au départ, il faut installer MicroPython sur l'ESP32 : c'est le **firmware**."
+          ],
+          "ar": [
+            "**MicroPython** نسخة من بايثون مخصّصة للبطاقات الإلكترونية الصغيرة مثل **ESP32**. نكتب نفس بايثون التي تعلّمناها في الدروس السابقة، مع وحدات إضافية للإلكترونيك: `machine` (المنافذ) و`time` (فترات الانتظار).",
+            "بدل بيئة الأردوينو، نستعمل **Thonny**، وهو محرر بايثون بسيط يستطيع إرسال الشفرة إلى البطاقة. ومرة واحدة في البداية، يجب تثبيت MicroPython على ESP32: إنه **البرنامج الثابت (firmware)**."
+          ]
+        }
+      },
+      {
+        "titre": {
+          "fr": "Installer Thonny",
+          "ar": "تثبيت Thonny"
+        },
+        "texte": {
+          "fr": [
+            "Thonny est gratuit et existe pour Windows, macOS et Linux."
+          ],
+          "ar": [
+            "Thonny مجاني ومتوفر لويندوز وmacOS ولينكس."
+          ]
+        },
+        "liste": {
+          "fr": [
+            "Va sur `thonny.org` et télécharge la version pour Windows.",
+            "Lance l'installation en gardant les options proposées, puis ouvre Thonny.",
+            "Branche l'ESP32 au PC avec un câble USB **de données** (certains câbles servent seulement à charger et ne marchent pas)."
+          ],
+          "ar": [
+            "ادخل إلى `thonny.org` وحمّل النسخة الخاصة بويندوز.",
+            "شغّل التثبيت مع الإبقاء على الخيارات المقترحة، ثم افتح Thonny.",
+            "صِل ESP32 بالحاسوب بكابل USB **للبيانات** (بعض الكابلات تصلح للشحن فقط ولا تعمل)."
+          ]
+        }
+      },
+      {
+        "titre": {
+          "fr": "Installer le firmware MicroPython",
+          "ar": "تثبيت البرنامج الثابت MicroPython"
+        },
+        "texte": {
+          "fr": [
+            "À faire une seule fois par carte :"
+          ],
+          "ar": [
+            "يُنجز مرة واحدة فقط لكل بطاقة:"
+          ]
+        },
+        "liste": {
+          "fr": [
+            "Dans Thonny : menu **Tools → Options → Interpreter**, choisis **MicroPython (ESP32)**.",
+            "Clique en bas sur **Install or update MicroPython (esptool)**.",
+            "Choisis le **port** de la carte (par exemple `COM3`), la famille **ESP32**, la variante **Espressif • ESP32 / WROOM**, puis la dernière version proposée.",
+            "Clique sur **Install** et attends 100 %. Si l'écriture reste bloquée sur « Connecting… », maintiens le bouton **BOOT** de la carte appuyé quelques secondes.",
+            "Ferme la fenêtre, vérifie que le port est bien choisi dans **Interpreter**, puis clique sur **OK**."
+          ],
+          "ar": [
+            "في Thonny: القائمة **Tools ← Options ← Interpreter**، واختر **MicroPython (ESP32)**.",
+            "اضغط في الأسفل على **Install or update MicroPython (esptool)**.",
+            "اختر **منفذ** البطاقة (مثلا `COM3`)، والعائلة **ESP32**، والنوع **Espressif • ESP32 / WROOM**، ثم آخر نسخة مقترحة.",
+            "اضغط على **Install** وانتظر 100%. إذا بقيت الكتابة متوقفة عند «Connecting…»، اضغط باستمرار على زر **BOOT** في البطاقة لبضع ثوان.",
+            "أغلق النافذة، وتأكد من اختيار المنفذ في **Interpreter**، ثم اضغط على **OK**."
+          ]
+        },
+        "astuce": {
+          "fr": [
+            "Aucun port n'apparaît ? Installe le pilote de la puce USB de ta carte : **CP210x** ou **CH340** (le nom est écrit sur la petite puce près du connecteur USB)."
+          ],
+          "ar": [
+            "لا يظهر أي منفذ؟ ثبّت تعريف شريحة USB في بطاقتك: **CP210x** أو **CH340** (الاسم مكتوب على الشريحة الصغيرة قرب منفذ USB)."
+          ]
+        }
+      },
+      {
+        "titre": {
+          "fr": "Parler à la carte",
+          "ar": "التحاور مع البطاقة"
+        },
+        "texte": {
+          "fr": [
+            "En bas de Thonny, la fenêtre **Shell** affiche `>>>` : c'est la carte qui t'écoute (on l'appelle le **REPL**). Tape une ligne de Python et appuie sur Entrée : c'est l'ESP32 qui l'exécute !",
+            "Pour qu'un programme démarre **tout seul** à chaque mise sous tension, enregistre-le sur la carte sous le nom `main.py` : **File → Save as… → MicroPython device**. Le bouton rouge **Stop** arrête le programme en cours."
+          ],
+          "ar": [
+            "في أسفل Thonny، تعرض نافذة **Shell** العلامة `>>>`: إنها البطاقة التي تستمع إليك (نسميها **REPL**). اكتب سطر بايثون واضغط على مفتاح Enter: إنها ESP32 التي تنفّذه!",
+            "لكي يشتغل البرنامج **وحده** عند كل تشغيل للبطاقة، احفظه على البطاقة باسم `main.py`: **File ← Save as… ← MicroPython device**. والزر الأحمر **Stop** يوقف البرنامج الجاري."
+          ]
+        },
+        "code": "print(\"Hello ESP32\")\nimport machine\nprint(machine.freq())",
+        "fichier": "Shell"
+      }
+    ],
+    "exercice": {
+      "consigne": {
+        "fr": [
+          "Prépare ta carte : à la fin, elle doit afficher un message toute seule quand on appuie sur son bouton **EN** (redémarrage)."
+        ],
+        "ar": [
+          "جهّز بطاقتك: في النهاية، يجب أن تعرض رسالة وحدها عند الضغط على زرها **EN** (إعادة التشغيل)."
+        ]
+      },
+      "taches": {
+        "fr": [
+          "Installe Thonny et le firmware MicroPython sur ton ESP32.",
+          "Dans le Shell, tape `print(\"Hello ESP32\")` et vérifie la réponse de la carte.",
+          "Écris un programme de 3 lignes de `print()` (ton nom, ta classe, un message) et enregistre-le sur la carte sous le nom `main.py`.",
+          "Appuie sur le bouton **EN** de la carte : ton message doit s'afficher dans le Shell."
+        ],
+        "ar": [
+          "ثبّت Thonny والبرنامج الثابت MicroPython على ESP32.",
+          "في Shell، اكتب `print(\"Hello ESP32\")` وتحقّق من جواب البطاقة.",
+          "اكتب برنامجا من 3 أسطر `print()` (اسمك، قسمك، رسالة) واحفظه على البطاقة باسم `main.py`.",
+          "اضغط على زر **EN** في البطاقة: يجب أن تظهر رسالتك في Shell."
+        ]
+      },
+      "correction": "print(\"Name: Sara\")\nprint(\"Class: 1st year\")\nprint(\"My ESP32 speaks Python!\")"
+    },
+    "quiz": [
+      {
+        "question": {
+          "fr": "Qu'est-ce que le firmware MicroPython ?",
+          "ar": "ما هو البرنامج الثابت MicroPython؟"
+        },
+        "choix": [
+          {
+            "fr": "Le programme installé une fois sur la carte pour qu'elle comprenne Python",
+            "ar": "البرنامج الذي يُثبَّت مرة واحدة على البطاقة لكي تفهم بايثون"
+          },
+          {
+            "fr": "Un câble USB spécial",
+            "ar": "كابل USB خاص"
+          },
+          {
+            "fr": "Un module pour PyCharm",
+            "ar": "وحدة لـ PyCharm"
+          }
+        ],
+        "bonne": 0,
+        "explication": {
+          "fr": "Sans firmware MicroPython, l'ESP32 ne sait pas exécuter de Python.",
+          "ar": "بدون البرنامج الثابت MicroPython، لا تستطيع ESP32 تنفيذ بايثون."
+        }
+      },
+      {
+        "question": {
+          "fr": "Quel nom donner au fichier pour qu'il démarre tout seul ?",
+          "ar": "ما الاسم الذي نعطيه للملف لكي يشتغل وحده؟"
+        },
+        "choix": [
+          "`main.py`",
+          "`start.py`",
+          "`hello.ino`"
+        ],
+        "bonne": 0,
+        "explication": {
+          "fr": "Au démarrage, MicroPython exécute automatiquement `main.py`.",
+          "ar": "عند التشغيل، تنفّذ MicroPython الملف `main.py` تلقائيا."
+        }
+      },
+      {
+        "question": {
+          "fr": "Que signifie `>>>` dans le Shell de Thonny ?",
+          "ar": "ماذا تعني `>>>` في Shell الخاص بـ Thonny؟"
+        },
+        "choix": [
+          {
+            "fr": "La carte attend une instruction Python",
+            "ar": "البطاقة تنتظر تعليمة بايثون"
+          },
+          {
+            "fr": "Une erreur",
+            "ar": "خطأ"
+          },
+          {
+            "fr": "La carte est éteinte",
+            "ar": "البطاقة مطفأة"
+          }
+        ],
+        "bonne": 0,
+        "explication": {
+          "fr": "C'est l'invite du REPL : la carte exécute chaque ligne qu'on tape.",
+          "ar": "إنها علامة REPL: تنفّذ البطاقة كل سطر نكتبه."
+        }
+      }
+    ],
+    "erreurs": [
+      {
+        "probleme": {
+          "fr": "Aucun port COM n'apparaît.",
+          "ar": "لا يظهر أي منفذ COM."
+        },
+        "solution": {
+          "fr": "Câble USB de charge seulement, ou pilote CP210x / CH340 manquant.",
+          "ar": "كابل USB للشحن فقط، أو تعريف CP210x / CH340 غير مثبّت."
+        }
+      },
+      {
+        "probleme": {
+          "fr": "« Device is busy or does not respond ».",
+          "ar": "«Device is busy or does not respond»."
+        },
+        "solution": {
+          "fr": "Un programme tourne déjà : cliquer sur **Stop** (ou Ctrl+C dans le Shell), et fermer l'IDE Arduino s'il utilise le même port.",
+          "ar": "برنامج يشتغل مسبقا: اضغط على **Stop** (أو Ctrl+C في Shell)، وأغلق بيئة الأردوينو إن كانت تستعمل نفس المنفذ."
+        }
+      }
+    ]
+  },
+  {
+    "id": "py-mp-led",
+    "niveau": 4,
+    "ordre": 2,
+    "emoji": "💡",
+    "type": "carte",
+    "duree": 40,
+    "titre": {
+      "fr": "Faire clignoter une LED",
+      "ar": "جعل مصباح LED يومض"
+    },
+    "resume": {
+      "fr": "Ton premier programme MicroPython sur l'ESP32 : allumer, éteindre et faire clignoter une LED.",
+      "ar": "أول برنامج MicroPython لك على ESP32: إشعال مصباح LED، وإطفاؤه، وجعله يومض."
+    },
+    "materiel": [
+      {
+        "id": "esp32",
+        "quantite": 1
+      },
+      {
+        "id": "breadboard",
+        "quantite": 1
+      },
+      {
+        "id": "led",
+        "quantite": 1
+      },
+      {
+        "id": "resistances",
+        "quantite": 1
+      },
+      {
+        "id": "fils-dupont",
+        "quantite": 2
+      }
+    ],
+    "images": {
+      "cablage": "assets/images/python/py-mp-led/cablage.svg"
+    },
+    "connexions": [
+      {
+        "composant": "LED",
+        "nom": {
+          "fr": "LED",
+          "ar": "المصباح LED"
+        },
+        "brocheComposant": "Anode",
+        "brocheNom": {
+          "fr": "Anode (+), patte longue",
+          "ar": "الأنود (+)، الرجل الطويلة"
+        },
+        "brocheCarte": "GPIO 23",
+        "couleur": "#f97316",
+        "via": {
+          "fr": "résistance 220 Ω",
+          "ar": "مقاومة 220 Ω"
+        }
+      },
+      {
+        "composant": "LED",
+        "nom": {
+          "fr": "LED",
+          "ar": "المصباح LED"
+        },
+        "brocheComposant": "Cathode",
+        "brocheNom": {
+          "fr": "Cathode (-), patte courte",
+          "ar": "الكاثود (-)، الرجل القصيرة"
+        },
+        "brocheCarte": "GND",
+        "couleur": "#334155",
+        "via": null
+      }
+    ],
+    "wokwi": "py-mp-led",
+    "wokwiUrl": "https://wokwi.com/projects/new/micropython-esp32",
+    "projetLie": "led-clignotante",
+    "parties": [
+      {
+        "titre": {
+          "fr": "Le montage",
+          "ar": "التركيب"
+        },
+        "texte": {
+          "fr": [
+            "C'est le même montage que le projet « LED clignotante », mais sur l'ESP32 : la patte longue de la LED va à la broche **GPIO 23** à travers une résistance de 220 Ω, la patte courte va à **GND**.",
+            "Sur la carte, la broche est souvent marquée `D23` ou simplement `23`. Beaucoup de cartes ont aussi une petite LED intégrée sur **GPIO 2** : tu peux l'utiliser pour un premier essai sans câbler."
+          ],
+          "ar": [
+            "إنه نفس تركيب مشروع «المصباح الوامض»، لكن على ESP32: الرجل الطويلة للمصباح تُوصل بالمنفذ **GPIO 23** عبر مقاومة 220 Ω، والرجل القصيرة بـ **GND**.",
+            "على البطاقة، يُكتب المنفذ غالبا `D23` أو `23` فقط. وفي كثير من البطاقات مصباح صغير مدمج على **GPIO 2**: يمكنك استعماله لتجربة أولى دون توصيل."
+          ]
+        }
+      },
+      {
+        "titre": {
+          "fr": "Le code",
+          "ar": "الشفرة"
+        },
+        "texte": {
+          "fr": [
+            "`Pin(23, Pin.OUT)` prépare la broche 23 en **sortie** (comme `pinMode` sur Arduino). `led.on()` et `led.off()` allument et éteignent (comme `digitalWrite`).",
+            "`time.sleep(0.5)` attend une demi-seconde : avec MicroPython, la durée est en **secondes**. La boucle `while True:` répète pour toujours, comme `loop()`."
+          ],
+          "ar": [
+            "`Pin(23, Pin.OUT)` تهيّئ المنفذ 23 **كمخرج** (مثل `pinMode` في الأردوينو). و`led.on()` و`led.off()` تشعل وتطفئ (مثل `digitalWrite`).",
+            "`time.sleep(0.5)` تنتظر نصف ثانية: في MicroPython المدة **بالثواني**. والحلقة `while True:` تكرّر إلى الأبد، مثل `loop()`."
+          ]
+        },
+        "code": "from machine import Pin\nimport time\n\nled = Pin(23, Pin.OUT)\n\nwhile True:\n    led.on()\n    time.sleep(0.5)\n    led.off()\n    time.sleep(0.5)\n"
+      },
+      {
+        "titre": {
+          "fr": "Comparer avec Arduino",
+          "ar": "المقارنة مع الأردوينو"
+        },
+        "texte": {
+          "fr": [
+            "Le même programme en C++ pour Arduino. Repère les équivalences : `Pin(..., Pin.OUT)` ↔ `pinMode`, `led.on()` ↔ `digitalWrite(..., HIGH)`, `time.sleep(0.5)` ↔ `delay(500)`."
+          ],
+          "ar": [
+            "نفس البرنامج بـ C++ للأردوينو. تعرّف على المقابلات: `Pin(..., Pin.OUT)` ↔ `pinMode`، و`led.on()` ↔ `digitalWrite(..., HIGH)`، و`time.sleep(0.5)` ↔ `delay(500)`."
+          ]
+        },
+        "code": "void setup() {\n  pinMode(23, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(23, HIGH);\n  delay(500);\n  digitalWrite(23, LOW);\n  delay(500);\n}",
+        "langage": "cpp",
+        "fichier": "led.ino"
+      }
+    ],
+    "exercice": {
+      "consigne": {
+        "fr": [
+          "Crée un signal lumineux : la LED clignote **3 fois rapidement** (0,2 s allumée, 0,2 s éteinte), puis reste éteinte **2 secondes**, et ainsi de suite."
+        ],
+        "ar": [
+          "أنشئ إشارة ضوئية: يومض المصباح **3 مرات بسرعة** (0.2 ث مشتعلا، 0.2 ث مطفأ)، ثم يبقى مطفأ **ثانيتين**، وهكذا دواليك."
+        ]
+      },
+      "taches": {
+        "fr": [
+          "Câble la LED sur GPIO 23 et teste le code de la leçon.",
+          "Modifie le programme avec une boucle `for` pour les 3 clignotements, puis une pause de 2 s.",
+          "Bonus : envoie **SOS** en morse (3 courts, 3 longs, 3 courts)."
+        ],
+        "ar": [
+          "صِل المصباح بـ GPIO 23 وجرّب شفرة الدرس.",
+          "عدّل البرنامج بحلقة `for` للومضات الثلاث، ثم انتظار ثانيتين.",
+          "إضافة: أرسل **SOS** بشفرة مورس (3 قصيرة، 3 طويلة، 3 قصيرة)."
+        ]
+      },
+      "correction": "from machine import Pin\nimport time\n\nled = Pin(23, Pin.OUT)\n\nwhile True:\n    for i in range(3):\n        led.on()\n        time.sleep(0.2)\n        led.off()\n        time.sleep(0.2)\n    time.sleep(2)"
+    },
+    "quiz": [
+      {
+        "question": {
+          "fr": "Que fait `Pin(23, Pin.OUT)` ?",
+          "ar": "ماذا تفعل `Pin(23, Pin.OUT)`؟"
+        },
+        "choix": [
+          {
+            "fr": "Elle prépare la broche 23 en sortie",
+            "ar": "تهيّئ المنفذ 23 كمخرج"
+          },
+          {
+            "fr": "Elle allume la LED",
+            "ar": "تشعل المصباح"
+          },
+          {
+            "fr": "Elle lit la broche 23",
+            "ar": "تقرأ المنفذ 23"
+          }
+        ],
+        "bonne": 0,
+        "explication": {
+          "fr": "C'est l'équivalent de `pinMode(23, OUTPUT)`.",
+          "ar": "إنها مقابل `pinMode(23, OUTPUT)`."
+        }
+      },
+      {
+        "question": {
+          "fr": "`time.sleep(0.5)` en MicroPython correspond à quoi sur Arduino ?",
+          "ar": "`time.sleep(0.5)` في MicroPython تقابل ماذا في الأردوينو؟"
+        },
+        "choix": [
+          "`delay(500)`",
+          "`delay(0.5)`",
+          "`delay(5)`"
+        ],
+        "bonne": 0,
+        "explication": {
+          "fr": "0,5 seconde = 500 millisecondes.",
+          "ar": "0.5 ثانية = 500 جزء من الألف من الثانية."
+        }
+      },
+      {
+        "question": {
+          "fr": "Pourquoi met-on une résistance de 220 Ω avec la LED ?",
+          "ar": "لماذا نضع مقاومة 220 Ω مع المصباح؟"
+        },
+        "choix": [
+          {
+            "fr": "Pour limiter le courant et protéger la LED et la carte",
+            "ar": "لتحديد التيار وحماية المصباح والبطاقة"
+          },
+          {
+            "fr": "Pour que la LED clignote",
+            "ar": "لكي يومض المصباح"
+          },
+          {
+            "fr": "Ce n'est pas utile sur l'ESP32",
+            "ar": "لا فائدة منها في ESP32"
+          }
+        ],
+        "bonne": 0,
+        "explication": {
+          "fr": "Sans résistance, le courant est trop fort.",
+          "ar": "بدون مقاومة، يكون التيار قويا جدا."
+        }
+      }
+    ],
+    "erreurs": [
+      {
+        "probleme": {
+          "fr": "La LED ne s'allume jamais.",
+          "ar": "المصباح لا يشتعل أبدا."
+        },
+        "solution": {
+          "fr": "LED à l'envers (patte longue vers GPIO 23), mauvaise broche, ou programme pas lancé (bouton ▶ de Thonny).",
+          "ar": "المصباح مقلوب (الرجل الطويلة نحو GPIO 23)، أو منفذ خاطئ، أو البرنامج لم يُشغَّل (زر ▶ في Thonny)."
+        }
+      },
+      {
+        "probleme": {
+          "fr": "`ImportError: no module named 'machine'`.",
+          "ar": "`ImportError: no module named 'machine'`."
+        },
+        "solution": {
+          "fr": "Le code a été lancé sur le PC et non sur la carte : en bas à droite de Thonny, choisir l'interpréteur MicroPython (ESP32).",
+          "ar": "شُغّلت الشفرة على الحاسوب وليس على البطاقة: في أسفل يمين Thonny، اختر المفسّر MicroPython (ESP32)."
+        }
+      }
+    ]
+  },
+  {
+    "id": "py-mp-bouton",
+    "niveau": 4,
+    "ordre": 3,
+    "emoji": "🔘",
+    "type": "carte",
+    "duree": 45,
+    "titre": {
+      "fr": "Lire un bouton",
+      "ar": "قراءة زر"
+    },
+    "resume": {
+      "fr": "Lire l'état d'un bouton poussoir avec la résistance de tirage interne, allumer une LED et compter les appuis.",
+      "ar": "قراءة حالة زر ضاغط بواسطة مقاومة السحب الداخلية، وإشعال مصباح، وعدّ الضغطات."
+    },
+    "materiel": [
+      {
+        "id": "esp32",
+        "quantite": 1
+      },
+      {
+        "id": "breadboard",
+        "quantite": 1
+      },
+      {
+        "id": "bouton",
+        "quantite": 1
+      },
+      {
+        "id": "led",
+        "quantite": 1
+      },
+      {
+        "id": "resistances",
+        "quantite": 1
+      },
+      {
+        "id": "fils-dupont",
+        "quantite": 4
+      }
+    ],
+    "images": {
+      "cablage": "assets/images/python/py-mp-bouton/cablage.svg"
+    },
+    "connexions": [
+      {
+        "composant": "Bouton",
+        "nom": {
+          "fr": "Bouton poussoir",
+          "ar": "الزر الضاغط"
+        },
+        "brocheComposant": "Patte 1",
+        "brocheNom": {
+          "fr": "Patte 1",
+          "ar": "الرجل 1"
+        },
+        "brocheCarte": "GPIO 4",
+        "couleur": "#2563eb",
+        "via": null
+      },
+      {
+        "composant": "Bouton",
+        "nom": {
+          "fr": "Bouton poussoir",
+          "ar": "الزر الضاغط"
+        },
+        "brocheComposant": "Patte 2",
+        "brocheNom": {
+          "fr": "Patte 2 (en diagonale)",
+          "ar": "الرجل 2 (قطريا)"
+        },
+        "brocheCarte": "GND",
+        "couleur": "#334155",
+        "via": null
+      },
+      {
+        "composant": "LED",
+        "nom": {
+          "fr": "LED",
+          "ar": "المصباح LED"
+        },
+        "brocheComposant": "Anode",
+        "brocheNom": {
+          "fr": "Anode (+), patte longue",
+          "ar": "الأنود (+)، الرجل الطويلة"
+        },
+        "brocheCarte": "GPIO 23",
+        "couleur": "#f97316",
+        "via": {
+          "fr": "résistance 220 Ω",
+          "ar": "مقاومة 220 Ω"
+        }
+      },
+      {
+        "composant": "LED",
+        "nom": {
+          "fr": "LED",
+          "ar": "المصباح LED"
+        },
+        "brocheComposant": "Cathode",
+        "brocheNom": {
+          "fr": "Cathode (-), patte courte",
+          "ar": "الكاثود (-)، الرجل القصيرة"
+        },
+        "brocheCarte": "GND",
+        "couleur": "#334155",
+        "via": null
+      }
+    ],
+    "wokwi": "py-mp-bouton",
+    "wokwiUrl": "https://wokwi.com/projects/new/micropython-esp32",
+    "projetLie": "bouton-interrupteur",
+    "parties": [
+      {
+        "titre": {
+          "fr": "Le montage et la résistance de tirage",
+          "ar": "التركيب ومقاومة السحب"
+        },
+        "texte": {
+          "fr": [
+            "Le bouton relie **GPIO 4** à **GND** quand on appuie. Pour que la broche ne « flotte » pas quand le bouton est relâché, on active la résistance de tirage interne de l'ESP32 : `Pin.PULL_UP`.",
+            "Conséquence : la lecture est **inversée**. Bouton relâché → `1` ; bouton appuyé → `0`. Revois la fiche [Bases : résistance pull-up](#/bases/pull-up) si besoin."
+          ],
+          "ar": [
+            "يصل الزر **GPIO 4** بـ **GND** عند الضغط عليه. ولكي لا يبقى المنفذ «عائما» عندما يكون الزر محرَّرا، نفعّل مقاومة السحب الداخلية في ESP32: `Pin.PULL_UP`.",
+            "النتيجة: القراءة **معكوسة**. الزر محرَّر ← `1`؛ الزر مضغوط ← `0`. راجع بطاقة [الأساسيات: مقاومة pull-up](#/bases/pull-up) عند الحاجة."
+          ]
+        }
+      },
+      {
+        "titre": {
+          "fr": "Allumer la LED quand on appuie",
+          "ar": "إشعال المصباح عند الضغط"
+        },
+        "texte": {
+          "fr": [
+            "`Pin(4, Pin.IN, Pin.PULL_UP)` prépare la broche 4 en **entrée** avec le tirage. `button.value()` lit l'état : 0 ou 1.",
+            "La petite pause de 0,01 s évite de lire le bouton des milliers de fois par seconde pour rien."
+          ],
+          "ar": [
+            "`Pin(4, Pin.IN, Pin.PULL_UP)` تهيّئ المنفذ 4 **كمدخل** مع السحب. و`button.value()` تقرأ الحالة: 0 أو 1.",
+            "الانتظار القصير 0.01 ث يتفادى قراءة الزر آلاف المرات في الثانية بلا فائدة."
+          ]
+        },
+        "code": "from machine import Pin\nimport time\n\nbutton = Pin(4, Pin.IN, Pin.PULL_UP)\nled = Pin(23, Pin.OUT)\n\nwhile True:\n    if button.value() == 0:\n        led.on()\n    else:\n        led.off()\n    time.sleep(0.01)\n"
+      },
+      {
+        "titre": {
+          "fr": "Compter les appuis",
+          "ar": "عدّ الضغطات"
+        },
+        "texte": {
+          "fr": [
+            "Pour compter, on ne regarde pas si le bouton **est** appuyé, mais s'il **vient d'être** appuyé : l'état précédent était 1 et l'état actuel est 0.",
+            "La pause de 0,02 s sert d'**anti-rebond** : au moment du contact, le bouton « rebondit » et donnerait plusieurs appuis."
+          ],
+          "ar": [
+            "للعدّ، لا ننظر هل الزر **مضغوط**، بل هل **ضُغط للتو**: الحالة السابقة كانت 1 والحالة الحالية 0.",
+            "الانتظار 0.02 ث يُستعمل **ضد الارتداد**: عند التلامس «يرتد» الزر فيعطي عدة ضغطات."
+          ]
+        },
+        "code": "from machine import Pin\nimport time\n\nbutton = Pin(4, Pin.IN, Pin.PULL_UP)\ncount = 0\nprevious = 1\n\nwhile True:\n    state = button.value()\n    if previous == 1 and state == 0:\n        count = count + 1\n        print(\"Presses:\", count)\n    previous = state\n    time.sleep(0.02)"
+      }
+    ],
+    "exercice": {
+      "consigne": {
+        "fr": [
+          "Transforme le montage en **télérupteur** : un appui allume la LED, l'appui suivant l'éteint, et ainsi de suite (comme l'interrupteur d'une lampe)."
+        ],
+        "ar": [
+          "حوّل التركيب إلى **مفتاح تبديل**: ضغطة تشعل المصباح، والضغطة التالية تطفئه، وهكذا (مثل مفتاح المصباح)."
+        ]
+      },
+      "taches": {
+        "fr": [
+          "Câble le bouton et la LED, puis teste les deux exemples de la leçon.",
+          "Reprends la détection d'un nouvel appui (`previous == 1 and state == 0`).",
+          "À chaque nouvel appui, inverse la LED : `led.value(not led.value())`.",
+          "Affiche dans le Shell `LED on` ou `LED off` à chaque changement."
+        ],
+        "ar": [
+          "صِل الزر والمصباح، ثم جرّب مثالي الدرس.",
+          "أعد استعمال كشف الضغطة الجديدة (`previous == 1 and state == 0`).",
+          "عند كل ضغطة جديدة، اعكس حالة المصباح: `led.value(not led.value())`.",
+          "اعرض في Shell `LED on` أو `LED off` عند كل تغيير."
+        ]
+      },
+      "correction": "from machine import Pin\nimport time\n\nbutton = Pin(4, Pin.IN, Pin.PULL_UP)\nled = Pin(23, Pin.OUT)\nprevious = 1\n\nwhile True:\n    state = button.value()\n    if previous == 1 and state == 0:\n        led.value(not led.value())\n        if led.value() == 1:\n            print(\"LED on\")\n        else:\n            print(\"LED off\")\n    previous = state\n    time.sleep(0.02)"
+    },
+    "quiz": [
+      {
+        "question": {
+          "fr": "Avec `Pin.PULL_UP`, que renvoie `button.value()` quand on appuie ?",
+          "ar": "مع `Pin.PULL_UP`، ماذا تُرجع `button.value()` عند الضغط؟"
+        },
+        "choix": [
+          "`0`",
+          "`1`",
+          "`True`"
+        ],
+        "bonne": 0,
+        "explication": {
+          "fr": "Le bouton relie la broche à GND : elle passe à 0.",
+          "ar": "الزر يصل المنفذ بـ GND: فيصبح 0."
+        }
+      },
+      {
+        "question": {
+          "fr": "À quoi sert la pause de 0,02 s quand on compte les appuis ?",
+          "ar": "ما فائدة الانتظار 0.02 ث عند عدّ الضغطات؟"
+        },
+        "choix": [
+          {
+            "fr": "Éviter de compter les rebonds du bouton",
+            "ar": "تفادي عدّ ارتدادات الزر"
+          },
+          {
+            "fr": "Laisser refroidir la carte",
+            "ar": "ترك البطاقة تبرد"
+          },
+          {
+            "fr": "Rien, on peut l'enlever",
+            "ar": "لا شيء، يمكن حذفه"
+          }
+        ],
+        "bonne": 0,
+        "explication": {
+          "fr": "Un bouton mécanique rebondit pendant quelques millisecondes.",
+          "ar": "الزر الميكانيكي يرتد لبضعة أجزاء من الألف من الثانية."
+        }
+      },
+      {
+        "question": {
+          "fr": "Que fait `Pin.PULL_UP` ?",
+          "ar": "ماذا تفعل `Pin.PULL_UP`؟"
+        },
+        "choix": [
+          {
+            "fr": "Elle active une résistance interne qui tire la broche à 1",
+            "ar": "تفعّل مقاومة داخلية تسحب المنفذ إلى 1"
+          },
+          {
+            "fr": "Elle allume la LED",
+            "ar": "تشعل المصباح"
+          },
+          {
+            "fr": "Elle met la broche en sortie",
+            "ar": "تجعل المنفذ مخرجا"
+          }
+        ],
+        "bonne": 0,
+        "explication": {
+          "fr": "Sans elle, la broche serait « flottante » et lirait n'importe quoi.",
+          "ar": "بدونها يكون المنفذ «عائما» ويقرأ قيما عشوائية."
+        }
+      }
+    ],
+    "erreurs": [
+      {
+        "probleme": {
+          "fr": "La LED s'allume quand on **relâche** le bouton.",
+          "ar": "يشتعل المصباح عندما **نحرّر** الزر."
+        },
+        "solution": {
+          "fr": "La lecture est inversée avec PULL_UP : tester `== 0` pour « appuyé ».",
+          "ar": "القراءة معكوسة مع PULL_UP: اختبر `== 0` لحالة «مضغوط»."
+        }
+      },
+      {
+        "probleme": {
+          "fr": "Le compteur augmente de 2 ou 3 à chaque appui.",
+          "ar": "يزيد العدّاد بـ 2 أو 3 عند كل ضغطة."
+        },
+        "solution": {
+          "fr": "Rebonds : garder la pause anti-rebond et ne compter que le passage de 1 à 0.",
+          "ar": "ارتدادات: احتفظ بالانتظار ضد الارتداد ولا تعدّ إلا الانتقال من 1 إلى 0."
+        }
+      }
+    ]
+  },
+  {
+    "id": "py-mp-ultrason",
+    "niveau": 4,
+    "ordre": 4,
+    "emoji": "📏",
+    "type": "carte",
+    "duree": 45,
+    "titre": {
+      "fr": "Lire le capteur ultrason",
+      "ar": "قراءة مستشعر الموجات فوق الصوتية"
+    },
+    "resume": {
+      "fr": "Mesurer une distance avec le HC-SR04 et une fonction measure_cm(), en protégeant l'ESP32 avec un pont diviseur.",
+      "ar": "قياس مسافة بالمستشعر HC-SR04 ودالة measure_cm()، مع حماية ESP32 بمقسّم جهد."
+    },
+    "materiel": [
+      {
+        "id": "esp32",
+        "quantite": 1
+      },
+      {
+        "id": "breadboard",
+        "quantite": 1
+      },
+      {
+        "id": "hc-sr04",
+        "quantite": 1
+      },
+      {
+        "id": "resistances",
+        "quantite": 2
+      },
+      {
+        "id": "fils-dupont",
+        "quantite": 6
+      }
+    ],
+    "images": {
+      "cablage": "assets/images/python/py-mp-ultrason/cablage.svg"
+    },
+    "connexions": [
+      {
+        "composant": "HC-SR04",
+        "nom": {
+          "fr": "HC-SR04",
+          "ar": "المستشعر HC-SR04"
+        },
+        "brocheComposant": "VCC",
+        "brocheNom": {
+          "fr": "VCC",
+          "ar": "VCC"
+        },
+        "brocheCarte": "VIN (5V)",
+        "couleur": "#e11d48",
+        "via": null
+      },
+      {
+        "composant": "HC-SR04",
+        "nom": {
+          "fr": "HC-SR04",
+          "ar": "المستشعر HC-SR04"
+        },
+        "brocheComposant": "Trig",
+        "brocheNom": {
+          "fr": "Trig",
+          "ar": "Trig"
+        },
+        "brocheCarte": "GPIO 5",
+        "couleur": "#2563eb",
+        "via": null
+      },
+      {
+        "composant": "HC-SR04",
+        "nom": {
+          "fr": "HC-SR04",
+          "ar": "المستشعر HC-SR04"
+        },
+        "brocheComposant": "Echo",
+        "brocheNom": {
+          "fr": "Echo",
+          "ar": "Echo"
+        },
+        "brocheCarte": "GPIO 18",
+        "couleur": "#16a34a",
+        "via": {
+          "fr": "pont diviseur 1 kΩ / 2 kΩ",
+          "ar": "مقسّم جهد 1 kΩ / 2 kΩ"
+        }
+      },
+      {
+        "composant": "HC-SR04",
+        "nom": {
+          "fr": "HC-SR04",
+          "ar": "المستشعر HC-SR04"
+        },
+        "brocheComposant": "GND",
+        "brocheNom": {
+          "fr": "GND",
+          "ar": "GND"
+        },
+        "brocheCarte": "GND",
+        "couleur": "#334155",
+        "via": null
+      }
+    ],
+    "precaution": {
+      "fr": [
+        "L'ESP32 fonctionne en **3,3 V** : la broche **Echo** du HC-SR04 envoie 5 V et peut abîmer la carte. Relie Echo à GPIO 18 par un **pont diviseur** : Echo → résistance 1 kΩ → GPIO 18, et GPIO 18 → résistance 2 kΩ → GND (ou deux résistances de 1 kΩ en série pour faire 2 kΩ). Le HC-SR04 est alimenté par **VIN** (5 V de l'USB)."
+      ],
+      "ar": [
+        "تعمل ESP32 بـ **3.3 V**: الرجل **Echo** في HC-SR04 ترسل 5 V وقد تتلف البطاقة. صِل Echo بـ GPIO 18 عبر **مقسّم جهد**: Echo ← مقاومة 1 kΩ ← GPIO 18، وGPIO 18 ← مقاومة 2 kΩ ← GND (أو مقاومتان 1 kΩ على التوالي لتكوين 2 kΩ). ويُغذّى HC-SR04 من **VIN** (5 V من USB)."
+      ]
+    },
+    "wokwi": "py-mp-ultrason",
+    "wokwiUrl": "https://wokwi.com/projects/new/micropython-esp32",
+    "projetLie": "telemetre-lcd",
+    "parties": [
+      {
+        "titre": {
+          "fr": "Le principe",
+          "ar": "المبدأ"
+        },
+        "texte": {
+          "fr": [
+            "Le HC-SR04 envoie un « cri » ultrason quand on met **Trig** à 1 pendant 10 microsecondes. La broche **Echo** reste ensuite à 1 pendant le temps de l'aller-retour du son.",
+            "Le son parcourt 0,0343 cm par microseconde. Comme il fait l'aller **et** le retour, on divise par 2 : `distance = durée × 0,0343 / 2`. Ce calcul est du Python normal : tu peux l'exécuter ici."
+          ],
+          "ar": [
+            "يرسل HC-SR04 «صيحة» فوق صوتية عندما نجعل **Trig** يساوي 1 لمدة 10 أجزاء من المليون من الثانية. ثم يبقى **Echo** يساوي 1 طوال مدة ذهاب الصوت وإيابه.",
+            "يقطع الصوت 0.0343 سم في كل جزء من المليون من الثانية. وبما أنه يذهب **ويعود**، نقسم على 2: `المسافة = المدة × 0.0343 / 2`. هذا الحساب بايثون عادية: يمكنك تشغيله هنا."
+          ]
+        },
+        "code": "for duration in [583, 1166, 2915]:\n    distance = duration * 0.0343 / 2\n    print(duration, \"us ->\", round(distance, 1), \"cm\")",
+        "executable": true,
+        "sortie": "583 us -> 10.0 cm\n1166 us -> 20.0 cm\n2915 us -> 50.0 cm"
+      },
+      {
+        "titre": {
+          "fr": "Le code pour la carte",
+          "ar": "الشفرة الخاصة بالبطاقة"
+        },
+        "texte": {
+          "fr": [
+            "`time_pulse_us(echo, 1, 30000)` mesure combien de microsecondes Echo reste à 1 (au maximum 30 000 µs, soit environ 5 m). Elle renvoie un nombre négatif si rien n'est revenu.",
+            "On range tout dans une fonction `measure_cm()` : on pourra la réutiliser telle quelle dans d'autres programmes, comme l'alarme de la leçon suivante."
+          ],
+          "ar": [
+            "`time_pulse_us(echo, 1, 30000)` تقيس عدد الأجزاء من المليون من الثانية التي يبقى فيها Echo يساوي 1 (30000 كحد أقصى، أي حوالي 5 م). وتُرجع عددا سالبا إذا لم يعد أي صدى.",
+            "نضع كل شيء في دالة `measure_cm()`: سنعيد استعمالها كما هي في برامج أخرى، مثل إنذار الدرس التالي."
+          ]
+        },
+        "code": "from machine import Pin, time_pulse_us\nimport time\n\ntrig = Pin(5, Pin.OUT)\necho = Pin(18, Pin.IN)\n\ndef measure_cm():\n    trig.off()\n    time.sleep_us(2)\n    trig.on()\n    time.sleep_us(10)\n    trig.off()\n    duration = time_pulse_us(echo, 1, 30000)\n    if duration < 0:\n        return -1\n    return duration * 0.0343 / 2\n\n\nwhile True:\n    d = measure_cm()\n    if d < 0:\n        print(\"Out of range\")\n    else:\n        print(\"Distance:\", round(d, 1), \"cm\")\n    time.sleep(0.5)\n"
+      }
+    ],
+    "exercice": {
+      "consigne": {
+        "fr": [
+          "Rends la mesure plus fiable et plus parlante."
+        ],
+        "ar": [
+          "اجعل القياس أكثر دقة ووضوحا."
+        ]
+      },
+      "taches": {
+        "fr": [
+          "Câble le HC-SR04 **avec le pont diviseur** sur Echo, puis teste le code de la leçon en approchant ta main.",
+          "Écris une fonction `average_cm()` qui fait 3 mesures (avec 0,05 s entre elles) et renvoie leur moyenne.",
+          "Affiche `Obstacle!` quand la distance moyenne est inférieure à 20 cm, sinon `Free`."
+        ],
+        "ar": [
+          "صِل HC-SR04 **مع مقسّم الجهد** على Echo، ثم جرّب شفرة الدرس بتقريب يدك.",
+          "اكتب دالة `average_cm()` تقوم بـ 3 قياسات (مع 0.05 ث بينها) وتُرجع معدّلها.",
+          "اعرض `Obstacle!` عندما يكون معدّل المسافة أقل من 20 سم، وإلا `Free`."
+        ]
+      },
+      "correction": "from machine import Pin, time_pulse_us\nimport time\n\ntrig = Pin(5, Pin.OUT)\necho = Pin(18, Pin.IN)\n\ndef measure_cm():\n    trig.off()\n    time.sleep_us(2)\n    trig.on()\n    time.sleep_us(10)\n    trig.off()\n    duration = time_pulse_us(echo, 1, 30000)\n    if duration < 0:\n        return -1\n    return duration * 0.0343 / 2\n\n\ndef average_cm():\n    total = 0\n    for i in range(3):\n        total = total + measure_cm()\n        time.sleep(0.05)\n    return total / 3\n\n\nwhile True:\n    d = average_cm()\n    if 0 < d < 20:\n        print(\"Obstacle!\", round(d), \"cm\")\n    else:\n        print(\"Free\")\n    time.sleep(0.3)"
+    },
+    "quiz": [
+      {
+        "question": {
+          "fr": "Pourquoi divise-t-on par 2 dans le calcul de la distance ?",
+          "ar": "لماذا نقسم على 2 في حساب المسافة؟"
+        },
+        "choix": [
+          {
+            "fr": "Le son fait l'aller et le retour",
+            "ar": "الصوت يذهب ويعود"
+          },
+          {
+            "fr": "Le capteur a deux yeux",
+            "ar": "للمستشعر عينان"
+          },
+          {
+            "fr": "Pour convertir en mètres",
+            "ar": "للتحويل إلى أمتار"
+          }
+        ],
+        "bonne": 0,
+        "explication": {
+          "fr": "La durée mesurée correspond à l'aller-retour : la distance est la moitié du trajet.",
+          "ar": "المدة المقيسة تقابل الذهاب والإياب: المسافة نصف المسار."
+        }
+      },
+      {
+        "question": {
+          "fr": "Pourquoi ajoute-t-on un pont diviseur sur Echo ?",
+          "ar": "لماذا نضيف مقسّم جهد على Echo؟"
+        },
+        "choix": [
+          {
+            "fr": "Echo envoie 5 V alors que l'ESP32 accepte 3,3 V",
+            "ar": "Echo ترسل 5 V بينما تقبل ESP32 فقط 3.3 V"
+          },
+          {
+            "fr": "Pour mesurer plus loin",
+            "ar": "لقياس مسافة أبعد"
+          },
+          {
+            "fr": "Pour faire du bruit",
+            "ar": "لإحداث صوت"
+          }
+        ],
+        "bonne": 0,
+        "explication": {
+          "fr": "Le pont diviseur ramène les 5 V à environ 3,3 V.",
+          "ar": "مقسّم الجهد يخفض 5 V إلى حوالي 3.3 V."
+        }
+      },
+      {
+        "question": {
+          "fr": "Que renvoie `time_pulse_us` si aucun écho ne revient ?",
+          "ar": "ماذا تُرجع `time_pulse_us` إذا لم يعد أي صدى؟"
+        },
+        "choix": [
+          {
+            "fr": "Un nombre négatif",
+            "ar": "عددا سالبا"
+          },
+          {
+            "fr": "0 cm",
+            "ar": "0 سم"
+          },
+          {
+            "fr": "Une erreur qui arrête la carte",
+            "ar": "خطأ يوقف البطاقة"
+          }
+        ],
+        "bonne": 0,
+        "explication": {
+          "fr": "C'est pour cela que `measure_cm()` renvoie -1 dans ce cas.",
+          "ar": "لهذا تُرجع `measure_cm()` القيمة -1 في هذه الحالة."
+        }
+      }
+    ],
+    "erreurs": [
+      {
+        "probleme": {
+          "fr": "Toujours « Out of range ».",
+          "ar": "دائما «Out of range»."
+        },
+        "solution": {
+          "fr": "Vérifier Trig sur GPIO 5, Echo sur GPIO 18 (via le pont diviseur), et l'alimentation 5 V sur VIN.",
+          "ar": "تحقّق من Trig على GPIO 5، وEcho على GPIO 18 (عبر مقسّم الجهد)، والتغذية 5 V على VIN."
+        }
+      },
+      {
+        "probleme": {
+          "fr": "Mesures qui sautent beaucoup.",
+          "ar": "قياسات تتغير كثيرا."
+        },
+        "solution": {
+          "fr": "Viser une surface plate et dure, faire la moyenne de plusieurs mesures.",
+          "ar": "صوّب نحو سطح مستوٍ وصلب، واحسب معدّل عدة قياسات."
+        }
+      }
+    ]
+  },
+  {
+    "id": "py-mp-alarme",
+    "niveau": 4,
+    "ordre": 5,
+    "emoji": "🚨",
+    "type": "carte",
+    "duree": 50,
+    "titre": {
+      "fr": "Mini-projet : l'alarme de proximité",
+      "ar": "مشروع صغير: إنذار الاقتراب"
+    },
+    "resume": {
+      "fr": "Tout assembler : le capteur ultrason déclenche une LED et un buzzer quand quelqu'un approche.",
+      "ar": "جمع كل شيء: مستشعر الموجات فوق الصوتية يشغّل مصباحا وطنانا عندما يقترب شخص ما."
+    },
+    "materiel": [
+      {
+        "id": "esp32",
+        "quantite": 1
+      },
+      {
+        "id": "breadboard",
+        "quantite": 1
+      },
+      {
+        "id": "hc-sr04",
+        "quantite": 1
+      },
+      {
+        "id": "led",
+        "quantite": 1
+      },
+      {
+        "id": "buzzer",
+        "quantite": 1
+      },
+      {
+        "id": "resistances",
+        "quantite": 3
+      },
+      {
+        "id": "fils-dupont",
+        "quantite": 10
+      }
+    ],
+    "images": {
+      "cablage": "assets/images/python/py-mp-alarme/cablage.svg"
+    },
+    "connexions": [
+      {
+        "composant": "HC-SR04",
+        "nom": {
+          "fr": "HC-SR04",
+          "ar": "المستشعر HC-SR04"
+        },
+        "brocheComposant": "VCC",
+        "brocheNom": {
+          "fr": "VCC",
+          "ar": "VCC"
+        },
+        "brocheCarte": "VIN (5V)",
+        "couleur": "#e11d48",
+        "via": null
+      },
+      {
+        "composant": "HC-SR04",
+        "nom": {
+          "fr": "HC-SR04",
+          "ar": "المستشعر HC-SR04"
+        },
+        "brocheComposant": "Trig",
+        "brocheNom": {
+          "fr": "Trig",
+          "ar": "Trig"
+        },
+        "brocheCarte": "GPIO 5",
+        "couleur": "#2563eb",
+        "via": null
+      },
+      {
+        "composant": "HC-SR04",
+        "nom": {
+          "fr": "HC-SR04",
+          "ar": "المستشعر HC-SR04"
+        },
+        "brocheComposant": "Echo",
+        "brocheNom": {
+          "fr": "Echo",
+          "ar": "Echo"
+        },
+        "brocheCarte": "GPIO 18",
+        "couleur": "#16a34a",
+        "via": {
+          "fr": "pont diviseur 1 kΩ / 2 kΩ",
+          "ar": "مقسّم جهد 1 kΩ / 2 kΩ"
+        }
+      },
+      {
+        "composant": "HC-SR04",
+        "nom": {
+          "fr": "HC-SR04",
+          "ar": "المستشعر HC-SR04"
+        },
+        "brocheComposant": "GND",
+        "brocheNom": {
+          "fr": "GND",
+          "ar": "GND"
+        },
+        "brocheCarte": "GND",
+        "couleur": "#334155",
+        "via": null
+      },
+      {
+        "composant": "LED",
+        "nom": {
+          "fr": "LED",
+          "ar": "المصباح LED"
+        },
+        "brocheComposant": "Anode",
+        "brocheNom": {
+          "fr": "Anode (+), patte longue",
+          "ar": "الأنود (+)، الرجل الطويلة"
+        },
+        "brocheCarte": "GPIO 23",
+        "couleur": "#f97316",
+        "via": {
+          "fr": "résistance 220 Ω",
+          "ar": "مقاومة 220 Ω"
+        }
+      },
+      {
+        "composant": "LED",
+        "nom": {
+          "fr": "LED",
+          "ar": "المصباح LED"
+        },
+        "brocheComposant": "Cathode",
+        "brocheNom": {
+          "fr": "Cathode (-), patte courte",
+          "ar": "الكاثود (-)، الرجل القصيرة"
+        },
+        "brocheCarte": "GND",
+        "couleur": "#334155",
+        "via": null
+      },
+      {
+        "composant": "Buzzer",
+        "nom": {
+          "fr": "Buzzer",
+          "ar": "الطنان"
+        },
+        "brocheComposant": "+",
+        "brocheNom": {
+          "fr": "Patte +",
+          "ar": "الرجل +"
+        },
+        "brocheCarte": "GPIO 19",
+        "couleur": "#9333ea",
+        "via": null
+      },
+      {
+        "composant": "Buzzer",
+        "nom": {
+          "fr": "Buzzer",
+          "ar": "الطنان"
+        },
+        "brocheComposant": "-",
+        "brocheNom": {
+          "fr": "Patte -",
+          "ar": "الرجل -"
+        },
+        "brocheCarte": "GND",
+        "couleur": "#334155",
+        "via": null
+      }
+    ],
+    "precaution": {
+      "fr": [
+        "L'ESP32 fonctionne en **3,3 V** : la broche **Echo** du HC-SR04 envoie 5 V et peut abîmer la carte. Relie Echo à GPIO 18 par un **pont diviseur** : Echo → résistance 1 kΩ → GPIO 18, et GPIO 18 → résistance 2 kΩ → GND (ou deux résistances de 1 kΩ en série pour faire 2 kΩ). Le HC-SR04 est alimenté par **VIN** (5 V de l'USB)."
+      ],
+      "ar": [
+        "تعمل ESP32 بـ **3.3 V**: الرجل **Echo** في HC-SR04 ترسل 5 V وقد تتلف البطاقة. صِل Echo بـ GPIO 18 عبر **مقسّم جهد**: Echo ← مقاومة 1 kΩ ← GPIO 18، وGPIO 18 ← مقاومة 2 kΩ ← GND (أو مقاومتان 1 kΩ على التوالي لتكوين 2 kΩ). ويُغذّى HC-SR04 من **VIN** (5 V من USB)."
+      ]
+    },
+    "wokwi": "py-mp-alarme",
+    "wokwiUrl": "https://wokwi.com/projects/new/micropython-esp32",
+    "projetLie": "alarme-proximite",
+    "parties": [
+      {
+        "titre": {
+          "fr": "Le montage",
+          "ar": "التركيب"
+        },
+        "texte": {
+          "fr": [
+            "On réunit les montages des leçons précédentes : le HC-SR04 (Trig GPIO 5, Echo GPIO 18 avec le pont diviseur), la LED sur GPIO 23 et le buzzer sur GPIO 19.",
+            "Le buzzer est piloté en **PWM** : la broche oscille très vite à la fréquence choisie (1000 Hz), ce qui produit un son. Ça marche aussi bien avec un buzzer actif que passif."
+          ],
+          "ar": [
+            "نجمع تركيبات الدروس السابقة: HC-SR04 (Trig على GPIO 5، وEcho على GPIO 18 مع مقسّم الجهد)، والمصباح على GPIO 23، والطنان على GPIO 19.",
+            "يُتحكَّم في الطنان بتقنية **PWM**: يتذبذب المنفذ بسرعة كبيرة بالتردد المختار (1000 Hz)، فيصدر صوتا. وهذا يعمل مع الطنان النشيط والسلبي على حد سواء."
+          ]
+        }
+      },
+      {
+        "titre": {
+          "fr": "Le programme",
+          "ar": "البرنامج"
+        },
+        "texte": {
+          "fr": [
+            "On réutilise `measure_cm()` sans rien changer, et on ajoute une fonction `alarm(on)` qui allume ou éteint la LED et le buzzer d'un coup.",
+            "`LIMIT` en majuscules est une **constante** : la distance de déclenchement, facile à régler en haut du programme."
+          ],
+          "ar": [
+            "نعيد استعمال `measure_cm()` دون أي تغيير، ونضيف دالة `alarm(on)` تشعل أو تطفئ المصباح والطنان دفعة واحدة.",
+            "`LIMIT` بحروف كبيرة **ثابت**: مسافة التشغيل، ويسهل ضبطها في أعلى البرنامج."
+          ]
+        },
+        "code": "from machine import Pin, PWM, time_pulse_us\nimport time\n\ntrig = Pin(5, Pin.OUT)\necho = Pin(18, Pin.IN)\nled = Pin(23, Pin.OUT)\nbuzzer = PWM(Pin(19))\nbuzzer.duty_u16(0)\n\nLIMIT = 20\n\ndef measure_cm():\n    trig.off()\n    time.sleep_us(2)\n    trig.on()\n    time.sleep_us(10)\n    trig.off()\n    duration = time_pulse_us(echo, 1, 30000)\n    if duration < 0:\n        return -1\n    return duration * 0.0343 / 2\n\n\ndef alarm(on):\n    if on:\n        led.on()\n        buzzer.freq(1000)\n        buzzer.duty_u16(32768)\n    else:\n        led.off()\n        buzzer.duty_u16(0)\n\n\nwhile True:\n    d = measure_cm()\n    if 0 < d < LIMIT:\n        print(\"ALARM!\", round(d), \"cm\")\n        alarm(True)\n    else:\n        alarm(False)\n    time.sleep(0.2)\n"
+      },
+      {
+        "titre": {
+          "fr": "Un bip qui accélère",
+          "ar": "صفير يتسارع"
+        },
+        "texte": {
+          "fr": [
+            "Comme le radar de recul d'une voiture, le bip peut accélérer quand on s'approche : la pause entre deux bips est proportionnelle à la distance.",
+            "Teste le calcul ici, dans le navigateur, avant de l'utiliser sur la carte."
+          ],
+          "ar": [
+            "مثل رادار الرجوع في السيارة، يمكن أن يتسارع الصفير عندما نقترب: مدة الانتظار بين صفيرين تتناسب مع المسافة.",
+            "جرّب الحساب هنا في المتصفح، قبل استعماله على البطاقة."
+          ]
+        },
+        "code": "for d in [50, 30, 20, 10, 5]:\n    pause = d / 100\n    print(d, \"cm -> beep every\", pause, \"s\")",
+        "executable": true,
+        "sortie": "50 cm -> beep every 0.5 s\n30 cm -> beep every 0.3 s\n20 cm -> beep every 0.2 s\n10 cm -> beep every 0.1 s\n5 cm -> beep every 0.05 s"
+      }
+    ],
+    "exercice": {
+      "consigne": {
+        "fr": [
+          "Crée une alarme à **trois zones**, comme un radar de recul."
+        ],
+        "ar": [
+          "أنشئ إنذارا بـ **ثلاث مناطق**، مثل رادار الرجوع."
+        ]
+      },
+      "taches": {
+        "fr": [
+          "Plus de 30 cm : silence, LED éteinte.",
+          "Entre 10 et 30 cm : bips de plus en plus rapides (pause = distance / 100 secondes).",
+          "Moins de 10 cm : son continu et LED allumée.",
+          "Affiche la zone dans le Shell (`far`, `near`, `danger`)."
+        ],
+        "ar": [
+          "أكثر من 30 سم: صمت، والمصباح مطفأ.",
+          "بين 10 و30 سم: صفير يتسارع (الانتظار = المسافة / 100 ثانية).",
+          "أقل من 10 سم: صوت متواصل والمصباح مشتعل.",
+          "اعرض المنطقة في Shell (`far` و`near` و`danger`)."
+        ]
+      },
+      "correction": "from machine import Pin, PWM, time_pulse_us\nimport time\n\ntrig = Pin(5, Pin.OUT)\necho = Pin(18, Pin.IN)\nled = Pin(23, Pin.OUT)\nbuzzer = PWM(Pin(19))\nbuzzer.freq(1000)\nbuzzer.duty_u16(0)\n\ndef measure_cm():\n    trig.off()\n    time.sleep_us(2)\n    trig.on()\n    time.sleep_us(10)\n    trig.off()\n    duration = time_pulse_us(echo, 1, 30000)\n    if duration < 0:\n        return -1\n    return duration * 0.0343 / 2\n\n\ndef beep(on):\n    buzzer.duty_u16(32768 if on else 0)\n\n\nwhile True:\n    d = measure_cm()\n    if d < 0 or d > 30:\n        print(\"far\")\n        beep(False)\n        led.off()\n        time.sleep(0.2)\n    elif d > 10:\n        print(\"near\")\n        led.off()\n        beep(True)\n        time.sleep(0.05)\n        beep(False)\n        time.sleep(d / 100)\n    else:\n        print(\"danger\")\n        led.on()\n        beep(True)\n        time.sleep(0.1)"
+    },
+    "quiz": [
+      {
+        "question": {
+          "fr": "Pourquoi mettre `LIMIT = 20` en haut du programme ?",
+          "ar": "لماذا نضع `LIMIT = 20` في أعلى البرنامج؟"
+        },
+        "choix": [
+          {
+            "fr": "Pour régler la distance à un seul endroit",
+            "ar": "لضبط المسافة في مكان واحد"
+          },
+          {
+            "fr": "Python l'exige",
+            "ar": "بايثون تفرض ذلك"
+          },
+          {
+            "fr": "Pour que le buzzer sonne plus fort",
+            "ar": "لكي يكون صوت الطنان أقوى"
+          }
+        ],
+        "bonne": 0,
+        "explication": {
+          "fr": "Une constante évite de chercher le nombre partout dans le code.",
+          "ar": "الثابت يغني عن البحث عن العدد في كل مكان من الشفرة."
+        }
+      },
+      {
+        "question": {
+          "fr": "Que fait `buzzer.duty_u16(0)` ?",
+          "ar": "ماذا تفعل `buzzer.duty_u16(0)`؟"
+        },
+        "choix": [
+          {
+            "fr": "Coupe le son",
+            "ar": "توقف الصوت"
+          },
+          {
+            "fr": "Met le son au maximum",
+            "ar": "تجعل الصوت في أقصاه"
+          },
+          {
+            "fr": "Change la fréquence",
+            "ar": "تغيّر التردد"
+          }
+        ],
+        "bonne": 0,
+        "explication": {
+          "fr": "Avec un rapport cyclique de 0, la broche reste à 0 : aucun son.",
+          "ar": "مع نسبة تشغيل 0، يبقى المنفذ عند 0: لا صوت."
+        }
+      },
+      {
+        "question": {
+          "fr": "Pourquoi la condition est-elle `0 < d < LIMIT` et pas seulement `d < LIMIT` ?",
+          "ar": "لماذا الشرط هو `0 < d < LIMIT` وليس فقط `d < LIMIT`؟"
+        },
+        "choix": [
+          {
+            "fr": "measure_cm() renvoie -1 quand il n'y a pas d'écho",
+            "ar": "measure_cm() تُرجع -1 عندما لا يوجد صدى"
+          },
+          {
+            "fr": "Les distances négatives sont plus proches",
+            "ar": "المسافات السالبة أقرب"
+          },
+          {
+            "fr": "C'est une faute de frappe",
+            "ar": "إنه خطأ في الكتابة"
+          }
+        ],
+        "bonne": 0,
+        "explication": {
+          "fr": "Sans `0 <`, l'alarme sonnerait à chaque mesure ratée.",
+          "ar": "بدون `0 <`، سيرنّ الإنذار عند كل قياس فاشل."
+        }
+      }
+    ],
+    "erreurs": [
+      {
+        "probleme": {
+          "fr": "Le buzzer siffle en permanence dès le démarrage.",
+          "ar": "يصفر الطنان باستمرار منذ التشغيل."
+        },
+        "solution": {
+          "fr": "Oubli de `buzzer.duty_u16(0)` au début, ou mauvais branchement du buzzer.",
+          "ar": "نسيان `buzzer.duty_u16(0)` في البداية، أو توصيل خاطئ للطنان."
+        }
+      },
+      {
+        "probleme": {
+          "fr": "`AttributeError: 'PWM' object has no attribute 'duty_u16'`.",
+          "ar": "`AttributeError: 'PWM' object has no attribute 'duty_u16'`."
+        },
+        "solution": {
+          "fr": "Firmware MicroPython trop ancien : le mettre à jour avec Thonny, ou utiliser `buzzer.duty(512)` / `buzzer.duty(0)`.",
+          "ar": "البرنامج الثابت MicroPython قديم: حدّثه بواسطة Thonny، أو استعمل `buzzer.duty(512)` / `buzzer.duty(0)`."
+        }
+      }
+    ]
   }
 ];

@@ -105,3 +105,23 @@ Je mettrai chaque lien dans le champ `wokwiUrl` du projet. Tant qu'un projet gar
 | Interrupteur (variantes) | `wokwi-slide-switch` | 2 = commun, 1 = GND, 3 = 5V |
 
 Sur la carte Arduino Uno, `GND` correspond à la broche `GND.2` de Wokwi, et `D9` à la broche `9`.
+
+## 6. Leçons MicroPython (parcours Python, niveau 4)
+
+Les dossiers `wokwi/py-mp-led`, `py-mp-bouton`, `py-mp-ultrason` et `py-mp-alarme` contiennent
+`diagram.json` (carte ESP32 DevKit C v4 avec MicroPython) et `main.py` (le programme de la leçon).
+
+| Leçon | Composants Wokwi | Broches |
+|---|---|---|
+| `py-mp-led` | LED, résistance 220 Ω | GPIO 23 |
+| `py-mp-bouton` | bouton poussoir, LED, résistance | bouton GPIO 4 (PULL_UP), LED GPIO 23 |
+| `py-mp-ultrason` | HC-SR04 | Trig GPIO 5, Echo GPIO 18 |
+| `py-mp-alarme` | HC-SR04, LED, résistance, buzzer | Trig 5, Echo 18, LED 23, buzzer 19 |
+
+Même marche à suivre que dans la partie 4, mais en créant un projet **MicroPython ESP32** :
+<https://wokwi.com/projects/new/micropython-esp32>, puis en remplaçant `diagram.json` et `main.py`.
+
+- Dans le simulateur, le pont diviseur de la broche Echo n'est pas nécessaire : Echo est relié
+  directement à GPIO 18. Sur la vraie carte, le pont diviseur reste **obligatoire** (voir la leçon).
+- Envoyez-moi les liens sous la forme `py-mp-led : https://wokwi.com/projects/...` : je les mettrai
+  dans le champ `wokwiUrl` des leçons, et le QR code de leur fiche ouvrira alors la simulation.

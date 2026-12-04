@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "author": "RoboLab",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {
+        "env": "micropython-20231227-v1.22.0"
+      }
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultrason",
+      "top": -40,
+      "left": 300,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -150,
+      "left": 190,
+      "attrs": {
+        "color": "red"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -60,
+      "left": 150,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": -160,
+      "left": 260,
+      "attrs": {
+        "volume": "0.1"
+      }
+    }
+  ],
+  "connections": [
+    ["ultrason:VCC", "esp:5V", "#e11d48", []],
+    ["ultrason:TRIG", "esp:5", "#2563eb", []],
+    ["ultrason:ECHO", "esp:18", "#16a34a", []],
+    ["ultrason:GND", "esp:GND.3", "#334155", []],
+    ["esp:23", "r1:1", "#f97316", []],
+    ["r1:2", "led1:A", "#f97316", []],
+    ["led1:C", "esp:GND.2", "#334155", []],
+    ["bz1:2", "esp:19", "#9333ea", []],
+    ["bz1:1", "esp:GND.2", "#334155", []]
+  ],
+  "dependencies": {}
+}
