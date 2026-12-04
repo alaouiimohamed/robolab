@@ -1,15 +1,35 @@
 # RoboLab
 
-Application web pour apprendre la robotique (Arduino, ESP32), en arabe et en français.
+Application web pour apprendre la programmation (Python) puis la robotique (Arduino, ESP32),
+en arabe et en français.
 Elle fonctionne sans serveur et sans installation : il suffit d'ouvrir `index.html`.
 
 - Sur PC : double-cliquer sur `index.html` (Chrome, Edge ou Firefox).
 - Sur téléphone : utiliser la version publiée sur GitHub Pages (voir plus bas).
 - La progression de chaque équipe (étapes, quiz, défis, kit, badges, nom) est enregistrée
   dans le navigateur (localStorage). Chaque appareil a donc sa propre progression.
-- Internet sert seulement pour les polices, la coloration du code (Prism.js) et le simulateur Wokwi.
+- Internet sert seulement pour les polices, la coloration du code (Prism.js), le simulateur Wokwi
+  et, la première fois, l'exécuteur Python (Pyodide, environ 10 Mo, chargé depuis cdn.jsdelivr.net).
   Une fois installée depuis GitHub Pages (voir « Application installable »), elle fonctionne
-  entièrement hors ligne, polices et coloration comprises.
+  entièrement hors ligne, polices, coloration et exécuteur Python compris (après une première
+  ouverture d'une leçon Python avec Internet). Sans Internet, les leçons restent lisibles et
+  un message explique que l'exécuteur a besoin d'Internet la première fois.
+
+## Parcours « Coding Python »
+
+Module préalable à la robotique (onglet **Python**, `#/python`), en 4 niveaux et 22 leçons :
+Bases, Logique, Fonctions et projets, MicroPython sur ESP32. Chaque leçon contient une explication
+en parties (avec des exemples exécutables), un exercice, une correction et un mini-quiz, ainsi
+qu'une fiche imprimable élève et professeur (`#/lecon/<id>/fiche`, `#/lecon/<id>/fiche-prof`).
+
+- Le code s'exécute dans le navigateur avec Pyodide, dans un « Web Worker » : bouton **Arrêter**
+  en cas de boucle infinie, champ de saisie pour `input()`.
+- **Vérifier** lance le programme de l'élève avec des valeurs de test et compare ce qu'il affiche
+  à la sortie attendue (seuls les `print()` comptent, pas le texte des questions `input()`).
+- Les exercices sans vérification automatique (installation, MicroPython, quiz personnel)
+  se valident avec le bouton « J'ai réussi l'exercice ».
+- Les mêmes leçons se font sur PC avec PyCharm (leçon 1.0), et le niveau 4 avec Thonny sur une
+  vraie carte ESP32.
 
 ## Organisation des fichiers
 
@@ -29,11 +49,14 @@ js/
   router.js             navigation par hash (#/accueil, #/projet/led-clignotante, ...)
   app.js                démarrage, bouton de langue
   pwa.js                bouton « Installer l'application », bandeau « nouvelle version »
+  python-worker.js      Python dans le navigateur (Pyodide), dans un Web Worker
+  python-runner.js      exécuteur côté page : console, input(), Arrêter, vérification, éditeur
   pages/                une page par fichier (accueil, niveaux, bases, projets, projet,
-                        materiel, parcours, credits, programme)
+                        materiel, parcours, credits, programme, python, lecon, fiche-lecon)
 data/                   tout le contenu (bilingue) : niveaux, matériel, projets, bases,
-                        programme en séances, crédits photos
+                        programme en séances, crédits photos, leçons Python (python.js)
 assets/images/          illustrations, couvertures, schémas de câblage, photos,
+                        python/<id-lecon>/cablage.svg (schémas ESP32 des leçons MicroPython),
                         apercu-og.png (image d'aperçu des liens WhatsApp / Facebook)
 assets/icons/           icônes de l'application (PNG 192/512, « maskable », apple-touch-icon)
                         icon.svg et icon-maskable.svg sont les sources de ces PNG
@@ -41,7 +64,21 @@ assets/icons/           icônes de l'application (PNG 192/512, « maskable », a
 
 Adresses des pages : `#/accueil`, `#/niveaux`, `#/bases`, `#/projets` (ou `#/projets/2` pour
 filtrer le niveau 2), `#/projet/<id>`, `#/materiel`, `#/materiel/<id>`, `#/parcours`, `#/credits`,
-`#/bases/<id>` (section des Bases), `#/programme` (programme en 13 séances).
+`#/bases/<id>` (section des Bases), `#/programme` (programme des séances, `#/programme/P1`...),
+`#/python` (ou `#/python/2` pour le niveau 2 du parcours Python), `#/lecon/<id>`.
+
+Sur téléphone, la barre du bas garde 5 onglets (Accueil, Python, Projets, Parcours, Plus) ;
+« Plus » ouvre Niveaux, Bases, Matériel, Programme et Crédits. Sur PC, le menu complet est en haut.
+
+## Ajouter une leçon Python
+
+1. Ouvrir `data/python.js` et copier une leçon du même niveau (tout le bloc `{ ... }`) dans
+   `window.ROBOLAB_LECONS`, à sa place dans l'ordre du parcours.
+2. Changer `id` (commence par `py-`), `niveau` (1 à 4), `ordre`, puis les textes, toujours dans les
+   deux langues. Le détail des champs est dans `data/README-DONNEES.md`.
+3. Pour un exercice vérifié automatiquement : écrire la `correction`, la lancer, et copier
+   exactement ce qu'elle affiche dans `attendu` (une ligne = `\n`) pour chaque test.
+4. Vérifier la leçon en français **et** en arabe, puis augmenter `VERSION` dans `service-worker.js`.
 
 ## Ajouter un projet
 
@@ -119,6 +156,10 @@ Les élèves verront le bandeau « Une nouvelle version de RoboLab est disponibl
   sont mises en cache automatiquement : rien à ajouter à la main.
 - Si vous créez un **nouveau fichier** CSS ou JS, ajoutez-le à la liste `FICHIERS`
   de `service-worker.js`.
+- Pyodide (Python dans le navigateur) n'est pas téléchargé à l'installation : il est mis en cache
+  la première fois qu'un élève ouvre une leçon Python, dans un cache à part qui reste valable
+  après les mises à jour de l'application. Conseil : en classe, ouvrir une leçon Python sur chaque
+  poste quand Internet est disponible, pour que l'exécuteur marche ensuite hors ligne.
 
 Tester sur PC avant de publier : dans le dossier de l'application, lancer
 `python -m http.server 8000`, puis ouvrir <http://localhost:8000> dans Chrome ou Edge.

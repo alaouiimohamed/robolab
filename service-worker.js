@@ -12,9 +12,17 @@
       photos du matériel, et vos photos de résultats/étapes si elles
       existent) : pas besoin de les ajouter à la main ;
    3. Prism.js (CDN) et les polices Cairo et Nunito (Google Fonts).
+
+   Python dans le navigateur (Pyodide, environ 10 Mo, cdn.jsdelivr.net) :
+   il n'est PAS téléchargé à l'installation, mais la première fois qu'un
+   élève ouvre une leçon Python. Il est alors gardé dans un cache à part
+   (CACHE_PYODIDE) qui n'est pas effacé quand VERSION change : inutile de
+   le retélécharger à chaque mise à jour de l'application. Si la version de
+   Pyodide change dans js/python-worker.js, changer aussi CACHE_PYODIDE.
    ===================================================================== */
 
-var VERSION = "robolab-v8";
+var VERSION = "robolab-v9";
+var CACHE_PYODIDE = "robolab-pyodide-0.29.5";
 
 /* Fichiers de l'application (chemins relatifs au dossier du site) */
 var FICHIERS = [
@@ -26,6 +34,7 @@ var FICHIERS = [
   "css/composants.css",
   "css/pages.css",
   "css/fiche.css",
+  "css/python.css",
   "js/i18n.js",
   "js/store.js",
   "js/ui.js",
@@ -33,6 +42,8 @@ var FICHIERS = [
   "js/router.js",
   "js/pwa.js",
   "js/app.js",
+  "js/python-worker.js",
+  "js/python-runner.js",
   "js/pages/accueil.js",
   "js/pages/niveaux.js",
   "js/pages/bases.js",
@@ -43,12 +54,16 @@ var FICHIERS = [
   "js/pages/parcours.js",
   "js/pages/credits.js",
   "js/pages/programme.js",
+  "js/pages/python.js",
+  "js/pages/lecon.js",
+  "js/pages/fiche-lecon.js",
   "data/niveaux.js",
   "data/materiel.js",
   "data/projets.js",
   "data/bases.js",
   "data/credits.js",
   "data/programme.js",
+  "data/python.js",
   "assets/images/favicon.svg",
   "assets/images/placeholder.svg",
   "assets/icons/icon-192.png",
@@ -64,7 +79,8 @@ var EXTERNES = [
   "https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js",
   "https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-clike.min.js",
   "https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js",
-  "https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-cpp.min.js"
+  "https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-cpp.min.js",
+  "https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"
 ];
 var POLICES = "https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&display=swap";
 
@@ -77,7 +93,7 @@ function imagesDesDonnees() {
   try {
     // Les fichiers de données remplissent window.ROBOLAB_... : on fait pointer window vers le worker
     self.window = self;
-    importScripts("data/materiel.js", "data/projets.js");
+    importScripts("data/materiel.js", "data/projets.js", "data/python.js");
     (self.ROBOLAB_MATERIEL || []).forEach(function (m) {
       if (m.image) liste.push(m.image);
       if (m.photo) liste.push(m.photo);
@@ -89,6 +105,9 @@ function imagesDesDonnees() {
         if (e.image) liste.push(e.image);
         if (e.illustration) liste.push(e.illustration);
       });
+    });
+    (self.ROBOLAB_LECONS || []).forEach(function (l) {
+      if (l.images && l.images.cablage) liste.push(l.images.cablage);
     });
   } catch (e) { /* données illisibles : on garde seulement les fichiers de base */ }
   return liste.filter(function (v, i, a) { return a.indexOf(v) === i; });
@@ -142,6 +161,8 @@ self.addEventListener("activate", function (event) {
   event.waitUntil(
     caches.keys().then(function (noms) {
       return Promise.all(noms.filter(function (n) {
+        // le cache de Pyodide est gardé, sauf s'il s'agit d'une ancienne version de Pyodide
+        if (n.indexOf("robolab-pyodide-") === 0) return n !== CACHE_PYODIDE;
         return n.indexOf("robolab-") === 0 && n !== VERSION;
       }).map(function (n) { return caches.delete(n); }));
     }).then(function () { return self.clients.claim(); })
@@ -177,7 +198,22 @@ self.addEventListener("fetch", function (event) {
     return;
   }
 
-  // 2. Polices et Prism (adresses versionnées) : cache d'abord
+  // 2. Pyodide (Python dans le navigateur, adresse versionnée) : cache d'abord, dans son propre cache
+  if (url.hostname === "cdn.jsdelivr.net" && url.pathname.indexOf("/pyodide/") === 0) {
+    event.respondWith(
+      caches.open(CACHE_PYODIDE).then(function (cache) {
+        return cache.match(req).then(function (r) {
+          return r || fetch(req).then(function (rep) {
+            if (rep.ok || rep.type === "opaque") cache.put(req, rep.clone());
+            return rep;
+          });
+        });
+      })
+    );
+    return;
+  }
+
+  // 3. Polices et Prism (adresses versionnées) : cache d'abord
   if (DOMAINES_CACHES.indexOf(url.hostname) !== -1) {
     event.respondWith(
       caches.match(req).then(function (r) {
@@ -193,7 +229,7 @@ self.addEventListener("fetch", function (event) {
     return;
   }
 
-  // 3. Fichiers du site : réponse immédiate depuis le cache, puis mise à jour
+  // 4. Fichiers du site : réponse immédiate depuis le cache, puis mise à jour
   //    discrète en arrière-plan (« stale-while-revalidate »).
   if (url.origin === self.location.origin) {
     event.respondWith(
@@ -212,5 +248,5 @@ self.addEventListener("fetch", function (event) {
       })
     );
   }
-  // 4. Autres sites (Wokwi, Wikimedia...) : comportement normal du navigateur
+  // 5. Autres sites (Wokwi, Wikimedia...) : comportement normal du navigateur
 });
