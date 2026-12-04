@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "author": "RoboLab",
+  "editor": "wokwi",
+  "parts": [
+    {"type": "wokwi-arduino-uno", "id": "uno", "top": 0, "left": 0, "attrs": {}},
+    {"type": "wokwi-slide-switch", "id": "swDO", "top": -230, "left": -40, "attrs": {}},
+    {"type": "wokwi-potentiometer", "id": "potAO", "top": -230, "left": 20, "attrs": {}},
+    {"type": "wokwi-led", "id": "led0", "top": -230, "left": 105, "attrs": {"color": "green"}},
+    {"type": "wokwi-resistor", "id": "r1", "top": -120, "left": 95, "rotate": 90, "attrs": {"value": "220"}},
+    {"type": "wokwi-led", "id": "led1", "top": -230, "left": 165, "attrs": {"color": "red"}},
+    {"type": "wokwi-resistor", "id": "r2", "top": -120, "left": 155, "rotate": 90, "attrs": {"value": "220"}}
+  ],
+  "connections": [
+    ["swDO:2", "uno:2", "#9333ea", []],
+    ["swDO:1", "uno:GND.2", "black", []],
+    ["swDO:3", "uno:5V", "red", []],
+    ["potAO:SIG", "uno:A0", "#2563eb", []],
+    ["potAO:VCC", "uno:5V", "red", []],
+    ["potAO:GND", "uno:GND.2", "black", []],
+    ["uno:9", "r1:1", "#16a34a", []],
+    ["r1:2", "led0:A", "#16a34a", []],
+    ["uno:10", "r2:1", "#f97316", []],
+    ["r2:2", "led1:A", "#f97316", []],
+    ["led0:C", "uno:GND.2", "#334155", []],
+    ["led1:C", "uno:GND.2", "#334155", []]
+  ],
+  "dependencies": {}
+}

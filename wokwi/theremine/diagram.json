@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "author": "RoboLab",
+  "editor": "wokwi",
+  "parts": [
+    {"type": "wokwi-arduino-uno", "id": "uno", "top": 0, "left": 0, "attrs": {}},
+    {"type": "wokwi-hc-sr04", "id": "ultrason", "top": -20, "left": 330, "attrs": {}},
+    {"type": "wokwi-buzzer", "id": "bz1", "top": -230, "left": -40, "attrs": {"volume": "0.1"}}
+  ],
+  "connections": [
+    ["ultrason:VCC", "uno:5V", "#e11d48", []],
+    ["ultrason:TRIG", "uno:9", "#2563eb", []],
+    ["ultrason:ECHO", "uno:10", "#16a34a", []],
+    ["ultrason:GND", "uno:GND.2", "#334155", []],
+    ["bz1:2", "uno:8", "#9333ea", []],
+    ["bz1:1", "uno:GND.2", "#334155", []]
+  ],
+  "dependencies": {}
+}

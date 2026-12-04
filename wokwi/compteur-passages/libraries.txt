@@ -1,0 +1,2 @@
+# Bibliothèques utilisées par le projet
+LiquidCrystal I2C

@@ -40,7 +40,10 @@ Le code Arduino, les noms de broches et les schémas restent en LTR.
     `illustration` = dessin .svg « montage progressif » affiché tant que la photo n'existe pas
   - `code` : code Arduino complet ; `bibliotheques` : liste
   - `explications` : `[{ligne, texte}]` → explication du code
-  - `wokwiUrl` : lien du simulateur
+  - `wokwiUrl` : lien du circuit Wokwi déjà câblé (fichiers sources dans `wokwi/<id>/`, voir `wokwi/LISEZ-MOI.md`) ; `null` si le projet n'est pas simulable
+  - `simulable` : `true` si le projet peut être testé dans Wokwi ; `false` sinon (le bouton est remplacé par un message)
+  - `simulationVariante` : (facultatif) phrase bilingue `{fr, ar}` qui explique ce qui est remplacé dans le circuit Wokwi ; le bouton devient « Tester en simulation (variante) »
+  - `simulationNote` : (seulement si `simulable` vaut `false`) raison bilingue `{fr, ar}` affichée à la place du bouton
   - `depannage` : `[{probleme, solution}]`
   - `quiz` : `[{question, choix: [{fr, ar}], bonne: index, explication}]`
   - `images` : `couverture` (.svg fourni), `cablage` (.svg fourni), `resultat` (.jpg optionnel)

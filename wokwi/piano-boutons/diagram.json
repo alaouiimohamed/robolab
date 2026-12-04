@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "author": "RoboLab",
+  "editor": "wokwi",
+  "parts": [
+    {"type": "wokwi-arduino-uno", "id": "uno", "top": 0, "left": 0, "attrs": {}},
+    {"type": "wokwi-pushbutton", "id": "btn0", "top": -230, "left": -40, "attrs": {"color": "green"}},
+    {"type": "wokwi-pushbutton", "id": "btn1", "top": -230, "left": 40, "attrs": {"color": "blue"}},
+    {"type": "wokwi-pushbutton", "id": "btn2", "top": -230, "left": 120, "attrs": {"color": "yellow"}},
+    {"type": "wokwi-pushbutton", "id": "btn3", "top": -230, "left": 200, "attrs": {"color": "red"}},
+    {"type": "wokwi-buzzer", "id": "bz1", "top": -230, "left": 280, "attrs": {"volume": "0.1"}}
+  ],
+  "connections": [
+    ["btn0:1.l", "uno:2", "#2563eb", []],
+    ["btn1:1.l", "uno:3", "#16a34a", []],
+    ["btn2:1.l", "uno:4", "#f97316", []],
+    ["btn3:1.l", "uno:5", "#eab308", []],
+    ["btn0:2.l", "uno:GND.2", "#334155", []],
+    ["btn1:2.l", "uno:GND.2", "#334155", []],
+    ["btn2:2.l", "uno:GND.2", "#334155", []],
+    ["btn3:2.l", "uno:GND.2", "#334155", []],
+    ["bz1:2", "uno:8", "#9333ea", []],
+    ["bz1:1", "uno:GND.2", "#334155", []]
+  ],
+  "dependencies": {}
+}

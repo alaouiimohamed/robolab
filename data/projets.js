@@ -180,6 +180,7 @@ window.ROBOLAB_PROJETS = [
       }
     ],
     "wokwiUrl": "https://wokwi.com/projects/new/arduino-uno",
+    "simulable": true,
     "depannage": [
       {
         "probleme": {
@@ -526,6 +527,7 @@ window.ROBOLAB_PROJETS = [
       }
     ],
     "wokwiUrl": "https://wokwi.com/projects/new/arduino-uno",
+    "simulable": true,
     "depannage": [
       {
         "probleme": {
@@ -873,6 +875,7 @@ window.ROBOLAB_PROJETS = [
       }
     ],
     "wokwiUrl": "https://wokwi.com/projects/new/arduino-uno",
+    "simulable": true,
     "depannage": [
       {
         "probleme": {
@@ -1199,6 +1202,7 @@ window.ROBOLAB_PROJETS = [
       }
     ],
     "wokwiUrl": "https://wokwi.com/projects/new/arduino-uno",
+    "simulable": true,
     "depannage": [
       {
         "probleme": {
@@ -1565,6 +1569,7 @@ window.ROBOLAB_PROJETS = [
       }
     ],
     "wokwiUrl": "https://wokwi.com/projects/new/arduino-uno",
+    "simulable": true,
     "depannage": [
       {
         "probleme": {
@@ -1954,6 +1959,7 @@ window.ROBOLAB_PROJETS = [
       }
     ],
     "wokwiUrl": "https://wokwi.com/projects/new/arduino-uno",
+    "simulable": true,
     "depannage": [
       {
         "probleme": {
@@ -2264,6 +2270,7 @@ window.ROBOLAB_PROJETS = [
       }
     ],
     "wokwiUrl": "https://wokwi.com/projects/new/arduino-uno",
+    "simulable": true,
     "depannage": [
       {
         "probleme": {
@@ -2719,6 +2726,7 @@ window.ROBOLAB_PROJETS = [
       }
     ],
     "wokwiUrl": "https://wokwi.com/projects/new/arduino-uno",
+    "simulable": true,
     "depannage": [
       {
         "probleme": {
@@ -3100,6 +3108,7 @@ window.ROBOLAB_PROJETS = [
       }
     ],
     "wokwiUrl": "https://wokwi.com/projects/new/arduino-uno",
+    "simulable": true,
     "depannage": [
       {
         "probleme": {
@@ -3499,6 +3508,11 @@ window.ROBOLAB_PROJETS = [
       }
     ],
     "wokwiUrl": "https://wokwi.com/projects/new/arduino-uno",
+    "simulable": true,
+    "simulationVariante": {
+      "fr": "Dans la simulation, le capteur TCRT5000 est remplacé par un potentiomètre (lumière renvoyée) et un interrupteur (sortie DO).",
+      "ar": "في المحاكاة، يُعوَّض المستشعر TCRT5000 بمقياس جهد (الضوء المنعكس) ومفتاح (المخرج DO)."
+    },
     "depannage": [
       {
         "probleme": {
@@ -3914,6 +3928,7 @@ window.ROBOLAB_PROJETS = [
       }
     ],
     "wokwiUrl": "https://wokwi.com/projects/new/arduino-uno",
+    "simulable": true,
     "depannage": [
       {
         "probleme": {
@@ -4276,6 +4291,7 @@ window.ROBOLAB_PROJETS = [
       }
     ],
     "wokwiUrl": "https://wokwi.com/projects/new/arduino-uno",
+    "simulable": true,
     "depannage": [
       {
         "probleme": {
@@ -4676,6 +4692,7 @@ window.ROBOLAB_PROJETS = [
       }
     ],
     "wokwiUrl": "https://wokwi.com/projects/new/arduino-uno",
+    "simulable": true,
     "depannage": [
       {
         "probleme": {
@@ -5077,6 +5094,7 @@ window.ROBOLAB_PROJETS = [
       }
     ],
     "wokwiUrl": "https://wokwi.com/projects/new/arduino-uno",
+    "simulable": true,
     "depannage": [
       {
         "probleme": {
@@ -5511,6 +5529,11 @@ window.ROBOLAB_PROJETS = [
       }
     ],
     "wokwiUrl": "https://wokwi.com/projects/new/arduino-uno",
+    "simulable": true,
+    "simulationVariante": {
+      "fr": "Dans la simulation, le capteur TCRT5000 est remplacé par un potentiomètre : tourne-le vers 0 pour faire passer un objet.",
+      "ar": "في المحاكاة، يُعوَّض المستشعر TCRT5000 بمقياس جهد: أدِره نحو 0 لتمرير جسم."
+    },
     "depannage": [
       {
         "probleme": {
@@ -5902,6 +5925,7 @@ window.ROBOLAB_PROJETS = [
       }
     ],
     "wokwiUrl": "https://wokwi.com/projects/new/arduino-uno",
+    "simulable": true,
     "depannage": [
       {
         "probleme": {
@@ -6389,6 +6413,7 @@ window.ROBOLAB_PROJETS = [
       }
     ],
     "wokwiUrl": "https://wokwi.com/projects/new/arduino-uno",
+    "simulable": true,
     "depannage": [
       {
         "probleme": {
@@ -6830,6 +6855,11 @@ window.ROBOLAB_PROJETS = [
       }
     ],
     "wokwiUrl": "https://wokwi.com/projects/new/arduino-uno",
+    "simulable": true,
+    "simulationVariante": {
+      "fr": "Dans la simulation, le module L298N et les moteurs sont remplacés par des LED : vertes = marche avant, rouges = marche arrière, jaunes = vitesse.",
+      "ar": "في المحاكاة، تُعوَّض وحدة L298N والمحركات بمصابيح: الخضراء = إلى الأمام، الحمراء = إلى الخلف، الصفراء = السرعة."
+    },
     "depannage": [
       {
         "probleme": {
@@ -7324,6 +7354,11 @@ window.ROBOLAB_PROJETS = [
       }
     ],
     "wokwiUrl": "https://wokwi.com/projects/new/arduino-uno",
+    "simulable": true,
+    "simulationVariante": {
+      "fr": "Dans la simulation, le module L298N et les moteurs sont remplacés par des LED : vertes = marche avant, rouges = marche arrière, jaunes = vitesse.",
+      "ar": "في المحاكاة، تُعوَّض وحدة L298N والمحركات بمصابيح: الخضراء = إلى الأمام، الحمراء = إلى الخلف، الصفراء = السرعة."
+    },
     "depannage": [
       {
         "probleme": {
@@ -7860,6 +7895,11 @@ window.ROBOLAB_PROJETS = [
       }
     ],
     "wokwiUrl": "https://wokwi.com/projects/new/arduino-uno",
+    "simulable": true,
+    "simulationVariante": {
+      "fr": "Dans la simulation, les moteurs sont remplacés par des LED et les deux capteurs de ligne par deux interrupteurs.",
+      "ar": "في المحاكاة، تُعوَّض المحركات بمصابيح ومستشعرا الخط بمفتاحين."
+    },
     "depannage": [
       {
         "probleme": {
@@ -8303,6 +8343,7 @@ window.ROBOLAB_PROJETS = [
       }
     ],
     "wokwiUrl": "https://wokwi.com/projects/new/arduino-uno",
+    "simulable": true,
     "depannage": [
       {
         "probleme": {
@@ -8786,7 +8827,12 @@ window.ROBOLAB_PROJETS = [
         }
       }
     ],
-    "wokwiUrl": "https://wokwi.com/projects/new/esp32",
+    "wokwiUrl": null,
+    "simulable": false,
+    "simulationNote": {
+      "fr": "Le simulateur Wokwi ne gère ni le Bluetooth ni les moteurs : teste ce projet sur ton robot, avec ton téléphone.",
+      "ar": "محاكي Wokwi لا يدعم البلوتوث ولا المحركات: جرّب هذا المشروع على روبوتك باستعمال هاتفك."
+    },
     "depannage": [
       {
         "probleme": {

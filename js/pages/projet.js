@@ -136,9 +136,19 @@ RL.pages.projet = function (racine, id) {
           '<div class="accordeon-corps"><p>' + esc(tx(x.texte)) + "</p></div></details>";
       }).join("");
   }
-  if (p.wokwiUrl) {
-    html += '<div class="simulation carte carte-pad"><div><strong>🧪 ' + esc(t("simulation")) + "</strong><p>" + esc(t("simulationAide")) + "</p></div>" +
-      '<a class="btn btn-bleu" href="' + esc(p.wokwiUrl) + '" target="_blank" rel="noopener noreferrer">▶ ' + esc(t("simulation")) + "</a></div>";
+  if (p.simulable === false) {
+    // Composants absents du simulateur (moteurs, L298N, TCRT5000, Bluetooth...) : message à la place du bouton
+    html += '<div class="simulation carte carte-pad"><div><strong>🧪 ' + esc(t("simulationIndispo")) + "</strong><p>" +
+      esc(p.simulationNote ? tx(p.simulationNote) : t("simulationIndispoAide")) + "</p></div></div>";
+  } else if (p.wokwiUrl) {
+    // Lien vers un circuit déjà câblé, ou (en attendant) vers un projet Wokwi vide
+    var circuitPret = p.wokwiUrl.indexOf("/projects/new/") === -1;
+    // Variante : certains composants absents de Wokwi sont remplacés (la phrase explique lesquels)
+    var titreSim = t(p.simulationVariante ? "simulationVariante" : "simulation");
+    html += '<div class="simulation carte carte-pad"><div><strong>🧪 ' + esc(titreSim) + "</strong>" +
+      (p.simulationVariante ? "<p>" + esc(tx(p.simulationVariante)) + "</p>" : "") +
+      "<p>" + esc(t(circuitPret ? "simulationAidePrete" : "simulationAide")) + "</p></div>" +
+      '<a class="btn btn-bleu" href="' + esc(p.wokwiUrl) + '" target="_blank" rel="noopener noreferrer">▶ ' + esc(titreSim) + "</a></div>";
   }
   html += "</section>";
 

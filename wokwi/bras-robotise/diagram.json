@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "author": "RoboLab",
+  "editor": "wokwi",
+  "parts": [
+    {"type": "wokwi-arduino-uno", "id": "uno", "top": 0, "left": 0, "attrs": {}},
+    {"type": "wokwi-servo", "id": "servo1", "top": -20, "left": 330, "attrs": {}},
+    {"type": "wokwi-potentiometer", "id": "pot1", "top": -230, "left": -40, "attrs": {}},
+    {"type": "wokwi-pushbutton", "id": "btn0", "top": -230, "left": 45, "attrs": {"color": "green"}},
+    {"type": "wokwi-pushbutton", "id": "btn1", "top": -230, "left": 125, "attrs": {"color": "blue"}}
+  ],
+  "connections": [
+    ["servo1:V+", "uno:5V", "#e11d48", []],
+    ["servo1:GND", "uno:GND.2", "#334155", []],
+    ["servo1:PWM", "uno:6", "#f97316", []],
+    ["pot1:VCC", "uno:5V", "#e11d48", []],
+    ["pot1:SIG", "uno:A0", "#2563eb", []],
+    ["pot1:GND", "uno:GND.2", "#334155", []],
+    ["btn0:1.l", "uno:2", "#16a34a", []],
+    ["btn1:1.l", "uno:3", "#eab308", []],
+    ["btn0:2.l", "uno:GND.2", "#334155", []],
+    ["btn1:2.l", "uno:GND.2", "#334155", []]
+  ],
+  "dependencies": {}
+}

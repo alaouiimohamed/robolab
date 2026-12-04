@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "author": "RoboLab",
+  "editor": "wokwi",
+  "parts": [
+    {"type": "wokwi-arduino-uno", "id": "uno", "top": 0, "left": 0, "attrs": {}},
+    {"type": "wokwi-potentiometer", "id": "potAO", "top": -230, "left": -40, "attrs": {}},
+    {"type": "wokwi-pushbutton", "id": "btn0", "top": -230, "left": 45, "attrs": {"color": "green"}},
+    {"type": "wokwi-lcd1602", "id": "lcd1", "top": -20, "left": 330, "attrs": {"pins": "i2c"}}
+  ],
+  "connections": [
+    ["potAO:SIG", "uno:A0", "#2563eb", []],
+    ["potAO:VCC", "uno:5V", "red", []],
+    ["potAO:GND", "uno:GND.2", "black", []],
+    ["btn0:1.l", "uno:3", "#16a34a", []],
+    ["btn0:2.l", "uno:GND.2", "#334155", []],
+    ["lcd1:VCC", "uno:5V", "#e11d48", []],
+    ["lcd1:GND", "uno:GND.2", "#334155", []],
+    ["lcd1:SDA", "uno:A4", "#f97316", []],
+    ["lcd1:SCL", "uno:A5", "#9333ea", []]
+  ],
+  "dependencies": {}
+}
