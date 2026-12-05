@@ -19,7 +19,8 @@ Elle fonctionne sans serveur et sans installation : il suffit d'ouvrir `index.ht
 
 Module préalable à la robotique (onglet **Python**, `#/python`), en 4 niveaux et 22 leçons :
 Bases, Logique, Fonctions et projets, MicroPython sur ESP32. Chaque leçon contient une explication
-en parties (avec des exemples exécutables), un exercice, une correction et un mini-quiz.
+en parties (avec des exemples exécutables), un exercice, une correction, les erreurs fréquentes
+(section repliable) et un mini-quiz.
 
 - Le code s'exécute dans le navigateur avec Pyodide, dans un « Web Worker » : bouton **Arrêter**
   en cas de boucle infinie, champ de saisie pour `input()`.

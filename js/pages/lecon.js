@@ -2,7 +2,8 @@
    RoboLab — page Leçon Python (#/lecon/<id>)
    Explication en parties (texte + exemple exécutable + « J'ai compris »),
    exercice avec éditeur, exécution, vérification automatique, indice et
-   correction, mini-quiz, puis bouton « Leçon terminée ».
+   correction, erreurs fréquentes (repliables), mini-quiz, puis bouton
+   « Leçon terminée ».
    Leçons MicroPython (type « carte ») : matériel, câblage, connexions et
    code à copier dans Thonny (il ne s'exécute pas dans le navigateur).
    ===================================================================== */
@@ -78,6 +79,7 @@ RL.pages.lecon = function (racine, id, sous) {
   var ancres = [["exp", "📖", "pyIntroduction"]];
   if (l.materiel) ancres.push(["mat", "🧰", "materielNecessaire"], ["cab", "🔌", "cablage"]);
   if (exo) ancres.push(["exo", "✍️", "pyExercice"]);
+  if (l.erreurs && l.erreurs.length) ancres.push(["err", "🛠️", "pyErreursFrequentes"]);
   if (l.quiz && l.quiz.length) ancres.push(["qui", "❓", "quiz"]);
   html += '<nav class="sommaire sommaire-projet">' + ancres.map(function (a) {
     return '<button type="button" class="filtre" data-cible="sec-' + a[0] + '">' + a[1] + " " + esc(t(a[2])) + "</button>";
@@ -154,6 +156,16 @@ RL.pages.lecon = function (racine, id, sous) {
         "</div></details>";
     }
     html += "</div></section>";
+  }
+
+  /* ================= Erreurs fréquentes (comme le dépannage des projets) ================= */
+  if (l.erreurs && l.erreurs.length) {
+    html += '<section class="section" id="sec-err"><div class="section-titre"><span class="icone">🛠️</span><h2>' + esc(t("pyErreursFrequentes")) + "</h2></div>" +
+      '<p class="texte-doux">' + esc(t("pyErreursIntro")) + "</p>" +
+      l.erreurs.map(function (e) {
+        return '<details class="accordeon"><summary>⚠️ ' + riche(tx(e.probleme)) + "</summary>" +
+          '<div class="accordeon-corps"><p>✅ ' + riche(tx(e.solution)) + "</p></div></details>";
+      }).join("") + "</section>";
   }
 
   /* ================= Simulation (MicroPython) et lien vers le projet Arduino ================= */

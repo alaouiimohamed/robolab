@@ -94,7 +94,7 @@ Le code Arduino, les noms de broches et les schémas restent en LTR.
     - sans `tests`, l'élève valide avec « J'ai réussi l'exercice »
     - `exemple` : `{entrees?, sortie}` à montrer comme « sortie attendue » (sinon le 1er test)
   - `quiz` : comme les projets, avec `code` facultatif affiché sous la question
-  - `erreurs` : `[{probleme, solution}]` (erreurs fréquentes ; non affichées pour l'instant)
+  - `erreurs` : `[{probleme, solution}]` → section repliable « Erreurs fréquentes » après l'exercice
   - leçons `"carte"` : `materiel`, `images.cablage`, `connexions` (comme les projets),
     `precaution`, `wokwi` (dossier `wokwi/<id>`), `wokwiUrl`, `projetLie` (id d'un projet)
 - Dans les textes : `` `code` `` (toujours de gauche à droite), `**gras**`, et les liens internes
