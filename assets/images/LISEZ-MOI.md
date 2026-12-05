@@ -7,11 +7,13 @@ quand une photo existe, l'application l'affiche à la place du dessin ; sinon le
 |---|---|---|
 | Fiche d'un composant | `materiel/<id>.svg` | `materiel/<id>.jpg` |
 | Étape d'un projet | `projets/<id>/etape-<n>.svg` (montage progressif) | `projets/<id>/etape-<n>.jpg` |
+| Étape d'une fiche de montage | `montages/<fiche>/etape-<n>.svg` | `montages/<fiche>/etape-<n>.jpg` |
 | Résultat attendu | — (cadre « Photo à venir ») | `projets/<id>/resultat.jpg` |
 
 Il suffit de déposer la photo avec **exactement** le nom indiqué : aucun fichier de code à modifier.
 Les illustrations d'étapes sont générées à partir du tableau des connexions de chaque projet
 (`data/projets.js`, champ `illustration` de chaque étape).
+Les dessins des fiches de montage (`montages/`) sont décrits dans `data/bases.js` (champ `montage` des fiches).
 
 Conseils : fond uni clair, bonne lumière, photo prise de haut, format paysage, 1200 px de large maximum,
 pas de visage d'élève sur les photos.
@@ -231,3 +233,43 @@ Une case cochée [x] signifie que la photo est déjà présente.
 - [ ] `etape-4.jpg` : Relier à l'ESP32 (sinon `etape-4.svg`)
 - [ ] `etape-5.jpg` : Installer l'application (sinon `etape-5.svg`)
 - [ ] `etape-6.jpg` : Se connecter et piloter (sinon `etape-6.svg`)
+
+## Fiches de montage (page Bases)
+
+Photos à prendre pendant le montage, de préférence sous le même angle que le dessin (vue de 3/4, de l'avant droit).
+
+### Monter le robot mobile (`montages/robot/`)
+- [ ] `etape-1.jpg` : Préparer les pièces (sinon `etape-1.svg`)
+- [ ] `etape-2.jpg` : Fixer la roue folle (sinon `etape-2.svg`)
+- [ ] `etape-3.jpg` : Fixer les supports moteurs (sinon `etape-3.svg`)
+- [ ] `etape-4.jpg` : Fixer les deux moteurs (sinon `etape-4.svg`)
+- [ ] `etape-5.jpg` : Monter les roues (sinon `etape-5.svg`)
+- [ ] `etape-6.jpg` : Fixer le L298N (sinon `etape-6.svg`)
+- [ ] `etape-7.jpg` : Fixer l'Arduino (sinon `etape-7.svg`)
+- [ ] `etape-8.jpg` : Fixer le porte-piles (sinon `etape-8.svg`)
+- [ ] `etape-9.jpg` : Câbler les moteurs au L298N (sinon `etape-9.svg`)
+- [ ] `etape-10.jpg` : Câbler l'alimentation (sinon `etape-10.svg`)
+- [ ] `etape-11.jpg` : Vérifier (sinon `etape-11.svg`)
+- [ ] `etape-12.jpg` : Robot terminé (sinon `etape-12.svg`)
+
+### Monter le capteur ultrason à l'avant du robot (`montages/ultrason/`)
+- [ ] `etape-1.jpg` : Préparer les pièces (sinon `etape-1.svg`)
+- [ ] `etape-2.jpg` : Fixer le support à l'avant (sinon `etape-2.svg`)
+- [ ] `etape-3.jpg` : Installer le capteur (sinon `etape-3.svg`)
+- [ ] `etape-4.jpg` : Vérifier l'orientation (sinon `etape-4.svg`)
+- [ ] `etape-5.jpg` : Brancher les 4 fils (sinon `etape-5.svg`)
+
+### Fixer les capteurs de ligne sous le robot (`montages/ligne/`)
+- [ ] `etape-1.jpg` : Préparer les pièces (sinon `etape-1.svg`)
+- [ ] `etape-2.jpg` : Fixer les capteurs sous l'avant (sinon `etape-2.svg`)
+- [ ] `etape-3.jpg` : Régler l'écartement (sinon `etape-3.svg`)
+- [ ] `etape-4.jpg` : Régler la hauteur : 5 à 10 mm (sinon `etape-4.svg`)
+- [ ] `etape-5.jpg` : Brancher les capteurs (sinon `etape-5.svg`)
+
+### Construire la tourelle radar (`montages/radar/`)
+- [ ] `etape-1.jpg` : Préparer les pièces (sinon `etape-1.svg`)
+- [ ] `etape-2.jpg` : Mettre le servo à 90° (sinon `etape-2.svg`)
+- [ ] `etape-3.jpg` : Fixer le servo sur le socle (sinon `etape-3.svg`)
+- [ ] `etape-4.jpg` : Fixer le palonnier (sinon `etape-4.svg`)
+- [ ] `etape-5.jpg` : Coller le capteur (sinon `etape-5.svg`)
+- [ ] `etape-6.jpg` : Tester le balayage (sinon `etape-6.svg`)

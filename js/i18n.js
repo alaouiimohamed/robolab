@@ -48,6 +48,11 @@ RL.TEXTES = {
     basesTitre: "Les bases",
     basesIntro: "Les notions essentielles avant de commencer ton premier projet.",
     sommaire: "Sommaire",
+    montagesTitre: "Fiches de montage",
+    montagePieces: "Pièces nécessaires",
+    montageProjets: "Projets qui utilisent ce montage",
+    montageFaites: "étapes terminées",
+    montagesAvant: "Avant de commencer, monte le robot avec :",
 
     // Projets
     projetsTitre: "Les projets",
@@ -362,6 +367,11 @@ RL.TEXTES = {
     basesTitre: "الأساسيات",
     basesIntro: "المفاهيم الضرورية قبل البدء في مشروعك الأول.",
     sommaire: "الفهرس",
+    montagesTitre: "بطاقات التركيب",
+    montagePieces: "القطع اللازمة",
+    montageProjets: "المشاريع التي تستعمل هذا التركيب",
+    montageFaites: "خطوات منجزة",
+    montagesAvant: "قبل البدء، ركّب الروبوت باتباع:",
 
     projetsTitre: "المشاريع",
     projetsIntro: "اختر مشروعا وانطلق!",

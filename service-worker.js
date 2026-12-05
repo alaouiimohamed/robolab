@@ -21,7 +21,7 @@
    Pyodide change dans js/python-worker.js, changer aussi CACHE_PYODIDE.
    ===================================================================== */
 
-var VERSION = "robolab-v10";
+var VERSION = "robolab-v11";
 var CACHE_PYODIDE = "robolab-pyodide-0.29.5";
 
 /* Fichiers de l'application (chemins relatifs au dossier du site) */
@@ -93,7 +93,7 @@ function imagesDesDonnees() {
   try {
     // Les fichiers de données remplissent window.ROBOLAB_... : on fait pointer window vers le worker
     self.window = self;
-    importScripts("data/materiel.js", "data/projets.js", "data/python.js");
+    importScripts("data/materiel.js", "data/projets.js", "data/python.js", "data/bases.js");
     (self.ROBOLAB_MATERIEL || []).forEach(function (m) {
       if (m.image) liste.push(m.image);
       if (m.photo) liste.push(m.photo);
@@ -102,6 +102,13 @@ function imagesDesDonnees() {
       var im = p.images || {};
       ["couverture", "cablage", "resultat"].forEach(function (k) { if (im[k]) liste.push(im[k]); });
       (p.etapes || []).forEach(function (e) {
+        if (e.image) liste.push(e.image);
+        if (e.illustration) liste.push(e.illustration);
+      });
+    });
+    // Fiches de montage de la page Bases (photo .jpg optionnelle + dessin .svg)
+    (self.ROBOLAB_BASES || []).forEach(function (b) {
+      (b.montage || []).forEach(function (e) {
         if (e.image) liste.push(e.image);
         if (e.illustration) liste.push(e.illustration);
       });

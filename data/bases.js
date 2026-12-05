@@ -309,5 +309,438 @@ window.ROBOLAB_BASES = [
         "إذا سخن مكون أو انبعثت منه رائحة احتراق: افصل كل شيء فورا وأخبر الأستاذ."
       ]
     }
+  },
+  {
+    "id": "montage-robot",
+    "emoji": "🔧",
+    "titre": {
+      "fr": "Monter le robot mobile",
+      "ar": "تركيب الروبوت المتحرك"
+    },
+    "paragraphes": {
+      "fr": [
+        "Cette fiche explique comment assembler la base du robot à 2 roues, utilisée par tous les projets de robots mobiles. Prévois environ 1 heure et un petit tournevis cruciforme.",
+        "Ne mets les accus dans leur support qu'à la toute fin, après la vérification."
+      ],
+      "ar": [
+        "تشرح هذه البطاقة كيف نركّب قاعدة الروبوت ذي العجلتين، التي تستعملها كل مشاريع الروبوتات المتحركة. خصّص حوالي ساعة واحدة واستعمل مفك براغي صغيرا بشكل صليب.",
+        "لا تضع البطاريات في حاملها إلا في النهاية، بعد التحقق."
+      ]
+    },
+    "materiel": [
+      "chassis-robot",
+      "moteur-dc",
+      "l298n",
+      "arduino-uno",
+      "batterie",
+      "interrupteur",
+      "fils-dupont"
+    ],
+    "montage": [
+      {
+        "titre": {
+          "fr": "Préparer les pièces",
+          "ar": "تحضير القطع"
+        },
+        "texte": {
+          "fr": "Pose toutes les pièces sur la table : plateau, 2 moteurs, 4 supports moteurs, 2 roues, roue folle, L298N, Arduino, porte-accus, interrupteur, vis, écrous et entretoises. Vérifie qu'il ne manque rien.",
+          "ar": "ضع كل القطع على الطاولة: اللوحة، المحركان، حوامل المحركات الأربعة، العجلتان، العجلة الحرة، وحدة L298N، الأردوينو، حامل البطاريات، القاطع، البراغي والصواميل والدعامات. تأكد أنه لا ينقص شيء."
+        },
+        "image": "assets/images/montages/robot/etape-1.jpg",
+        "illustration": "assets/images/montages/robot/etape-1.svg"
+      },
+      {
+        "titre": {
+          "fr": "Fixer la roue folle",
+          "ar": "تثبيت العجلة الحرة"
+        },
+        "texte": {
+          "fr": "Retourne le plateau. Visse 2 entretoises à l'arrière, puis la roue folle au bout des entretoises. Le plateau doit rester bien horizontal.",
+          "ar": "اقلب اللوحة. ثبّت دعامتين في الخلف، ثم ثبّت العجلة الحرة في طرف الدعامتين. يجب أن تبقى اللوحة أفقية تماما."
+        },
+        "image": "assets/images/montages/robot/etape-2.jpg",
+        "illustration": "assets/images/montages/robot/etape-2.svg"
+      },
+      {
+        "titre": {
+          "fr": "Fixer les supports moteurs",
+          "ar": "تثبيت حوامل المحركات"
+        },
+        "texte": {
+          "fr": "Glisse les 4 supports dans les fentes de l'avant du plateau : 2 supports pour chaque moteur, face à face.",
+          "ar": "أدخل الحوامل الأربعة في الشقوق الموجودة في مقدمة اللوحة: حاملان لكل محرك، متقابلان."
+        },
+        "image": "assets/images/montages/robot/etape-3.jpg",
+        "illustration": "assets/images/montages/robot/etape-3.svg"
+      },
+      {
+        "titre": {
+          "fr": "Fixer les deux moteurs",
+          "ar": "تثبيت المحركين"
+        },
+        "texte": {
+          "fr": "Place chaque moteur entre ses 2 supports, l'axe blanc vers l'extérieur. Passe 2 longues vis à travers support, moteur et support, puis serre les écrous.",
+          "ar": "ضع كل محرك بين حامليه، ومحوره الأبيض نحو الخارج. أدخل برغيين طويلين عبر الحامل ثم المحرك ثم الحامل الآخر، ثم اربط الصواميل جيدا."
+        },
+        "image": "assets/images/montages/robot/etape-4.jpg",
+        "illustration": "assets/images/montages/robot/etape-4.svg"
+      },
+      {
+        "titre": {
+          "fr": "Monter les roues",
+          "ar": "تركيب العجلتين"
+        },
+        "texte": {
+          "fr": "Enfonce chaque roue bien droit sur l'axe blanc de son moteur, jusqu'au bout. Fais-la tourner à la main : elle ne doit pas frotter.",
+          "ar": "أدخل كل عجلة بشكل مستقيم في المحور الأبيض لمحركها حتى النهاية. أدرها باليد: يجب ألا تحتك بأي شيء."
+        },
+        "image": "assets/images/montages/robot/etape-5.jpg",
+        "illustration": "assets/images/montages/robot/etape-5.svg"
+      },
+      {
+        "titre": {
+          "fr": "Fixer le L298N",
+          "ar": "تثبيت وحدة L298N"
+        },
+        "texte": {
+          "fr": "Remets le robot sur ses roues. Visse 4 entretoises à l'avant du plateau, puis le L298N dessus, le radiateur noir vers l'arrière.",
+          "ar": "أعد الروبوت على عجلتيه. ثبّت 4 دعامات في مقدمة اللوحة، ثم ثبّت فوقها وحدة L298N، والمبدد الأسود نحو الخلف."
+        },
+        "image": "assets/images/montages/robot/etape-6.jpg",
+        "illustration": "assets/images/montages/robot/etape-6.svg"
+      },
+      {
+        "titre": {
+          "fr": "Fixer l'Arduino",
+          "ar": "تثبيت الأردوينو"
+        },
+        "texte": {
+          "fr": "Visse l'Arduino sur 4 entretoises à l'arrière, la prise USB tournée vers l'arrière pour pouvoir brancher le câble. Pour le robot piloté par téléphone, fixe l'ESP32 à cet endroit.",
+          "ar": "ثبّت الأردوينو فوق 4 دعامات في الخلف، ومنفذ USB نحو الخلف حتى نستطيع ربط الكابل. بالنسبة للروبوت الذي يُقاد بالهاتف، ثبّت ESP32 في هذا المكان."
+        },
+        "image": "assets/images/montages/robot/etape-7.jpg",
+        "illustration": "assets/images/montages/robot/etape-7.svg"
+      },
+      {
+        "titre": {
+          "fr": "Fixer le porte-piles",
+          "ar": "تثبيت حامل البطاريات"
+        },
+        "texte": {
+          "fr": "Fixe le porte-accus avec 2 vis ou du ruban adhésif double face, sans les accus pour l'instant. Ses fils rouge et noir partent vers l'avant.",
+          "ar": "ثبّت حامل البطاريات ببرغيين أو بشريط لاصق مزدوج الوجه، بدون البطاريات في الوقت الحالي. يتجه سلكاه الأحمر والأسود نحو الأمام."
+        },
+        "image": "assets/images/montages/robot/etape-8.jpg",
+        "illustration": "assets/images/montages/robot/etape-8.svg"
+      },
+      {
+        "titre": {
+          "fr": "Câbler les moteurs au L298N",
+          "ar": "ربط المحركين بوحدة L298N"
+        },
+        "texte": {
+          "fr": "Passe les fils des moteurs par les trous du plateau. Moteur gauche sur OUT1-OUT2, moteur droit sur OUT3-OUT4. Serre bien les vis des borniers.",
+          "ar": "مرّر أسلاك المحركين عبر ثقوب اللوحة. المحرك الأيسر بـ OUT1-OUT2، والمحرك الأيمن بـ OUT3-OUT4. اربط براغي المرابط جيدا."
+        },
+        "image": "assets/images/montages/robot/etape-9.jpg",
+        "illustration": "assets/images/montages/robot/etape-9.svg"
+      },
+      {
+        "titre": {
+          "fr": "Câbler l'alimentation",
+          "ar": "ربط التغذية"
+        },
+        "texte": {
+          "fr": "Fil rouge (+) du porte-accus → interrupteur → borne 12V du L298N. Fil noir (-) → borne GND du L298N. Relie aussi le GND du L298N au GND de l'Arduino (masse commune) et le 5V du L298N au 5V de l'Arduino.",
+          "ar": "السلك الأحمر (+) لحامل البطاريات ← القاطع ← المربط 12V لوحدة L298N. السلك الأسود (-) ← المربط GND لوحدة L298N. اربط أيضا GND الخاص بـ L298N بـ GND الأردوينو (أرضي مشترك)، و5V الخاص بـ L298N بـ 5V الأردوينو."
+        },
+        "image": "assets/images/montages/robot/etape-10.jpg",
+        "illustration": "assets/images/montages/robot/etape-10.svg"
+      },
+      {
+        "titre": {
+          "fr": "Vérifier",
+          "ar": "التحقق"
+        },
+        "texte": {
+          "fr": "Interrupteur sur arrêt, vérifie : vis serrées, roues qui tournent librement, fils bien serrés dans les borniers, + et - dans le bon sens, GND commun. Place enfin les accus en respectant le + et le -.",
+          "ar": "والقاطع مطفأ، تحقق من: البراغي مربوطة، العجلتان تدوران بحرية، الأسلاك مثبتة جيدا في المرابط، + و - في الاتجاه الصحيح، الأرضي المشترك. ضع أخيرا البطاريات مع احترام + و -."
+        },
+        "image": "assets/images/montages/robot/etape-11.jpg",
+        "illustration": "assets/images/montages/robot/etape-11.svg"
+      },
+      {
+        "titre": {
+          "fr": "Robot terminé",
+          "ar": "الروبوت جاهز"
+        },
+        "texte": {
+          "fr": "La base est prête ! Il reste à relier les broches de commande du L298N (ENA, IN1 à IN4, ENB) à la carte, comme indiqué dans chaque projet.",
+          "ar": "القاعدة جاهزة! بقي ربط منافذ التحكم لوحدة L298N (ENA، من IN1 إلى IN4، ENB) بالبطاقة، كما هو مبين في كل مشروع."
+        },
+        "image": "assets/images/montages/robot/etape-12.jpg",
+        "illustration": "assets/images/montages/robot/etape-12.svg"
+      }
+    ]
+  },
+  {
+    "id": "montage-ultrason",
+    "emoji": "🦇",
+    "titre": {
+      "fr": "Monter le capteur ultrason à l'avant du robot",
+      "ar": "تركيب المستشعر فوق الصوتي في مقدمة الروبوت"
+    },
+    "paragraphes": {
+      "fr": [
+        "Le capteur HC-SR04 est les « yeux » du robot évite-obstacles. Il doit regarder droit devant, sans rien qui le gêne. Monte d'abord la base du robot (fiche « Monter le robot mobile »)."
+      ],
+      "ar": [
+        "المستشعر HC-SR04 هو « عينا » الروبوت الذي يتفادى العوائق. يجب أن ينظر مباشرة إلى الأمام، دون أي شيء يعيقه. ركّب أولا قاعدة الروبوت (بطاقة « تركيب الروبوت المتحرك »)."
+      ]
+    },
+    "materiel": [
+      "hc-sr04",
+      "fils-dupont"
+    ],
+    "montage": [
+      {
+        "titre": {
+          "fr": "Préparer les pièces",
+          "ar": "تحضير القطع"
+        },
+        "texte": {
+          "fr": "Il te faut : le capteur HC-SR04, un support en L (ou une petite équerre), 2 vis avec leurs écrous et 4 fils Dupont femelle-femelle.",
+          "ar": "تحتاج إلى: المستشعر HC-SR04، حامل على شكل L (أو زاوية صغيرة)، برغيين مع صامولتيهما و4 أسلاك دوبونت أنثى-أنثى."
+        },
+        "image": "assets/images/montages/ultrason/etape-1.jpg",
+        "illustration": "assets/images/montages/ultrason/etape-1.svg"
+      },
+      {
+        "titre": {
+          "fr": "Fixer le support à l'avant",
+          "ar": "تثبيت الحامل في المقدمة"
+        },
+        "texte": {
+          "fr": "Visse le support au milieu du bord avant du plateau, la partie verticale tournée vers l'avant.",
+          "ar": "ثبّت الحامل في وسط الحافة الأمامية للوحة، والجزء العمودي متجه نحو الأمام."
+        },
+        "image": "assets/images/montages/ultrason/etape-2.jpg",
+        "illustration": "assets/images/montages/ultrason/etape-2.svg"
+      },
+      {
+        "titre": {
+          "fr": "Installer le capteur",
+          "ar": "تركيب المستشعر"
+        },
+        "texte": {
+          "fr": "Glisse le capteur dans le support : ses 2 « yeux » regardent vers l'avant et ses broches sont en haut.",
+          "ar": "أدخل المستشعر في الحامل: « عيناه » تنظران نحو الأمام ومنافذه في الأعلى."
+        },
+        "image": "assets/images/montages/ultrason/etape-3.jpg",
+        "illustration": "assets/images/montages/ultrason/etape-3.svg"
+      },
+      {
+        "titre": {
+          "fr": "Vérifier l'orientation",
+          "ar": "التحقق من الاتجاه"
+        },
+        "texte": {
+          "fr": "Le capteur doit être droit et horizontal, et dépasser un peu du plateau. Rien (roue, fil, vis) ne doit se trouver devant ses yeux.",
+          "ar": "يجب أن يكون المستشعر مستقيما وأفقيا، وأن يتجاوز اللوحة قليلا. لا يجب أن يوجد أي شيء (عجلة، سلك، برغي) أمام عينيه."
+        },
+        "image": "assets/images/montages/ultrason/etape-4.jpg",
+        "illustration": "assets/images/montages/ultrason/etape-4.svg"
+      },
+      {
+        "titre": {
+          "fr": "Brancher les 4 fils",
+          "ar": "ربط الأسلاك الأربعة"
+        },
+        "texte": {
+          "fr": "VCC → 5V, Trig → D11, Echo → D12, GND → GND (broches du robot évite-obstacles). Laisse les fils souples, sans tirer sur le capteur.",
+          "ar": "VCC ← 5V، و Trig ← D11، و Echo ← D12، و GND ← GND (منافذ الروبوت الذي يتفادى العوائق). اترك الأسلاك مرنة، دون أن تشد المستشعر."
+        },
+        "image": "assets/images/montages/ultrason/etape-5.jpg",
+        "illustration": "assets/images/montages/ultrason/etape-5.svg"
+      }
+    ]
+  },
+  {
+    "id": "montage-ligne",
+    "emoji": "➰",
+    "titre": {
+      "fr": "Fixer les capteurs de ligne sous le robot",
+      "ar": "تثبيت مستشعرات الخط تحت الروبوت"
+    },
+    "paragraphes": {
+      "fr": [
+        "Les 2 capteurs TCRT5000 regardent le sol pour suivre une ligne noire. Leur position compte beaucoup : un capteur trop haut ne voit plus la ligne. Monte d'abord la base du robot (fiche « Monter le robot mobile »)."
+      ],
+      "ar": [
+        "ينظر المستشعران TCRT5000 إلى الأرض لتتبع خط أسود. موضعهما مهم جدا: المستشعر المرتفع أكثر من اللازم لا يرى الخط. ركّب أولا قاعدة الروبوت (بطاقة « تركيب الروبوت المتحرك »)."
+      ]
+    },
+    "materiel": [
+      "capteur-ir",
+      "fils-dupont"
+    ],
+    "montage": [
+      {
+        "titre": {
+          "fr": "Préparer les pièces",
+          "ar": "تحضير القطع"
+        },
+        "texte": {
+          "fr": "Il te faut : 2 capteurs TCRT5000, 2 entretoises avec leurs vis et 6 fils Dupont femelle-femelle (3 par capteur).",
+          "ar": "تحتاج إلى: مستشعرين TCRT5000، دعامتين مع براغيهما و6 أسلاك دوبونت أنثى-أنثى (3 لكل مستشعر)."
+        },
+        "image": "assets/images/montages/ligne/etape-1.jpg",
+        "illustration": "assets/images/montages/ligne/etape-1.svg"
+      },
+      {
+        "titre": {
+          "fr": "Fixer les capteurs sous l'avant",
+          "ar": "تثبيت المستشعرين تحت المقدمة"
+        },
+        "texte": {
+          "fr": "Retourne le robot. Visse chaque capteur au bout d'une entretoise, sous l'avant du plateau, les 2 petites LED tournées vers le sol.",
+          "ar": "اقلب الروبوت. ثبّت كل مستشعر في طرف دعامة، تحت مقدمة اللوحة، والمصباحان الصغيران متجهان نحو الأرض."
+        },
+        "image": "assets/images/montages/ligne/etape-2.jpg",
+        "illustration": "assets/images/montages/ligne/etape-2.svg"
+      },
+      {
+        "titre": {
+          "fr": "Régler l'écartement",
+          "ar": "ضبط المسافة بين المستشعرين"
+        },
+        "texte": {
+          "fr": "Place les 2 capteurs de part et d'autre de la ligne, écartés un peu plus que sa largeur : environ 30 mm pour un ruban noir de 20 mm.",
+          "ar": "ضع المستشعرين على جانبي الخط، متباعدين أكثر قليلا من عرضه: حوالي 30 مم لشريط أسود عرضه 20 مم."
+        },
+        "image": "assets/images/montages/ligne/etape-3.jpg",
+        "illustration": "assets/images/montages/ligne/etape-3.svg"
+      },
+      {
+        "titre": {
+          "fr": "Régler la hauteur : 5 à 10 mm",
+          "ar": "ضبط الارتفاع: من 5 إلى 10 مم"
+        },
+        "texte": {
+          "fr": "Entre le dessous du capteur et le sol, il faut 5 à 10 mm. Trop haut, il ne voit plus la ligne ; trop bas, il frotte. Ajuste avec des entretoises ou des rondelles.",
+          "ar": "يجب أن تكون المسافة بين أسفل المستشعر والأرض من 5 إلى 10 مم. إذا كان مرتفعا جدا لا يرى الخط، وإذا كان منخفضا جدا يحتك بالأرض. اضبط ذلك بالدعامات أو بالحلقات."
+        },
+        "image": "assets/images/montages/ligne/etape-4.jpg",
+        "illustration": "assets/images/montages/ligne/etape-4.svg"
+      },
+      {
+        "titre": {
+          "fr": "Brancher les capteurs",
+          "ar": "ربط المستشعرين"
+        },
+        "texte": {
+          "fr": "Passe les fils par le trou avant du plateau. Capteur gauche : DO → D2. Capteur droit : DO → D3. Pour les deux : VCC → 5V et GND → GND.",
+          "ar": "مرّر الأسلاك عبر الثقب الأمامي للوحة. المستشعر الأيسر: DO ← D2. المستشعر الأيمن: DO ← D3. للمستشعرين معا: VCC ← 5V و GND ← GND."
+        },
+        "image": "assets/images/montages/ligne/etape-5.jpg",
+        "illustration": "assets/images/montages/ligne/etape-5.svg"
+      }
+    ]
+  },
+  {
+    "id": "montage-radar",
+    "emoji": "📡",
+    "titre": {
+      "fr": "Construire la tourelle radar",
+      "ar": "بناء برج الرادار"
+    },
+    "paragraphes": {
+      "fr": [
+        "La tourelle fait tourner le capteur ultrason de 0° à 180° pour balayer la pièce, comme un vrai radar. Le réglage du servo à 90° avant de fixer le palonnier est l'étape la plus importante."
+      ],
+      "ar": [
+        "يُدير البرج المستشعر فوق الصوتي من 0 إلى 180 درجة لمسح المكان، مثل رادار حقيقي. ضبط السيرفو على 90 درجة قبل تثبيت الذراع هو أهم خطوة."
+      ]
+    },
+    "materiel": [
+      "servo-sg90",
+      "hc-sr04",
+      "arduino-uno",
+      "fils-dupont"
+    ],
+    "montage": [
+      {
+        "titre": {
+          "fr": "Préparer les pièces",
+          "ar": "تحضير القطع"
+        },
+        "texte": {
+          "fr": "Il te faut : le servo SG90 et son palonnier, le capteur HC-SR04, un socle (bloc de bois ou petite boîte), du ruban adhésif double face et des fils Dupont.",
+          "ar": "تحتاج إلى: السيرفو SG90 وذراعه، المستشعر HC-SR04، قاعدة (قطعة خشب أو علبة صغيرة)، شريط لاصق مزدوج الوجه وأسلاك دوبونت."
+        },
+        "image": "assets/images/montages/radar/etape-1.jpg",
+        "illustration": "assets/images/montages/radar/etape-1.svg"
+      },
+      {
+        "titre": {
+          "fr": "Mettre le servo à 90°",
+          "ar": "ضبط السيرفو على 90 درجة"
+        },
+        "texte": {
+          "fr": "Avant de fixer le palonnier, branche le servo et téléverse un programme avec servo.write(90) : l'axe se place au milieu de sa course, entre 0° et 180°.",
+          "ar": "قبل تثبيت الذراع، اربط السيرفو وارفع برنامجا فيه ⁦servo.write(90)⁩: يتوقف المحور في وسط مجاله، بين 0 و180 درجة."
+        },
+        "image": "assets/images/montages/radar/etape-2.jpg",
+        "illustration": "assets/images/montages/radar/etape-2.svg"
+      },
+      {
+        "titre": {
+          "fr": "Fixer le servo sur le socle",
+          "ar": "تثبيت السيرفو على القاعدة"
+        },
+        "texte": {
+          "fr": "Colle ou visse le servo sur le socle, l'axe vers le haut. Il ne doit pas bouger quand il tourne.",
+          "ar": "ألصق السيرفو أو ثبّته ببرغي فوق القاعدة، والمحور نحو الأعلى. يجب ألا يتحرك عندما يدور."
+        },
+        "image": "assets/images/montages/radar/etape-3.jpg",
+        "illustration": "assets/images/montages/radar/etape-3.svg"
+      },
+      {
+        "titre": {
+          "fr": "Fixer le palonnier",
+          "ar": "تثبيت الذراع"
+        },
+        "texte": {
+          "fr": "Enfonce le palonnier sur l'axe sans faire tourner l'axe, bien perpendiculaire à l'avant. Serre la petite vis du centre.",
+          "ar": "أدخل الذراع في المحور دون أن تدير المحور، بشكل متعامد مع اتجاه الأمام. اربط البرغي الصغير في الوسط."
+        },
+        "image": "assets/images/montages/radar/etape-4.jpg",
+        "illustration": "assets/images/montages/radar/etape-4.svg"
+      },
+      {
+        "titre": {
+          "fr": "Coller le capteur",
+          "ar": "لصق المستشعر"
+        },
+        "texte": {
+          "fr": "Colle le HC-SR04 au milieu du palonnier avec le double face, les yeux tournés vers l'avant : quand le servo est à 90°, le capteur regarde droit devant.",
+          "ar": "ألصق HC-SR04 في وسط الذراع بالشريط المزدوج الوجه، والعينان نحو الأمام: عندما يكون السيرفو على 90 درجة، ينظر المستشعر مباشرة إلى الأمام."
+        },
+        "image": "assets/images/montages/radar/etape-5.jpg",
+        "illustration": "assets/images/montages/radar/etape-5.svg"
+      },
+      {
+        "titre": {
+          "fr": "Tester le balayage",
+          "ar": "تجربة المسح"
+        },
+        "texte": {
+          "fr": "Branche le capteur comme dans le projet Radar, en laissant une boucle de fil souple. Vérifie que la tourelle tourne de 0° à 180° sans accrocher.",
+          "ar": "اربط المستشعر كما في مشروع الرادار، مع ترك حلقة من السلك المرن. تحقق من أن البرج يدور من 0 إلى 180 درجة دون أن يعلق."
+        },
+        "image": "assets/images/montages/radar/etape-6.jpg",
+        "illustration": "assets/images/montages/radar/etape-6.svg"
+      }
+    ]
   }
 ];

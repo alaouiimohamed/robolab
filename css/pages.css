@@ -184,6 +184,10 @@ pre.bloc-code code { font-family: var(--police-code); white-space: pre; }
 }
 .etape.faite { border-color: #86efac; background: #f0fdf4; }
 .etape.faite .etape-num { background: var(--vert); }
+/* Fiches de montage (page Bases) et lien depuis les projets */
+.etapes-montage { margin-top: 8px; }
+.montage-liens { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
+.montage-liens a { text-decoration: none; }
 
 .question { margin-bottom: 12px; border: 2px solid transparent; }
 .question.juste { border-color: #bbf7d0; }

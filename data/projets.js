@@ -6074,6 +6074,7 @@ window.ROBOLAB_PROJETS = [
   {
     "id": "radar-ultrason",
     "niveau": 3,
+    "montages": ["montage-radar"],
     "ordre": 1,
     "statut": "disponible",
     "carte": "arduino-uno",
@@ -6572,6 +6573,7 @@ window.ROBOLAB_PROJETS = [
   {
     "id": "robot-figures",
     "niveau": 3,
+    "montages": ["montage-robot"],
     "ordre": 2,
     "statut": "disponible",
     "carte": "arduino-uno",
@@ -7018,6 +7020,7 @@ window.ROBOLAB_PROJETS = [
   {
     "id": "robot-evite-obstacles",
     "niveau": 3,
+    "montages": ["montage-robot", "montage-ultrason"],
     "ordre": 3,
     "statut": "disponible",
     "carte": "arduino-uno",
@@ -7517,6 +7520,7 @@ window.ROBOLAB_PROJETS = [
   {
     "id": "robot-suiveur-ligne",
     "niveau": 3,
+    "montages": ["montage-robot", "montage-ligne"],
     "ordre": 4,
     "statut": "disponible",
     "carte": "arduino-uno",
@@ -7819,8 +7823,8 @@ window.ROBOLAB_PROJETS = [
           "ar": "ركّب مستشعرات الأشعة"
         },
         "texte": {
-          "fr": "Fixe les 2 capteurs sous l'avant du robot, à 1 cm du sol, écartés un peu plus que la largeur de la ligne. Gauche→2, droit→3.",
-          "ar": "ثبّت المستشعرين تحت مقدمة الروبوت، على بعد 1 سم من الأرض، ومتباعدين أكثر قليلا من عرض الخط. الأيسر بالمنفذ 2، والأيمن بالمنفذ 3."
+          "fr": "Fixe les 2 capteurs sous l'avant du robot, à 5-10 mm du sol, écartés un peu plus que la largeur de la ligne. Gauche→2, droit→3.",
+          "ar": "ثبّت المستشعرين تحت مقدمة الروبوت، على بعد 5 إلى 10 مم من الأرض، ومتباعدين أكثر قليلا من عرض الخط. الأيسر بالمنفذ 2، والأيمن بالمنفذ 3."
         },
         "image": "assets/images/projets/robot-suiveur-ligne/etape-4.jpg",
         "illustration": "assets/images/projets/robot-suiveur-ligne/etape-4.svg"
@@ -8584,6 +8588,7 @@ window.ROBOLAB_PROJETS = [
   {
     "id": "robot-bluetooth-esp32",
     "niveau": 4,
+    "montages": ["montage-robot"],
     "ordre": 1,
     "statut": "disponible",
     "carte": "esp32",

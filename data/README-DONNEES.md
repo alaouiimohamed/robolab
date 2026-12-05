@@ -42,6 +42,7 @@ Le code Arduino, les noms de broches et les schémas restent en LTR.
     - `nom` et `brocheNom` : textes bilingues `{fr, ar}` affichés à l'écran ; les vrais noms de broches (VCC, GND, Trig, Echo, SDA…) restent en caractères latins dans les deux langues
     - `composant` et `brocheComposant` : noms français d'origine, utilisés par les générateurs d'illustrations SVG (ne pas les traduire)
     - `via` : bilingue ou null
+  - `montages` (facultatif) : ids des fiches de montage de `data/bases.js`, affichées en lien au début des étapes
   - `etapes` : `[{titre, texte, image, illustration}]` : `image` = photo .jpg optionnelle ;
     `illustration` = dessin .svg « montage progressif » affiché tant que la photo n'existe pas
   - `code` : code Arduino complet ; `bibliotheques` : liste
@@ -58,6 +59,10 @@ Le code Arduino, les noms de broches et les schémas restent en LTR.
 - `ROBOLAB_BASES` : sections de la page « Bases » : `id`, `emoji`, `titre`,
   puis selon la section : `paragraphes` ({fr: [...], ar: [...]}), `etapes` ({fr: [...], ar: [...]}),
   `schema`, `formule`, `code`
+- Fiches de montage (ids `montage-...`) : champs en plus `materiel` (ids de `data/materiel.js`) et
+  `montage` : `[{titre, texte, image, illustration}]` → étapes illustrées à cocher (photo .jpg optionnelle,
+  sinon dessin .svg dans `assets/images/montages/<fiche>/`). Les cases cochées sont enregistrées comme
+  les étapes des projets (clé = id de la fiche) et rapportent les mêmes points.
 - L'adresse `#/bases/<id>` ouvre la page et fait défiler jusqu'à la section `<id>`.
 
 ## data/programme.js

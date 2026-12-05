@@ -115,7 +115,14 @@ RL.pages.projet = function (racine, id, sous) {
     }).join("") + "</ul></section>";
 
   /* ================= Étapes ================= */
+  // Fiches de montage mécanique (page Bases) utiles avant les étapes
+  var montages = (p.montages || []).map(function (id) {
+    return (window.ROBOLAB_BASES || []).filter(function (b) { return b.id === id; })[0];
+  }).filter(Boolean);
   html += '<section class="section" id="sec-eta"><div class="section-titre"><span class="icone">📋</span><h2>' + esc(t("etapes")) + "</h2></div>" +
+    (montages.length ? '<div class="info montage-liens">🔧 ' + esc(t("montagesAvant")) + ' <span class="seance-liens">' +
+      montages.map(function (b) { return '<a class="etiquette etiquette-orange" href="#/bases/' + esc(b.id) + '">' + esc(b.emoji) + " " + esc(tx(b.titre)) + "</a>"; }).join("") +
+      "</span></div>" : "") +
     '<ol class="etapes">' + (p.etapes || []).map(function (e, i) {
       var faite = s.etapeFaite(p.id, i);
       return '<li class="carte etape' + (faite ? " faite" : "") + '" data-etape="' + i + '">' +

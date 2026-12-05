@@ -548,7 +548,8 @@ window.ROBOLAB_PROGRAMME = {
       ],
       "bases": [
         "pwm",
-        "moniteur-serie"
+        "moniteur-serie",
+        "montage-radar"
       ],
       "projets": [
         "barriere-servo",
@@ -592,7 +593,8 @@ window.ROBOLAB_PROGRAMME = {
       ],
       "bases": [
         "pwm",
-        "depannage-securite"
+        "depannage-securite",
+        "montage-robot"
       ],
       "projets": [
         "robot-figures"
@@ -633,7 +635,9 @@ window.ROBOLAB_PROGRAMME = {
         "batterie"
       ],
       "bases": [
-        "calibration"
+        "calibration",
+        "montage-robot",
+        "montage-ultrason"
       ],
       "projets": [
         "robot-evite-obstacles"
@@ -674,7 +678,9 @@ window.ROBOLAB_PROGRAMME = {
         "batterie"
       ],
       "bases": [
-        "calibration"
+        "calibration",
+        "montage-robot",
+        "montage-ligne"
       ],
       "projets": [
         "robot-suiveur-ligne"
@@ -717,7 +723,10 @@ window.ROBOLAB_PROGRAMME = {
       ],
       "bases": [
         "calibration",
-        "depannage-securite"
+        "depannage-securite",
+        "montage-robot",
+        "montage-ultrason",
+        "montage-ligne"
       ],
       "projets": [
         "robot-tout-terrain"
