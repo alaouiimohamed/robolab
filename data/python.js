@@ -3782,7 +3782,7 @@ window.ROBOLAB_LECONS = [
       }
     ],
     "wokwi": "py-mp-led",
-    "wokwiUrl": "https://wokwi.com/projects/new/micropython-esp32",
+    "wokwiUrl": "https://wokwi.com/projects/482525739384292353",
     "projetLie": "led-clignotante",
     "parties": [
       {
@@ -4060,7 +4060,7 @@ window.ROBOLAB_LECONS = [
       }
     ],
     "wokwi": "py-mp-bouton",
-    "wokwiUrl": "https://wokwi.com/projects/new/micropython-esp32",
+    "wokwiUrl": "https://wokwi.com/projects/482525827100826625",
     "projetLie": "bouton-interrupteur",
     "parties": [
       {
@@ -4344,7 +4344,7 @@ window.ROBOLAB_LECONS = [
       ]
     },
     "wokwi": "py-mp-ultrason",
-    "wokwiUrl": "https://wokwi.com/projects/new/micropython-esp32",
+    "wokwiUrl": "https://wokwi.com/projects/482525899233423361",
     "projetLie": "telemetre-lcd",
     "parties": [
       {
@@ -4692,7 +4692,7 @@ window.ROBOLAB_LECONS = [
       ]
     },
     "wokwi": "py-mp-alarme",
-    "wokwiUrl": "https://wokwi.com/projects/new/micropython-esp32",
+    "wokwiUrl": "https://wokwi.com/projects/482526006522676225",
     "projetLie": "alarme-proximite",
     "parties": [
       {

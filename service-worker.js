@@ -21,7 +21,7 @@
    Pyodide change dans js/python-worker.js, changer aussi CACHE_PYODIDE.
    ===================================================================== */
 
-var VERSION = "robolab-v9";
+var VERSION = "robolab-v10";
 var CACHE_PYODIDE = "robolab-pyodide-0.29.5";
 
 /* Fichiers de l'application (chemins relatifs au dossier du site) */

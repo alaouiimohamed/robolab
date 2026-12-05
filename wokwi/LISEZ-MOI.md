@@ -123,5 +123,15 @@ Même marche à suivre que dans la partie 4, mais en créant un projet **MicroPy
 
 - Dans le simulateur, le pont diviseur de la broche Echo n'est pas nécessaire : Echo est relié
   directement à GPIO 18. Sur la vraie carte, le pont diviseur reste **obligatoire** (voir la leçon).
-- Envoyez-moi les liens sous la forme `py-mp-led : https://wokwi.com/projects/...` : je les mettrai
-  dans le champ `wokwiUrl` des leçons, et le QR code de leur fiche ouvrira alors la simulation.
+- Les 4 projets sont enregistrés et leurs liens sont dans le champ `wokwiUrl` des leçons : le bouton
+  de simulation et le QR code de leur fiche ouvrent directement le circuit.
+
+| Leçon | Projet Wokwi |
+|---|---|
+| `py-mp-led` | <https://wokwi.com/projects/482525739384292353> |
+| `py-mp-bouton` | <https://wokwi.com/projects/482525827100826625> |
+| `py-mp-ultrason` | <https://wokwi.com/projects/482525899233423361> |
+| `py-mp-alarme` | <https://wokwi.com/projects/482526006522676225> |
+
+Si vous modifiez un de ces dossiers, recopiez `diagram.json` et `main.py` dans le projet Wokwi
+correspondant puis enregistrez-le : le lien reste le même.
