@@ -1,4 +1,4 @@
-// Programme en séances de 2 h (page « Programme ») : module 0 (Python, séances P1 à P5), puis 13 séances de robotique
+// Programme en séances (page « Programme ») : module 0 (Python, séances P1 à P5), puis 13 séances de robotique
 // Fichier généré : modifiable à la main, garder la même structure.
 window.ROBOLAB_PROGRAMME = {
   "modules": {
@@ -39,7 +39,6 @@ window.ROBOLAB_PROGRAMME = {
         "fr": "Installer Python et PyCharm, afficher du texte, utiliser des variables et reconnaître les types.",
         "ar": "تثبيت بايثون وPyCharm، وعرض النصوص، واستعمال المتغيرات والتعرف على الأنواع."
       },
-      "duree": 120,
       "materiel": [],
       "bases": [],
       "projets": [],
@@ -75,7 +74,6 @@ window.ROBOLAB_PROGRAMME = {
         "fr": "Calculer avec Python, lire les réponses de l'utilisateur et prendre une première décision avec if.",
         "ar": "الحساب ببايثون، وقراءة أجوبة المستخدم، واتخاذ أول قرار بـ if."
       },
-      "duree": 120,
       "materiel": [],
       "bases": [],
       "projets": [],
@@ -111,7 +109,6 @@ window.ROBOLAB_PROGRAMME = {
         "fr": "Utiliser les boucles for et while, les listes, et ranger son code dans des fonctions.",
         "ar": "استعمال الحلقتين for وwhile، والقوائم، وتنظيم الشفرة في دوال."
       },
-      "duree": 120,
       "materiel": [],
       "bases": [],
       "projets": [],
@@ -147,7 +144,6 @@ window.ROBOLAB_PROGRAMME = {
         "fr": "Utiliser le hasard et réunir toutes les notions dans trois petits jeux, puis simuler le cerveau d'un robot.",
         "ar": "استعمال العشوائية وجمع كل المفاهيم في ثلاث ألعاب صغيرة، ثم محاكاة دماغ روبوت."
       },
-      "duree": 120,
       "materiel": [],
       "bases": [],
       "projets": [],
@@ -184,7 +180,6 @@ window.ROBOLAB_PROGRAMME = {
         "fr": "Installer MicroPython avec Thonny, puis piloter une LED, lire un bouton et mesurer une distance.",
         "ar": "تثبيت MicroPython بواسطة Thonny، ثم التحكم في مصباح، وقراءة زر، وقياس مسافة."
       },
-      "duree": 120,
       "materiel": [
         "esp32",
         "breadboard",
@@ -235,7 +230,6 @@ window.ROBOLAB_PROGRAMME = {
         "fr": "Allumer une LED avec une pile, comprendre le circuit fermé et le sens de la LED.",
         "ar": "إشعال مصباح LED ببطارية، وفهم الدارة المغلقة واتجاه المصباح."
       },
-      "duree": 120,
       "materiel": [
         "batterie",
         "led",
@@ -273,7 +267,6 @@ window.ROBOLAB_PROGRAMME = {
         "fr": "Maîtriser la breadboard et ranger proprement un circuit.",
         "ar": "إتقان لوحة التجارب وتنظيم الدارة بشكل جيد."
       },
-      "duree": 120,
       "materiel": [
         "breadboard",
         "batterie",
@@ -312,7 +305,6 @@ window.ROBOLAB_PROGRAMME = {
         "fr": "Écrire un premier programme Arduino, lire un bouton et faire sonner un buzzer.",
         "ar": "كتابة أول برنامج أردوينو، وقراءة زر، وتشغيل طنان."
       },
-      "duree": 120,
       "materiel": [
         "arduino-uno",
         "breadboard",
@@ -359,7 +351,6 @@ window.ROBOLAB_PROGRAMME = {
         "fr": "Programmer une séquence avec setup(), loop() et des temporisations.",
         "ar": "برمجة تسلسل بواسطة setup() و loop() والتأخيرات الزمنية."
       },
-      "duree": 120,
       "materiel": [
         "arduino-uno",
         "breadboard",
@@ -405,7 +396,6 @@ window.ROBOLAB_PROGRAMME = {
         "fr": "Mesurer une distance grâce à l'écho d'un ultrason (HC-SR04).",
         "ar": "قياس مسافة بواسطة صدى موجة فوق صوتية (HC-SR04)."
       },
-      "duree": 120,
       "materiel": [
         "arduino-uno",
         "breadboard",
@@ -449,7 +439,6 @@ window.ROBOLAB_PROGRAMME = {
         "fr": "Distinguer le noir du blanc grâce à la lumière infrarouge (TCRT5000).",
         "ar": "التمييز بين الأسود والأبيض بواسطة الأشعة تحت الحمراء (TCRT5000)."
       },
-      "duree": 120,
       "materiel": [
         "arduino-uno",
         "breadboard",
@@ -494,7 +483,6 @@ window.ROBOLAB_PROGRAMME = {
         "fr": "Afficher du texte et des mesures sur un écran LCD I2C.",
         "ar": "عرض نص وقياسات على شاشة LCD بواجهة I2C."
       },
-      "duree": 120,
       "materiel": [
         "arduino-uno",
         "breadboard",
@@ -537,7 +525,6 @@ window.ROBOLAB_PROGRAMME = {
         "fr": "Commander un servomoteur et balayer 180° avec le capteur ultrason.",
         "ar": "التحكم في محرك سيرفو والمسح على 180 درجة بالمستشعر فوق الصوتي."
       },
-      "duree": 120,
       "materiel": [
         "arduino-uno",
         "breadboard",
@@ -582,7 +569,6 @@ window.ROBOLAB_PROGRAMME = {
         "fr": "Piloter deux moteurs avec le module L298N.",
         "ar": "التحكم في محركين بواسطة الوحدة L298N."
       },
-      "duree": 120,
       "materiel": [
         "arduino-uno",
         "chassis-robot",
@@ -625,7 +611,6 @@ window.ROBOLAB_PROGRAMME = {
         "fr": "Éviter les obstacles de façon autonome.",
         "ar": "تجنب العوائق بشكل مستقل."
       },
-      "duree": 120,
       "materiel": [
         "arduino-uno",
         "chassis-robot",
@@ -668,7 +653,6 @@ window.ROBOLAB_PROGRAMME = {
         "fr": "Suivre une ligne noire de façon autonome.",
         "ar": "تتبع خط أسود بشكل مستقل."
       },
-      "duree": 120,
       "materiel": [
         "arduino-uno",
         "chassis-robot",
@@ -711,7 +695,6 @@ window.ROBOLAB_PROGRAMME = {
         "fr": "Suivre une ligne et éviter les obstacles en même temps.",
         "ar": "تتبع خط وتجنب العوائق في نفس الوقت."
       },
-      "duree": 120,
       "materiel": [
         "arduino-uno",
         "chassis-robot",
@@ -755,7 +738,6 @@ window.ROBOLAB_PROGRAMME = {
         "fr": "Rendre le robot fiable et rapide avec une méthode scientifique.",
         "ar": "جعل الروبوت موثوقا وسريعا بطريقة علمية."
       },
-      "duree": 120,
       "materiel": [
         "arduino-uno",
         "chassis-robot",

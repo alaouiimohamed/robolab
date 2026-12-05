@@ -21,7 +21,6 @@ RL.carteProjet = function (p) {
   var metas = "";
   if (!bientot) {
     metas = '<div class="metas">' +
-      "<span>⏱️ " + p.duree + " " + esc(t("min")) + "</span>" +
       ui.etoiles(p.difficulte) +
       '<span class="points-projet">⭐ ' + p.points + " " + esc(t("pointsAbrev")) + "</span></div>";
   }

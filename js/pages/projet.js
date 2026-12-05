@@ -32,7 +32,6 @@ RL.pages.projet = function (racine, id, sous) {
     '<p class="intro">' + esc(tx(p.resume)) + "</p>";
   if (!bientot) {
     html += '<div class="metas projet-metas">' +
-      "<span>⏱️ " + esc(t("duree")) + " : " + p.duree + " " + esc(t("min")) + "</span>" +
       "<span>" + esc(t("difficulte")) + " : " + ui.etoiles(p.difficulte) + "</span>" +
       '<span class="points-projet">⭐ ' + p.points + " " + esc(t("pointsAbrev")) + "</span></div>" +
       '<div class="projet-progression"><div class="barre-legende"><span>' + esc(t("progressionProjet")) + '</span><span id="pct-projet">0%</span></div><div id="barre-projet"></div></div>';

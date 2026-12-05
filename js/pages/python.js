@@ -33,7 +33,7 @@ RL.carteLecon = function (l) {
     '<div class="carte-pad carte-lecon-corps">' +
     (type ? '<span class="etiquette etiquette-orange">' + esc(type) + "</span>" : "") +
     "<h3>" + esc(tx(l.titre)) + "</h3><p>" + esc(tx(l.resume)) + "</p>" +
-    '<div class="metas"><span>⏱️ ' + l.duree + " " + esc(t("min")) + "</span>" +
+    '<div class="metas">' +
     '<span class="points-projet">⭐ ' + RL.pointsLecon(l) + " " + esc(t("pointsAbrev")) + "</span></div>" +
     (pct > 0 && !fini ? '<div class="carte-lecon-barre">' + ui.barre(pct, n.couleur, true) + "</div>" : "") +
     "</div></a>";

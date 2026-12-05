@@ -70,7 +70,7 @@ RL.pages.lecon = function (racine, id, sous) {
     (type ? '<span class="etiquette etiquette-orange">' + esc(type) + "</span>" : "") + "</div>" +
     "<h1>" + esc(tx(l.titre)) + "</h1>" +
     '<p class="intro">' + riche(tx(l.resume)) + "</p>" +
-    '<div class="metas projet-metas"><span>⏱️ ' + esc(t("duree")) + " : " + l.duree + " " + esc(t("min")) + "</span>" +
+    '<div class="metas projet-metas">' +
     '<span class="points-projet">⭐ ' + RL.pointsLecon(l) + " " + esc(t("pointsAbrev")) + "</span></div>" +
     '<div class="projet-progression"><div class="barre-legende"><span>' + esc(t("pyProgressionLecon")) + '</span><span id="pct-lecon">0%</span></div><div id="barre-lecon"></div></div>' +
     "</div></header>";

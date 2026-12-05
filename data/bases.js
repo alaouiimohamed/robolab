@@ -319,11 +319,11 @@ window.ROBOLAB_BASES = [
     },
     "paragraphes": {
       "fr": [
-        "Cette fiche explique comment assembler la base du robot à 2 roues, utilisée par tous les projets de robots mobiles. Prévois environ 1 heure et un petit tournevis cruciforme.",
+        "Cette fiche explique comment assembler la base du robot à 2 roues, utilisée par tous les projets de robots mobiles. Il te faut un petit tournevis cruciforme.",
         "Ne mets les accus dans leur support qu'à la toute fin, après la vérification."
       ],
       "ar": [
-        "تشرح هذه البطاقة كيف نركّب قاعدة الروبوت ذي العجلتين، التي تستعملها كل مشاريع الروبوتات المتحركة. خصّص حوالي ساعة واحدة واستعمل مفك براغي صغيرا بشكل صليب.",
+        "تشرح هذه البطاقة كيف نركّب قاعدة الروبوت ذي العجلتين، التي تستعملها كل مشاريع الروبوتات المتحركة. تحتاج إلى مفك براغي صغير بشكل صليب.",
         "لا تضع البطاريات في حاملها إلا في النهاية، بعد التحقق."
       ]
     },

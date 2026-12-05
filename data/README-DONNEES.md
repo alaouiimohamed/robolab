@@ -35,7 +35,7 @@ Le code Arduino, les noms de broches et les schémas restent en LTR.
 ## data/projets.js
 - `ROBOLAB_PROJETS` : triés par niveau puis `ordre`
   - `statut` : `"disponible"` ou `"bientot"` (les projets « bientôt » n'ont que titre, résumé, matériel, couverture)
-  - `id`, `niveau`, `ordre`, `carte` (`arduino-uno` ou `esp32`), `duree` (minutes), `difficulte` (1 à 5), `points`
+  - `id`, `niveau`, `ordre`, `carte` (`arduino-uno` ou `esp32`), `difficulte` (1 à 5), `points`
   - `titre`, `resume`, `objectif`, `defi` (bilingues)
   - `materiel` : `[{id, quantite}]` (ids du catalogue)
   - `connexions` : `[{composant, nom, brocheComposant, brocheNom, brocheCarte, couleur, via}]` → tableau des connexions (PC) et cartes (téléphone)
@@ -68,10 +68,10 @@ Le code Arduino, les noms de broches et les schémas restent en LTR.
 ## data/programme.js
 - `ROBOLAB_PROGRAMME` : page « Programme des séances » (`#/programme`, ou `#/programme/<num>`)
   - `modules` : `{ "0": {fr, ar}, "1": {fr, ar}, ... }` (titres des modules ; 0 = Coding Python)
-  - `seances` : `[{num, module, titre, objectif, duree, materiel, bases, projets, lecons, activites}]`
+  - `seances` : `[{num, module, titre, objectif, materiel, bases, projets, lecons, activites}]`
     - `num` : 1 à 13 pour la robotique, `"P1"` à `"P5"` pour le module Python
     - `lecons` (facultatif) : ids de leçons de `data/python.js` ; `materiel` peut être vide
-    - `titre`, `objectif` (bilingues) ; `duree` en minutes ; `module` = clé de `modules`
+    - `titre`, `objectif` (bilingues) ; `module` = clé de `modules`
     - `materiel` : ids de `data/materiel.js` ; `bases` : ids de `data/bases.js` ;
       `projets` : ids de `data/projets.js` (un projet « bientôt » s'affiche grisé)
     - `activites` : `{fr: [...], ar: [...]}` (même nombre d'éléments dans les deux langues)
@@ -79,7 +79,7 @@ Le code Arduino, les noms de broches et les schémas restent en LTR.
 ## data/python.js (parcours « Coding Python »)
 - `ROBOLAB_PY_NIVEAUX` : `id` (1 à 4), `emoji`, `couleur`, `nom`, `description`, `notions`
 - `ROBOLAB_LECONS` : dans l'ordre du parcours. Champs :
-  - `id` (commence par `py-`), `niveau`, `ordre`, `emoji`, `duree` (minutes), `titre`, `resume`
+  - `id` (commence par `py-`), `niveau`, `ordre`, `emoji`, `titre`, `resume`
   - `type` (facultatif) : `"pratique"` (installation), `"projet"`, `"carte"` (MicroPython : le code
     ne s'exécute pas dans le navigateur)
   - `parties` : `[{titre, texte: {fr: [...], ar: [...]}, liste?, code?, sortie?, astuce?, fichier?,

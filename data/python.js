@@ -126,7 +126,6 @@ window.ROBOLAB_LECONS = [
     "ordre": 0,
     "emoji": "💻",
     "type": "pratique",
-    "duree": 40,
     "titre": {
       "fr": "Installer Python et PyCharm",
       "ar": "تثبيت بايثون وPyCharm"
@@ -159,10 +158,10 @@ window.ROBOLAB_LECONS = [
         },
         "texte": {
           "fr": [
-            "Sur Windows, l'installation prend environ 5 minutes :"
+            "Sur Windows, voici les étapes de l'installation :"
           ],
           "ar": [
-            "على ويندوز، يستغرق التثبيت حوالي 5 دقائق:"
+            "على ويندوز، هذه خطوات التثبيت:"
           ]
         },
         "liste": {
@@ -373,7 +372,6 @@ window.ROBOLAB_LECONS = [
     "niveau": 1,
     "ordre": 1,
     "emoji": "🖨️",
-    "duree": 30,
     "titre": {
       "fr": "Afficher avec print()",
       "ar": "العرض بواسطة print()"
@@ -553,7 +551,6 @@ window.ROBOLAB_LECONS = [
     "niveau": 1,
     "ordre": 2,
     "emoji": "📦",
-    "duree": 30,
     "titre": {
       "fr": "Les variables",
       "ar": "المتغيرات"
@@ -733,7 +730,6 @@ window.ROBOLAB_LECONS = [
     "niveau": 1,
     "ordre": 3,
     "emoji": "🔤",
-    "duree": 35,
     "titre": {
       "fr": "Les types de données",
       "ar": "أنواع البيانات"
@@ -906,7 +902,6 @@ window.ROBOLAB_LECONS = [
     "niveau": 1,
     "ordre": 4,
     "emoji": "➗",
-    "duree": 35,
     "titre": {
       "fr": "Les opérations",
       "ar": "العمليات الحسابية"
@@ -1092,7 +1087,6 @@ window.ROBOLAB_LECONS = [
     "niveau": 1,
     "ordre": 5,
     "emoji": "⌨️",
-    "duree": 35,
     "titre": {
       "fr": "Lire le clavier avec input()",
       "ar": "القراءة من لوحة المفاتيح بـ input()"
@@ -1305,7 +1299,6 @@ window.ROBOLAB_LECONS = [
     "niveau": 2,
     "ordre": 1,
     "emoji": "🚦",
-    "duree": 35,
     "titre": {
       "fr": "Les conditions if / else",
       "ar": "الشروط if / else"
@@ -1507,7 +1500,6 @@ window.ROBOLAB_LECONS = [
     "niveau": 2,
     "ordre": 2,
     "emoji": "🧭",
-    "duree": 35,
     "titre": {
       "fr": "elif et les opérateurs logiques",
       "ar": "elif والعوامل المنطقية"
@@ -1708,7 +1700,6 @@ window.ROBOLAB_LECONS = [
     "niveau": 2,
     "ordre": 3,
     "emoji": "🔁",
-    "duree": 35,
     "titre": {
       "fr": "La boucle for",
       "ar": "الحلقة for"
@@ -1884,7 +1875,6 @@ window.ROBOLAB_LECONS = [
     "niveau": 2,
     "ordre": 4,
     "emoji": "⏳",
-    "duree": 35,
     "titre": {
       "fr": "La boucle while",
       "ar": "الحلقة while"
@@ -2090,7 +2080,6 @@ window.ROBOLAB_LECONS = [
     "niveau": 2,
     "ordre": 5,
     "emoji": "📋",
-    "duree": 40,
     "titre": {
       "fr": "Les listes",
       "ar": "القوائم"
@@ -2285,7 +2274,6 @@ window.ROBOLAB_LECONS = [
     "niveau": 3,
     "ordre": 1,
     "emoji": "🧩",
-    "duree": 40,
     "titre": {
       "fr": "Les fonctions",
       "ar": "الدوال"
@@ -2463,7 +2451,6 @@ window.ROBOLAB_LECONS = [
     "niveau": 3,
     "ordre": 2,
     "emoji": "🎲",
-    "duree": 30,
     "titre": {
       "fr": "Modules : math et random",
       "ar": "الوحدات: math وrandom"
@@ -2652,7 +2639,6 @@ window.ROBOLAB_LECONS = [
     "ordre": 3,
     "emoji": "🔢",
     "type": "projet",
-    "duree": 45,
     "titre": {
       "fr": "Projet : le jeu de devinette",
       "ar": "مشروع: لعبة التخمين"
@@ -2879,7 +2865,6 @@ window.ROBOLAB_LECONS = [
     "ordre": 4,
     "emoji": "🧮",
     "type": "projet",
-    "duree": 40,
     "titre": {
       "fr": "Projet : la calculatrice",
       "ar": "مشروع: الآلة الحاسبة"
@@ -3107,7 +3092,6 @@ window.ROBOLAB_LECONS = [
     "ordre": 5,
     "emoji": "❓",
     "type": "projet",
-    "duree": 40,
     "titre": {
       "fr": "Projet : ton propre quiz",
       "ar": "مشروع: اختبارك الخاص"
@@ -3283,7 +3267,6 @@ window.ROBOLAB_LECONS = [
     "niveau": 3,
     "ordre": 6,
     "emoji": "🤖",
-    "duree": 40,
     "titre": {
       "fr": "De Python à la robotique",
       "ar": "من بايثون إلى الروبوتيك"
@@ -3475,7 +3458,6 @@ window.ROBOLAB_LECONS = [
     "ordre": 1,
     "emoji": "🛠️",
     "type": "carte",
-    "duree": 45,
     "titre": {
       "fr": "Installer MicroPython avec Thonny",
       "ar": "تثبيت MicroPython بواسطة Thonny"
@@ -3712,7 +3694,6 @@ window.ROBOLAB_LECONS = [
     "ordre": 2,
     "emoji": "💡",
     "type": "carte",
-    "duree": 40,
     "titre": {
       "fr": "Faire clignoter une LED",
       "ar": "جعل مصباح LED يومض"
@@ -3956,7 +3937,6 @@ window.ROBOLAB_LECONS = [
     "ordre": 3,
     "emoji": "🔘",
     "type": "carte",
-    "duree": 45,
     "titre": {
       "fr": "Lire un bouton",
       "ar": "قراءة زر"
@@ -4236,7 +4216,6 @@ window.ROBOLAB_LECONS = [
     "ordre": 4,
     "emoji": "📏",
     "type": "carte",
-    "duree": 45,
     "titre": {
       "fr": "Lire le capteur ultrason",
       "ar": "قراءة مستشعر الموجات فوق الصوتية"
@@ -4513,7 +4492,6 @@ window.ROBOLAB_LECONS = [
     "ordre": 5,
     "emoji": "🚨",
     "type": "carte",
-    "duree": 50,
     "titre": {
       "fr": "Mini-projet : l'alarme de proximité",
       "ar": "مشروع صغير: إنذار الاقتراب"

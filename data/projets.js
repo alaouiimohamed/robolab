@@ -7,7 +7,6 @@ window.ROBOLAB_PROJETS = [
     "ordre": 1,
     "statut": "disponible",
     "carte": "arduino-uno",
-    "duree": 30,
     "difficulte": 1,
     "titre": {
       "fr": "LED clignotante",
@@ -332,7 +331,6 @@ window.ROBOLAB_PROJETS = [
     "ordre": 2,
     "statut": "disponible",
     "carte": "arduino-uno",
-    "duree": 45,
     "difficulte": 1,
     "titre": {
       "fr": "Feu de circulation",
@@ -644,7 +642,6 @@ window.ROBOLAB_PROJETS = [
     "ordre": 3,
     "statut": "disponible",
     "carte": "arduino-uno",
-    "duree": 45,
     "difficulte": 1,
     "titre": {
       "fr": "Chenillard à 5 LED",
@@ -1002,7 +999,6 @@ window.ROBOLAB_PROJETS = [
     "ordre": 4,
     "statut": "disponible",
     "carte": "arduino-uno",
-    "duree": 45,
     "difficulte": 1,
     "titre": {
       "fr": "Bouton marche / arrêt",
@@ -1354,7 +1350,6 @@ window.ROBOLAB_PROJETS = [
     "ordre": 5,
     "statut": "disponible",
     "carte": "arduino-uno",
-    "duree": 45,
     "difficulte": 1,
     "titre": {
       "fr": "Variateur de lumière",
@@ -1721,7 +1716,6 @@ window.ROBOLAB_PROJETS = [
     "ordre": 6,
     "statut": "disponible",
     "carte": "arduino-uno",
-    "duree": 60,
     "difficulte": 1,
     "titre": {
       "fr": "Mini piano",
@@ -2111,7 +2105,6 @@ window.ROBOLAB_PROJETS = [
     "ordre": 7,
     "statut": "disponible",
     "carte": "arduino-uno",
-    "duree": 45,
     "difficulte": 1,
     "titre": {
       "fr": "Mélodie au buzzer",
@@ -2422,7 +2415,6 @@ window.ROBOLAB_PROJETS = [
     "ordre": 8,
     "statut": "disponible",
     "carte": "arduino-uno",
-    "duree": 60,
     "difficulte": 2,
     "titre": {
       "fr": "Jeu de réflexes",
@@ -2878,7 +2870,6 @@ window.ROBOLAB_PROJETS = [
     "ordre": 1,
     "statut": "disponible",
     "carte": "arduino-uno",
-    "duree": 45,
     "difficulte": 2,
     "titre": {
       "fr": "Lampe automatique",
@@ -3260,7 +3251,6 @@ window.ROBOLAB_PROJETS = [
     "ordre": 2,
     "statut": "disponible",
     "carte": "arduino-uno",
-    "duree": 45,
     "difficulte": 2,
     "titre": {
       "fr": "Détecteur noir ou blanc",
@@ -3664,7 +3654,6 @@ window.ROBOLAB_PROJETS = [
     "ordre": 3,
     "statut": "disponible",
     "carte": "arduino-uno",
-    "duree": 60,
     "difficulte": 2,
     "titre": {
       "fr": "Alarme de proximité",
@@ -4080,7 +4069,6 @@ window.ROBOLAB_PROJETS = [
     "ordre": 4,
     "statut": "disponible",
     "carte": "arduino-uno",
-    "duree": 60,
     "difficulte": 2,
     "titre": {
       "fr": "Radar de recul",
@@ -4418,7 +4406,6 @@ window.ROBOLAB_PROJETS = [
     "ordre": 5,
     "statut": "disponible",
     "carte": "arduino-uno",
-    "duree": 60,
     "difficulte": 2,
     "titre": {
       "fr": "Télémètre à écran LCD",
@@ -4854,7 +4841,6 @@ window.ROBOLAB_PROJETS = [
     "ordre": 6,
     "statut": "disponible",
     "carte": "arduino-uno",
-    "duree": 60,
     "difficulte": 2,
     "titre": {
       "fr": "Barrière automatique",
@@ -5243,7 +5229,6 @@ window.ROBOLAB_PROJETS = [
     "ordre": 8,
     "statut": "disponible",
     "carte": "arduino-uno",
-    "duree": 60,
     "difficulte": 2,
     "titre": {
       "fr": "Compteur de passages",
@@ -5695,7 +5680,6 @@ window.ROBOLAB_PROJETS = [
     "ordre": 9,
     "statut": "disponible",
     "carte": "arduino-uno",
-    "duree": 45,
     "difficulte": 2,
     "titre": {
       "fr": "Thérémine à ultrason",
@@ -6078,7 +6062,6 @@ window.ROBOLAB_PROJETS = [
     "ordre": 1,
     "statut": "disponible",
     "carte": "arduino-uno",
-    "duree": 90,
     "difficulte": 3,
     "titre": {
       "fr": "Radar à ultrason",
@@ -6577,7 +6560,6 @@ window.ROBOLAB_PROJETS = [
     "ordre": 2,
     "statut": "disponible",
     "carte": "arduino-uno",
-    "duree": 120,
     "difficulte": 3,
     "titre": {
       "fr": "Robot qui trace des figures",
@@ -7024,7 +7006,6 @@ window.ROBOLAB_PROJETS = [
     "ordre": 3,
     "statut": "disponible",
     "carte": "arduino-uno",
-    "duree": 120,
     "difficulte": 3,
     "titre": {
       "fr": "Robot évite-obstacles",
@@ -7524,7 +7505,6 @@ window.ROBOLAB_PROJETS = [
     "ordre": 4,
     "statut": "disponible",
     "carte": "arduino-uno",
-    "duree": 120,
     "difficulte": 4,
     "titre": {
       "fr": "Robot suiveur de ligne",
@@ -8050,7 +8030,6 @@ window.ROBOLAB_PROJETS = [
     "ordre": 5,
     "statut": "disponible",
     "carte": "arduino-uno",
-    "duree": 90,
     "difficulte": 3,
     "titre": {
       "fr": "Bras robotisé à pince",
@@ -8592,7 +8571,6 @@ window.ROBOLAB_PROJETS = [
     "ordre": 1,
     "statut": "disponible",
     "carte": "esp32",
-    "duree": 120,
     "difficulte": 4,
     "titre": {
       "fr": "Robot piloté par téléphone",

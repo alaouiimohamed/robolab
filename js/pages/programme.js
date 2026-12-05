@@ -35,7 +35,7 @@ RL.pages.programme = function (racine, param) {
     html += '<section class="carte carte-pad base-section seance" id="seance-' + s.num + '">' +
       '<div class="section-titre"><span class="icone seance-num">' + s.num + "</span><h2>" + esc(tx(s.titre)) + "</h2></div>" +
       '<p class="seance-objectif"><strong>🎯</strong> ' + esc(tx(s.objectif)) +
-      ' <span class="etiquette">⏱️ ' + esc(t("seance")) + " " + s.num + " · " + (s.duree / 60) + " " + esc(t("heures")) + "</span></p>";
+      ' <span class="etiquette">' + esc(t("seance")) + ' <bdi dir="ltr">' + s.num + "</bdi></span></p>";
 
     // Déroulé
     html += '<h3 class="sous-titre">' + esc(t("seanceActivites")) + "</h3>" +
