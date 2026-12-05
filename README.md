@@ -19,8 +19,7 @@ Elle fonctionne sans serveur et sans installation : il suffit d'ouvrir `index.ht
 
 Module préalable à la robotique (onglet **Python**, `#/python`), en 4 niveaux et 22 leçons :
 Bases, Logique, Fonctions et projets, MicroPython sur ESP32. Chaque leçon contient une explication
-en parties (avec des exemples exécutables), un exercice, une correction et un mini-quiz, ainsi
-qu'une fiche imprimable élève et professeur (`#/lecon/<id>/fiche`, `#/lecon/<id>/fiche-prof`).
+en parties (avec des exemples exécutables), un exercice, une correction et un mini-quiz.
 
 - Le code s'exécute dans le navigateur avec Pyodide, dans un « Web Worker » : bouton **Arrêter**
   en cas de boucle infinie, champ de saisie pour `input()`.
@@ -52,7 +51,7 @@ js/
   python-worker.js      Python dans le navigateur (Pyodide), dans un Web Worker
   python-runner.js      exécuteur côté page : console, input(), Arrêter, vérification, éditeur
   pages/                une page par fichier (accueil, niveaux, bases, projets, projet,
-                        materiel, parcours, credits, programme, python, lecon, fiche-lecon)
+                        materiel, parcours, credits, programme, python, lecon)
 data/                   tout le contenu (bilingue) : niveaux, matériel, projets, bases,
                         programme en séances, crédits photos, leçons Python (python.js)
 assets/images/          illustrations, couvertures, schémas de câblage, photos,

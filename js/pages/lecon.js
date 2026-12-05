@@ -5,7 +5,6 @@
    correction, mini-quiz, puis bouton « Leçon terminée ».
    Leçons MicroPython (type « carte ») : matériel, câblage, connexions et
    code à copier dans Thonny (il ne s'exécute pas dans le navigateur).
-   #/lecon/<id>/fiche et /fiche-prof : fiches imprimables (fiche-lecon.js).
    ===================================================================== */
 window.RL = window.RL || {};
 RL.pages = RL.pages || {};
@@ -47,10 +46,6 @@ RL.pages.lecon = function (racine, id, sous) {
     racine.innerHTML = '<div class="vide"><h1>🐍 ' + esc(t("pyLeconIntrouvable")) + '</h1><a class="btn btn-bleu" href="#/python">' + esc(t("pyRetour")) + "</a></div>";
     return;
   }
-  if (sous === "fiche" || sous === "fiche-prof") {
-    RL.pages.ficheLecon(racine, l, sous === "fiche-prof");
-    return;
-  }
 
   var niv = RL.pyNiveau(l.niveau) || { couleur: "#2563eb", emoji: "🐍", nom: "" };
   var surCarte = l.type === "carte";             // MicroPython : code pour l'ESP32
@@ -77,9 +72,6 @@ RL.pages.lecon = function (racine, id, sous) {
     '<div class="metas projet-metas"><span>⏱️ ' + esc(t("duree")) + " : " + l.duree + " " + esc(t("min")) + "</span>" +
     '<span class="points-projet">⭐ ' + RL.pointsLecon(l) + " " + esc(t("pointsAbrev")) + "</span></div>" +
     '<div class="projet-progression"><div class="barre-legende"><span>' + esc(t("pyProgressionLecon")) + '</span><span id="pct-lecon">0%</span></div><div id="barre-lecon"></div></div>' +
-    '<div class="projet-fiches">' +
-    '<a class="btn btn-petit btn-contour" href="#/lecon/' + esc(l.id) + '/fiche">🖨️ ' + esc(t("imprimerFiche")) + "</a>" +
-    '<a class="btn btn-petit btn-contour" href="#/lecon/' + esc(l.id) + '/fiche-prof">📘 ' + esc(t("ficheProf")) + "</a></div>" +
     "</div></header>";
 
   /* ---- Sommaire ---- */

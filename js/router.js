@@ -1,11 +1,10 @@
 /* =====================================================================
    RoboLab — router.js
    Navigation par hash : #/accueil, #/niveaux, #/bases, #/projets,
-   #/projets/2 (filtre niveau), #/projet/<id>, #/projet/<id>/fiche
-   (et /fiche-prof : fiches imprimables), #/materiel,
+   #/projets/2 (filtre niveau), #/projet/<id>, #/materiel,
    #/materiel/<id>, #/parcours, #/credits, #/bases/<id>, #/programme,
    #/python (ou #/python/2 : niveau 2 du parcours Python),
-   #/lecon/<id> (et /fiche, /fiche-prof : fiches imprimables d'une leçon).
+   #/lecon/<id>.
    Chaque page est une fonction RL.pages.<nom>(racine, parametre).
    ===================================================================== */
 window.RL = window.RL || {};
@@ -43,7 +42,6 @@ RL.router = (function () {
     var y = window.scrollY;
     racine.innerHTML = "";
     racine.classList.remove("apparition");
-    document.body.classList.remove("vue-fiche");   // remis par la page « fiche imprimable »
     if (RL.python) { RL.python.oublierEcouteurs(); RL.python.arreter(); }   // on quitte une leçon : programme arrêté
     fermerPlus();
     fn(racine, r.param, r.sous);

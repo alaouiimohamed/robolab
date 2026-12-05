@@ -19,11 +19,6 @@ RL.pages.projet = function (racine, id, sous) {
   }
 
   var bientot = p.statut !== "disponible";
-  // Fiche imprimable : #/projet/<id>/fiche (élève) ou /fiche-prof (avec les réponses)
-  if (!bientot && (sous === "fiche" || sous === "fiche-prof")) {
-    RL.pages.fiche(racine, p, sous === "fiche-prof");
-    return;
-  }
   var html = '<nav class="fil-ariane"><a href="#/projets">' + esc(t("navProjets")) + '</a> <span class="fleche">›</span> ' + esc(tx(p.titre)) + "</nav>";
 
   /* ================= En-tête du projet ================= */
@@ -40,10 +35,7 @@ RL.pages.projet = function (racine, id, sous) {
       "<span>⏱️ " + esc(t("duree")) + " : " + p.duree + " " + esc(t("min")) + "</span>" +
       "<span>" + esc(t("difficulte")) + " : " + ui.etoiles(p.difficulte) + "</span>" +
       '<span class="points-projet">⭐ ' + p.points + " " + esc(t("pointsAbrev")) + "</span></div>" +
-      '<div class="projet-progression"><div class="barre-legende"><span>' + esc(t("progressionProjet")) + '</span><span id="pct-projet">0%</span></div><div id="barre-projet"></div></div>' +
-      '<div class="projet-fiches">' +
-      '<a class="btn btn-petit btn-contour" href="#/projet/' + esc(p.id) + '/fiche">🖨️ ' + esc(t("imprimerFiche")) + "</a>" +
-      '<a class="btn btn-petit btn-contour" href="#/projet/' + esc(p.id) + '/fiche-prof">📘 ' + esc(t("ficheProf")) + "</a></div>";
+      '<div class="projet-progression"><div class="barre-legende"><span>' + esc(t("progressionProjet")) + '</span><span id="pct-projet">0%</span></div><div id="barre-projet"></div></div>';
   }
   html += "</div></header>";
 

@@ -124,7 +124,7 @@ Même marche à suivre que dans la partie 4, mais en créant un projet **MicroPy
 - Dans le simulateur, le pont diviseur de la broche Echo n'est pas nécessaire : Echo est relié
   directement à GPIO 18. Sur la vraie carte, le pont diviseur reste **obligatoire** (voir la leçon).
 - Les 4 projets sont enregistrés et leurs liens sont dans le champ `wokwiUrl` des leçons : le bouton
-  de simulation et le QR code de leur fiche ouvrent directement le circuit.
+  de simulation ouvre directement le circuit.
 
 | Leçon | Projet Wokwi |
 |---|---|
